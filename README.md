@@ -2,55 +2,52 @@
 
 [💗 Soutenir mon travail sur GitHub Sponsors](https://github.com/sponsors/lbuisson)
 
-**Version 0.2.0** · Foundry VTT 14 · Calendaria 1.4.13 · Français
+**Version 0.3.0** · Foundry VTT 14 · Calendaria 1.4.13 · Français
 
-Retrouvez les événements de Polaris 3.1 sans inventer de dates. Le MJ peut rechercher **102 repères historiques** et placer **six notes ponctuelles** dans Calendaria. Deux événements distincts partagent le 23 juin 567.
+Retrouvez les événements de Polaris 3.1 dans la chronologie du MJ. Recherchez un lieu, un nom, une année ou un ouvrage, puis importez les notes qui concernent votre campagne. Les événements ponctuels et les fêtes annuelles s’importent séparément.
 
-[Manifeste Foundry](https://raw.githubusercontent.com/lbuisson/Polaris-Calendaria-Bubu/main/module.json) · [Archive installable](https://raw.githubusercontent.com/lbuisson/Polaris-Calendaria-Bubu/main/dist/polaris-calendaria-0.2.0.zip) · [Chronologie complète du MJ](chronologie-polaris.md)
+[Manifeste Foundry](https://raw.githubusercontent.com/lbuisson/Polaris-Calendaria-Bubu/main/module.json) · [Archive installable](https://raw.githubusercontent.com/lbuisson/Polaris-Calendaria-Bubu/main/dist/polaris-calendaria-0.3.0.zip) · [Chronologie complète du MJ](chronologie-polaris.md) · [Sources et arbitrages](SOURCES.md)
 
-## Installation dans Foundry
+| Vue | Entrées | Utilisation |
+| --- | ---: | --- |
+| Dates précises | 112 | Notes ponctuelles, de 250 à 570 |
+| Autres repères historiques | 217 | Consultation, sans jour inventé |
+| Fêtes annuelles | 58 | Notes récurrentes, au choix parmi six nations |
+| Scénario et campagne | 4 | Consultation séparée, hors chronologie principale |
+| **Total** | **391** | **170 notes importables** |
 
-1. Dans la configuration de Foundry, ouvrez **Modules complémentaires → Installer un module**. Collez l’adresse ci-dessous dans le champ URL du manifeste puis lancez l’installation.
+Les références et les résumés dévoilent des secrets de campagne, notamment les événements de *Domination*. La fenêtre est réservée au MJ. Les fichiers installés et le dépôt public restent lisibles par toute personne qui y accède.
+
+## Installation
+
+1. Dans la configuration de Foundry, ouvrez **Modules complémentaires → Installer un module**. Collez l’adresse suivante dans le champ URL du manifeste.
 
    ```text
    https://raw.githubusercontent.com/lbuisson/Polaris-Calendaria-Bubu/main/module.json
    ```
 
 2. Installez [Calendaria](https://foundryvtt.com/packages/calendaria) et ses dépendances, dont 3DS Atlas. Activez les modules dans le monde.
-3. En tant que MJ, ouvrez **Paramètres du jeu → Configurer les paramètres → Polaris Calendaria — Bubu → Ouvrir la chronologie**. La consultation seule ne modifie rien.
-4. Cliquez sur **Ajouter le calendrier**. Dans Calendaria, sélectionnez **Polaris — Alliance Azure** comme calendrier actif puis rechargez le monde. Contrôlez la date affichée avant de jouer.
-5. Rouvrez la chronologie et cliquez sur **Importer les six notes**. Le filtre de recherche modifie seulement la liste affichée. Les notes sont créées en mode secret, sans rappel ni répétition annuelle. Le MJ peut ensuite modifier leur visibilité.
+3. En tant que MJ, ouvrez **Paramètres du jeu → Configurer les paramètres → Polaris Calendaria — Bubu → Ouvrir la chronologie**.
+4. Cliquez sur **Ajouter le calendrier**. Sélectionnez **Polaris — Alliance Azure** dans Calendaria puis rechargez le monde. Contrôlez la date affichée. Le module n’active aucun calendrier et ne règle pas l’horloge.
+5. Pour importer les dates historiques, choisissez **Dates précises**. Laissez la recherche vide pour les 112 notes ou filtrez la liste avant de cliquer sur **Importer**. Exemple avec « 23 juin 567 » pour ne retenir que Fuego Liberdad et la trêve avec les Foreurs.
+6. Passez à **Fêtes annuelles**, effacez votre recherche et choisissez une nation ou toutes. Chaque note se répète à partir de l’année active du monde. Cette année de départ est un réglage de campagne. Elle ne prétend pas dater la création des fêtes.
 
-Le module ne règle pas l’horloge et ne change pas le calendrier actif. Le choix d’un autre calendrier dans Calendaria peut changer la date affichée pour un même temps de monde. Sauvegardez votre monde avant une migration.
+Les notes sont créées en mode secret, sans rappel. Elles sont ensuite modifiables dans Calendaria. Fermer la fenêtre suspend l’import après la note en cours. Relancez le même filtre pour compléter la sélection. **Tout consulter** permet de parcourir les données sans importer.
 
-### Si vous utilisez déjà la 0.1.1
+## Mise à jour
 
-Cette version reconstruit le calendrier à partir des paramètres connus de la 0.1.1. Le ZIP d’origine n’a pas pu être décompressé pour une comparaison fichier par fichier. Conservez une copie de votre installation et de vos notes. Si le dossier installé porte le même identifiant, remplacez-le avant de relancer Foundry.
+Sauvegardez le monde avant une migration. Dans Foundry, utilisez la mise à jour du module puis rechargez le monde.
 
-Le module utilise l’identifiant `custom-polaris`. Il conserve tout calendrier portant déjà cet identifiant. Un ancien calendrier portant un autre identifiant reste séparé. Il n’y a pas de migration automatique des notes ni de suppression des anciennes fêtes. Seuls les doublons de même titre et de même date sur le calendrier cible sont ignorés. Une note renommée peut donc être recréée.
+- **Depuis la 0.2.0** — Gardez le calendrier existant. Les six notes d’origine conservent leurs titres et leurs dates. Si elles sont intactes, un import historique complet ajoute 106 notes. Les notes déjà présentes ne sont pas réécrites.
+- **Depuis la 0.1.1** — L’ancien ZIP contenait une définition JSON avec six événements dans les fêtes. Le nouveau calendrier utilise l’identifiant `custom-polaris` et crée les événements comme notes ponctuelles. Conservez une copie de votre calendrier. Si vous avez déjà importé les anciennes fêtes dans le calendrier cible, vérifiez-les avant l’import des six dates. Les anciennes fêtes ne sont ni supprimées ni converties automatiquement.
 
-## Les dates intégrées
+La détection des doublons compare le calendrier, le titre et la date. Pour les fêtes, elle vérifie le jour, le mois et la présence d’une récurrence. Renommer ou déplacer une note peut entraîner sa recréation. Lancez l’import depuis une seule session MJ à la fois.
 
-| Date | Événement | Livre de base 1 |
-| --- | --- | --- |
-| 12 février 296 | Le Corail neutralise les flottes pirates | p. 37–38 |
-| 6 avril 357 | Assassinat d’Olmon | p. 21 |
-| 30 juin 362 | Hatteras renverse le cours de la guerre | p. 21 |
-| 26 mars 469 | La Nuit Hérétique | p. 46 |
-| 23 juin 567 | Attaque de Fuego Liberdad | p. 17–18, 51 |
-| 23 juin 567 | Trêve avec les Foreurs | p. 93 |
+## Contrôles
 
-### Sources et conventions
+Le test `node tests/controle.mjs` charge le module et les fichiers JSON avec une simulation de Foundry et de Calendaria. Il vérifie les dates, les filtres, la reprise, la migration et l’absence de doublons. L’intégration cible le [code de Calendaria 1.4.13](https://github.com/Sayshal/Calendaria/tree/release-1.4.13).
 
-Les deux Livres de base français de Polaris 3.1 ont été consultés. Les événements retenus proviennent du premier volume, principalement des chapitres 1.1 et 1.2. Le second volume n’a pas fourni de date complète supplémentaire. La chronologie contient des révélations destinées au MJ. Les suppléments et romans ne sont pas inclus.
-
-L’an 0 marque le début du règne de l’Alliance Azure. Les douze mois civils, la semaine de sept jours, les journées de 24 heures et les années bissextiles grégoriennes reprennent les conventions du projet. Le lundi comme premier jour de l’an 0 est un choix technique. Aucune fête annuelle ni phase lunaire n’est ajoutée. Les dates relatives sont distinguées des dates certaines. Pour Amazonia et Rodhia, le récit situe leur naissance en 569, mais la carte de 568 porte déjà leurs noms.
-
-## Vérification et maintenance
-
-Les données sont dans [chronologie.json](chronologie.json) et [calendars/polaris.json](calendars/polaris.json). Le bouton d’ajout utilise le gestionnaire de calendriers personnalisés de Calendaria pour conserver la définition dans le monde. Les notes passent par son API. L’intégration a été examinée sur le [code de Calendaria 1.4.13](https://github.com/Sayshal/Calendaria/tree/release-1.4.13).
-
-Exécutez `node tests/controle.mjs` avec Node.js 20 ou plus récent pour les contrôles sur API simulée. La validation en jeu reste à effectuer. Dans un monde de test, vérifiez après rechargement la persistance du calendrier, les deux notes du 23 juin 567, leur absence le 23 juin 568 et l’absence de doublons après un second import. Contrôlez aussi la visibilité depuis un compte joueur.
+La recette en jeu reste à effectuer. Dans un monde de test, vérifiez la persistance après rechargement, les deux notes du 23 juin 567, leur absence le 23 juin 568 et la répétition des fêtes l’année suivante. Vérifiez la visibilité depuis un compte joueur.
 
 ## Crédits
 

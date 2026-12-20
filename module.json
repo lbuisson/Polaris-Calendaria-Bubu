@@ -1,8 +1,8 @@
 {
   "id": "polaris-calendaria",
   "title": "Polaris Calendaria — Bubu",
-  "description": "Calendrier de l’Alliance Azure et chronologie de Polaris 3.1 pour Calendaria. Ouvrez la chronologie depuis les paramètres du module.",
-  "version": "0.2.0",
+  "description": "Polaris 3.1 pour Calendaria. Chronologie du MJ, notes historiques et fêtes annuelles de six nations.",
+  "version": "0.3.0",
   "authors": [
     {
       "name": "Laurent BUISSON « bubu »",
@@ -30,6 +30,6 @@
   ],
   "url": "https://github.com/lbuisson/Polaris-Calendaria-Bubu",
   "manifest": "https://raw.githubusercontent.com/lbuisson/Polaris-Calendaria-Bubu/main/module.json",
-  "download": "https://raw.githubusercontent.com/lbuisson/Polaris-Calendaria-Bubu/main/dist/polaris-calendaria-0.2.0.zip",
+  "download": "https://raw.githubusercontent.com/lbuisson/Polaris-Calendaria-Bubu/main/dist/polaris-calendaria-0.3.0.zip",
   "bugs": "https://github.com/lbuisson/Polaris-Calendaria-Bubu/issues"
 }

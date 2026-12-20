@@ -1,48 +1,102 @@
 import { readFileSync } from "node:fs";
-const files = Object.fromEntries(["module.json","polaris.mjs","calendars/polaris.json","chronologie.json"].map(path => [path,readFileSync(new URL("../"+path,import.meta.url),"utf8")]));
-const data = JSON.parse(files["chronologie.json"]);
-const cal = JSON.parse(files["calendars/polaris.json"]);
-const check = (v, msg) => { if (!v) throw Error(msg); };
-check(JSON.parse(files["module.json"]).esmodules[0] === "polaris.mjs", "Module");
-check(cal.years.yearZero === 0 && Object.keys(cal.days.values).length === 7, "Origine ou semaine");
+import assert from "node:assert/strict";
+const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
+const manifest = JSON.parse(read("module.json"));
+const cal = JSON.parse(read("calendars/polaris.json"));
+const data = JSON.parse(read("chronologie.json"));
+assert.equal(manifest.version, "0.3.0");
+assert.equal(cal.years.yearZero, 0);
+assert.equal(Object.keys(cal.days.values).length, 7);
 const months = Object.values(cal.months.values);
-check(months.length === 12 && months.reduce((t,m)=>t+m.days,0) === 365 && months[1].leapDays === 29, "Année");
-check(data.length === 102 && new Set(data.map(e=>e.title)).size === 102, "Entrées");
-check(data.every(e=>e.summary && e.when && e.source.startsWith("LDB1, p.")), "Références");
-const notes = [];
-let active, added = 0, menu;
-const mock = {
-  api: {
-    getCalendar: () => active, getActiveCalendar: () => active, getAllNotes: () => notes,
-    createNote: async note => {
-      check(note.allDay && !note.openSheet && note.visibility === "secret" && !note.conditionTree, "Note");
-      notes.push({calendarId:active.metadata.id, name:note.name, flagData:note});
-      return note;
+assert.equal(months.reduce((sum,m)=>sum+m.days,0),365);
+assert.equal(months[1].leapDays,29);
+assert.equal(data.length,391);
+assert.equal(new Set(data.map(e=>e.title)).size,data.length);
+const annual = data.filter(e=>e.annual);
+const dated = data.filter(e=>e.date);
+assert.equal(annual.length,58);
+assert.equal(dated.length,112);
+assert.equal(data.filter(e=>e.optional).length,4);
+for (const e of data) {
+  assert.ok(e.title && e.source && e.when && e.summary);
+  const d=e.date??e.annual;
+  if (!d) continue;
+  assert.ok(d.month>=1 && d.month<=12 && d.day>=1 && d.day<=months[d.month-1].days);
+  if(e.date) assert.ok(d.year>=250 && d.year<=570);
+}
+const notes=[];
+let active, added=0, menu;
+const mock={
+  api:{
+    getCalendar:()=>active, getActiveCalendar:()=>active, getAllNotes:()=>[...notes],
+    getCurrentDateTime:()=>({year:568}),
+    createNote:async n=>{
+      assert.equal(n.visibility,"secret");
+      assert.ok(n.allDay && !n.openSheet);
+      notes.push({calendarId:active.metadata.id,name:n.name,flagData:n});
+      return n;
     }
   },
-  managers: {CalendarManager: {createCustomCalendar: async (id,def) => {
-    check(id === def.metadata.id, "Identifiant"); added++; return def;
+  managers:{CalendarManager:{createCustomCalendar:async (id,def)=>{
+    assert.equal(id,def.metadata.id); added++; return def;
   }}}
 };
-const code = files["polaris.mjs"].replace("import.meta.url", '"file:///polaris.mjs"').replace("new URL(path, ", "(path || ");
-const factory = new Function("foundry","Hooks","game","globalThis","fetch", code + "\nreturn {installCalendar,addNotes};");
-const run = factory({applications:{api:{DialogV2:class{}}}}, {once:(name,cb)=>cb()},
-  {settings:{registerMenu:(id,key,opts)=>menu=opts}}, {CALENDARIA:mock}, async path=>({ok:true,json:async()=>JSON.parse(files[path])}));
-check(menu.restricted && new menu.type(), "Menu MJ");
-await run.installCalendar();
-check(added===1 && !active, "Ajout sans activation");
-active = {metadata:{id:"gregorian"}};
-let blocked=false;
-try { await run.addNotes(data); } catch (e) { blocked=e.message.includes("Sélectionnez"); }
-check(blocked && !notes.length,"Mauvais calendrier");
-active=cal;
-await run.installCalendar();
-check(added===1, "Calendrier déjà présent");
-await run.addNotes(data);
-await run.addNotes(data);
-check(notes.length===6, "Double import");
-check(notes.map(n=>{const d=n.flagData.startDate;return [d.year,d.month,d.day].join("-")}).join(",")==="296-2-12,357-4-6,362-6-30,469-3-26,567-6-23,567-6-23","Dates");
-notes.pop();
-await run.addNotes(data);
-check(notes.length===6,"Reprise");
-console.log("OK · 102 repères · calendrier · six notes · blocage · doublons · reprise");
+// Run only in a dedicated Node process. The Foundry globals below are test doubles.
+const saved = Object.getOwnPropertyDescriptors(globalThis);
+const mocks = {
+ foundry:{applications:{api:{DialogV2:class{}}}},
+ Hooks:{once:(name,cb)=>cb()},
+ game:{user:{isGM:true},settings:{registerMenu:(id,k,opts)=>menu=opts}},
+ CALENDARIA:mock,
+ fetch:async url=>({ok:true,json:async()=>JSON.parse(readFileSync(url,"utf8"))}),
+ document:{createElement:()=>({})}
+};
+try {
+ Object.assign(globalThis,mocks);
+ const run=await import("../polaris.mjs");
+ assert.ok(menu.restricted && new menu.type());
+ await run.installCalendar();
+ assert.equal(added,1);
+ assert.ok(!active);
+ active={metadata:{id:"gregorian"}};
+ await assert.rejects(run.addNotes(data,{}), /Sélectionnez/);
+ assert.equal(notes.length,0);
+ active=cal;
+ await run.installCalendar();
+ assert.equal(added,1);
+ const select=(kind,q="",nation="")=>run.selectEvents(data,q,kind,nation);
+ assert.equal(select("history").length,329);
+ assert.equal(select("day").length,112);
+ assert.equal(select("other").length,217);
+ assert.equal(select("all").length,391);
+ assert.equal(select("optional").length,4);
+ assert.equal(select("day","23 juin 567").length,2);
+ assert.equal(select("annual","","Hégémonie").length,15);
+ assert.ok(select("history","equinoxe").length>10);
+ const legacy=dated.filter(e=>["12 février 296","6 avril 357","30 juin 362","26 mars 469","23 juin 567"].includes(e.when));
+ assert.equal(legacy.length,6);
+ await run.addNotes(legacy,{});
+ await run.addNotes(select("history"),{},()=>notes.length===24);
+ assert.equal(notes.length,24);
+ await run.addNotes(select("history"),{});
+ await run.addNotes(select("history"),{});
+ assert.equal(notes.length,112);
+ assert.ok(notes.every(n=>!n.flagData.conditionTree));
+ await run.addNotes(select("annual","","Hégémonie"),{});
+ assert.equal(notes.length,127);
+ await run.addNotes(annual,{});
+ await run.addNotes(annual,{});
+ assert.equal(notes.length,170);
+ for(const n of notes.slice(112)){
+  const {startDate,conditionTree}=n.flagData;
+  assert.equal(startDate.year,568);
+  assert.equal(conditionTree.mode,"and");
+  assert.deepEqual(conditionTree.children.map(c=>[c.field,c.value]),[["month",startDate.month],["day",startDate.day]]);
+ }
+ console.log("OK · 391 entrées · reprise, migration et import répété · 112 dates et 58 fêtes");
+} finally {
+ for(const k of Object.keys(mocks)){
+   if(saved[k])Object.defineProperty(globalThis,k,saved[k]);
+   else delete globalThis[k];
+ }
+}
