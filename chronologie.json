@@ -1,0 +1,740 @@
+[
+  {
+    "when": "Avant l’an 0",
+    "date": null,
+    "title": "Le repli sous les mers",
+    "summary": "Les cataclysmes rendent la surface presque inhabitable. Les survivants se réfugient dans les océans et dépendent encore de quelques usines automatisées.",
+    "source": "LDB1, p. 15"
+  },
+  {
+    "when": "Avant l’an 0",
+    "date": null,
+    "title": "L’Empire des Généticiens",
+    "summary": "Le fluide permet aux Généticiens d’imposer leur pouvoir. Les cités se multiplient sous les mers et sous terre. Des missions atteignent la Lune et Mars.",
+    "source": "LDB1, p. 15"
+  },
+  {
+    "when": "Avant l’an 0",
+    "date": null,
+    "title": "La chute des Généticiens",
+    "summary": "L’Alliance Azure remporte la guerre civile. Les maîtres de l’Empire sabotent leurs archives. Le rôle du Flux Polaris dans la victoire reste incertain.",
+    "source": "LDB1, p. 15"
+  },
+  {
+    "when": "0",
+    "date": null,
+    "title": "Début du règne de l’Alliance Azure",
+    "summary": "La première année du nouveau régime fixe l’origine de la chronologie. La population mondiale est estimée à moins de 900 millions.",
+    "source": "LDB1, p. 15"
+  },
+  {
+    "when": "0–150",
+    "date": null,
+    "title": "L’âge d’or",
+    "summary": "La reconstruction des cités et la maîtrise de la fusion et des bio-implants accompagnent le doublement de la population.",
+    "source": "LDB1, p. 15–16"
+  },
+  {
+    "when": "0–150",
+    "date": null,
+    "title": "Retour sur la Lune",
+    "summary": "L’Alliance remet en service une base de lancement. Son expédition lunaire ne trouve aucun survivant des colonies impériales.",
+    "source": "LDB1, p. 16"
+  },
+  {
+    "when": "127",
+    "date": null,
+    "title": "Première station de Rockhall",
+    "summary": "Une station s’implante dans le seuil où naîtra la communauté du Trident.",
+    "source": "LDB1, p. 42"
+  },
+  {
+    "when": "Milieu du IIe siècle",
+    "date": null,
+    "title": "Les Foreurs attaquent",
+    "summary": "La destruction des cités souterraines oblige les populations à se replier vers les océans.",
+    "source": "LDB1, p. 16"
+  },
+  {
+    "when": "Fin du IIe siècle",
+    "date": null,
+    "title": "La crise de la fécondité",
+    "summary": "Les scientifiques mesurent la progression de la stérilité et de la dégénérescence génétique. Les tentatives de sélection aggravent le problème.",
+    "source": "LDB1, p. 16"
+  },
+  {
+    "when": "250",
+    "date": null,
+    "title": "Dislocation de l’Alliance Azure",
+    "summary": "L’amiral Febock ne parvient pas à maintenir l’unité. Les communautés s’isolent et les guerres locales se multiplient.",
+    "source": "LDB1, p. 16"
+  },
+  {
+    "when": "À la chute de l’Alliance (250)",
+    "date": null,
+    "title": "Indépendance de la République du Corail",
+    "summary": "Le Corail proclame sa souveraineté, se tient à l’écart des guerres entre États et concentre ses efforts sur les pirates du Pacifique.",
+    "source": "LDB1, p. 16, 37"
+  },
+  {
+    "when": "Fin 251",
+    "date": null,
+    "title": "Les mines de Rockhall",
+    "summary": "Après une découverte souterraine, des flux thermiques apparaissent. La présence d’un dépôt généticien demeure une hypothèse.",
+    "source": "LDB1, p. 42"
+  },
+  {
+    "when": "256",
+    "date": null,
+    "title": "Naissance de la communauté du Trident",
+    "summary": "Les habitants du seuil de Rockhall se regroupent sous une autorité commune.",
+    "source": "LDB1, p. 42"
+  },
+  {
+    "when": "268",
+    "date": null,
+    "title": "Gallasteno prend le commandement de la flotte",
+    "summary": "Le Haut Conseil du Corail confie sa flotte à Guillaume Gallasteno. Cet ancien pirate retourne les tactiques des pillards contre eux.",
+    "source": "LDB1, p. 37"
+  },
+  {
+    "when": "282",
+    "date": null,
+    "title": "Gallasteno accède à la présidence",
+    "summary": "Ses victoires lui valent la présidence du Conseil. Les pirates commencent à s’unir pour prendre les champs de coraux.",
+    "source": "LDB1, p. 37"
+  },
+  {
+    "when": "284",
+    "date": null,
+    "title": "Assassinats au sommet de la République",
+    "summary": "Gallasteno, cinq conseillers et deux amiraux sont tués. Six jours après, les pirates envahissent la République du Corail.",
+    "source": "LDB1, p. 37"
+  },
+  {
+    "when": "284–296",
+    "date": null,
+    "title": "Douze ans de guerre au Corail",
+    "summary": "Les raids détruisent Azuria et plusieurs champs de coraux. La République devra consacrer plus de trente ans à sa reconstruction.",
+    "source": "LDB1, p. 37–38"
+  },
+  {
+    "when": "12 février 296",
+    "date": {
+      "year": 296,
+      "month": 2,
+      "day": 12
+    },
+    "title": "Le Corail neutralise les flottes pirates",
+    "summary": "Les champs de coraux brouillent les communications et les détecteurs des assaillants. Les pirates, vulnérables aux contre-attaques, finissent par renoncer.",
+    "source": "LDB1, p. 37–38"
+  },
+  {
+    "when": "Avant 301",
+    "date": null,
+    "title": "Le coup d’État des amiraux d’Hatteras",
+    "summary": "Les chefs de la marine prennent le pouvoir. Trenton développe les forces armées et finance la recherche de dépôts impériaux.",
+    "source": "LDB1, p. 20"
+  },
+  {
+    "when": "301",
+    "date": null,
+    "title": "Keryss succède à Trenton",
+    "summary": "Après le suicide de l’amiral Trenton, Keryss engage les croiseurs d’Hatteras dans une série de conquêtes.",
+    "source": "LDB1, p. 20"
+  },
+  {
+    "when": "302",
+    "date": null,
+    "title": "Naissance de la Ligue Rouge",
+    "summary": "Les adversaires de l’expansion d’Hatteras se regroupent pour lui résister.",
+    "source": "LDB1, p. 28"
+  },
+  {
+    "when": "330",
+    "date": null,
+    "title": "Le Corail renoue avec le commerce",
+    "summary": "Les échanges ont retrouvé leur niveau d’avant-guerre. Les champs régénérés protègent à nouveau la République.",
+    "source": "LDB1, p. 38"
+  },
+  {
+    "when": "333",
+    "date": null,
+    "title": "Le Corail prévient ses alliés",
+    "summary": "Les porte-parole annoncent que le corail ne pourra plus assurer longtemps une défense active. La République prépare son réarmement.",
+    "source": "LDB1, p. 38"
+  },
+  {
+    "when": "336",
+    "date": null,
+    "title": "Les accords de Fanstorm",
+    "summary": "Le président propose aux communautés voisines des échanges et une défense mutuelle pour sécuriser les approvisionnements.",
+    "source": "LDB1, p. 38"
+  },
+  {
+    "when": "339",
+    "date": null,
+    "title": "Fin de la guerre contre Hatteras",
+    "summary": "Les flottes épuisées se retirent. Les membres de la Ligue Rouge décident de conserver leur union sous la conduite de Bjorn Urik.",
+    "source": "LDB1, p. 20, 29"
+  },
+  {
+    "when": "340",
+    "date": null,
+    "title": "La Ligue Rouge se constitue en État",
+    "summary": "Bjorn Urik relance les industries de la Ligue tout en maintenant ses capacités militaires.",
+    "source": "LDB1, p. 29"
+  },
+  {
+    "when": "340",
+    "date": null,
+    "title": "L’Alliance du Trident",
+    "summary": "La communauté de Rockhall franchit une nouvelle étape politique avec la formation de l’Alliance.",
+    "source": "LDB1, p. 42"
+  },
+  {
+    "when": "345",
+    "date": null,
+    "title": "Reprise démographique au Corail",
+    "summary": "La politique de repeuplement porte ses fruits malgré la progression de la stérilité dans le reste du monde.",
+    "source": "LDB1, p. 38"
+  },
+  {
+    "when": "346",
+    "date": null,
+    "title": "Olmon hérite d’Hatteras",
+    "summary": "La mort de Keryss porte son fils au pouvoir. Les révoltes s’apaisent malgré les doutes de ses adversaires.",
+    "source": "LDB1, p. 20"
+  },
+  {
+    "when": "348",
+    "date": null,
+    "title": "Premier accident de l’Effet Polaris",
+    "summary": "Un incident lié à l’Effet Polaris fait 112 morts dans l’Alliance du Trident.",
+    "source": "LDB1, p. 42"
+  },
+  {
+    "when": "349",
+    "date": null,
+    "title": "Le projet Équinoxe",
+    "summary": "L’Alliance du Trident choisit la fosse d’Ariane pour y bâtir une cité neutre.",
+    "source": "LDB1, p. 42"
+  },
+  {
+    "when": "350",
+    "date": null,
+    "title": "Début du chantier d’Équinoxe",
+    "summary": "Les communautés de l’Alliance fournissent le matériel nécessaire à l’édification d’une station au cœur du flux.",
+    "source": "LDB1, p. 42"
+  },
+  {
+    "when": "351",
+    "date": null,
+    "title": "Bilan des guerres sous-marines",
+    "summary": "La population a diminué de plus de moitié. Plus d’un tiers des survivants sont stériles.",
+    "source": "LDB1, p. 16"
+  },
+  {
+    "when": "352",
+    "date": null,
+    "title": "L’hypothèse de Léori Arimatti",
+    "summary": "Arimatti distingue la capacité à déclencher l’Effet Polaris de celle à en maîtriser les conséquences.",
+    "source": "LDB1, p. 42"
+  },
+  {
+    "when": "356–360",
+    "date": null,
+    "title": "Modernisation de la flotte rouge",
+    "summary": "La Ligue rénove ses vieux bâtiments et reconstitue une flotte de croiseurs.",
+    "source": "LDB1, p. 29"
+  },
+  {
+    "when": "6 avril 357",
+    "date": {
+      "year": 357,
+      "month": 4,
+      "day": 6
+    },
+    "title": "Assassinat d’Olmon",
+    "summary": "Le souverain d’Hatteras est tué deux jours après s’être proclamé empereur.",
+    "source": "LDB1, p. 21"
+  },
+  {
+    "when": "358",
+    "date": null,
+    "title": "Les Patriarches prennent le pouvoir",
+    "summary": "Soutenu par la marine, le Conseil de l’Élite installe le Conseil des Patriarches à la tête d’Hatteras.",
+    "source": "LDB1, p. 21"
+  },
+  {
+    "when": "359",
+    "date": null,
+    "title": "La République reconstitue sa flotte",
+    "summary": "La flotte corallienne peut à nouveau défendre le pays avec des mercenaires. Helena Triasse succède à Alec Fanstorm.",
+    "source": "LDB1, p. 38"
+  },
+  {
+    "when": "360",
+    "date": null,
+    "title": "Accords entre le Corail et la Ligue Rouge",
+    "summary": "Les accords économiques ouvrent à la République l’accès aux matières premières et aux techniques minières de la Ligue.",
+    "source": "LDB1, p. 38"
+  },
+  {
+    "when": "Fin 360",
+    "date": null,
+    "title": "Grœndald prend la tête de la Ligue",
+    "summary": "Bjorn Urik se retire et transmet le pouvoir à son fils à la veille d’une nouvelle guerre.",
+    "source": "LDB1, p. 29"
+  },
+  {
+    "when": "361",
+    "date": null,
+    "title": "Les dépôts d’Hatteras",
+    "summary": "Les explorateurs découvrent des réserves technologiques des Généticiens. Leurs défenses retardent l’accès aux découvertes qui vont bouleverser la guerre.",
+    "source": "LDB1, p. 16, 21"
+  },
+  {
+    "when": "361",
+    "date": null,
+    "title": "La coalition contre Hatteras",
+    "summary": "La Ligue Rouge et des dizaines de petits États tentent de s’emparer des découvertes d’Hatteras. Les combats gagnent toutes les frontières.",
+    "source": "LDB1, p. 16, 29"
+  },
+  {
+    "when": "30 juin 362",
+    "date": {
+      "year": 362,
+      "month": 6,
+      "day": 30
+    },
+    "title": "Hatteras renverse le cours de la guerre",
+    "summary": "Vingt-huit navires surgissent à une profondeur inattendue et frappent la principale flotte de la Ligue Rouge. Les bombardiers d’Hatteras attaquent simultanément les capitales ennemies avec l’appui de techno-hybrides.",
+    "source": "LDB1, p. 21"
+  },
+  {
+    "when": "Fin 362",
+    "date": null,
+    "title": "Cessez-le-feu après la reconquête",
+    "summary": "Hatteras récupère son territoire et annexe de nombreuses communautés avant l’arrêt des combats.",
+    "source": "LDB1, p. 21"
+  },
+  {
+    "when": "365",
+    "date": null,
+    "title": "Achèvement d’Équinoxe",
+    "summary": "La cité neutre ouvre ses portes et attire aussitôt des navires venus de tous les océans.",
+    "source": "LDB1, p. 42"
+  },
+  {
+    "when": "370",
+    "date": null,
+    "title": "Naissance de l’Hégémonie",
+    "summary": "Hatteras cède la place à l’Hégémonie. Le nouveau régime impose la sélection génétique et encourage la création de colonies sous sa protection.",
+    "source": "LDB1, p. 16, 21"
+  },
+  {
+    "when": "373",
+    "date": null,
+    "title": "Le Corail entre en guerre",
+    "summary": "La République s’allie à la Ligue Rouge contre l’Hégémonie. La Ligue reprend des territoires perdus.",
+    "source": "LDB1, p. 30"
+  },
+  {
+    "when": "373",
+    "date": null,
+    "title": "Fondation du Culte du Trident",
+    "summary": "Simon Arimatti devient le premier Déméter. Des spécialistes partent à la recherche de personnes capables de manipuler l’Effet Polaris.",
+    "source": "LDB1, p. 42"
+  },
+  {
+    "when": "373–440",
+    "date": null,
+    "title": "Équinoxe devient un centre international",
+    "summary": "L’O.E.S.M. et les Veilleurs apparaissent durant cette période. Ariane accueille la recherche génétique et le sol s’impose dans les échanges internationaux.",
+    "source": "LDB1, p. 42"
+  },
+  {
+    "when": "375",
+    "date": null,
+    "title": "La flotte envoyée contre Équinoxe",
+    "summary": "Piotr Devrac invite les chefs militaires à négocier. La Ligue et l’Hégémonie envoient une armada contre la cité. Le Flux Polaris la détruit.",
+    "source": "LDB1, p. 16–17, 30"
+  },
+  {
+    "when": "375",
+    "date": null,
+    "title": "Destitution de Grœndald",
+    "summary": "Les généraux de la Ligue renversent leur dirigeant qui menace le Corail. Ils acceptent de participer aux négociations.",
+    "source": "LDB1, p. 30, 38"
+  },
+  {
+    "when": "375",
+    "date": null,
+    "title": "Le Concile des Amiraux",
+    "summary": "Les nations encadrent la guerre sous-marine, protègent les hydrocultures et reconnaissent la neutralité d’Équinoxe. Les personnes capables de manipuler le Flux doivent être confiées au Trident.",
+    "source": "LDB1, p. 17, 30"
+  },
+  {
+    "when": "375",
+    "date": null,
+    "title": "Le Grand Conseil Génétique",
+    "summary": "Le Concile confie à un conseil permanent installé sur Équinoxe la mise en commun des avancées génétiques des nations.",
+    "source": "LDB1, p. 17"
+  },
+  {
+    "when": "375",
+    "date": null,
+    "title": "L’espace devient un projet commun",
+    "summary": "Les États conviennent d’entretenir ensemble le dernier site de lancement terrestre et de recoloniser les stations orbitales sous statut neutre.",
+    "source": "LDB1, p. 17"
+  },
+  {
+    "when": "376–400",
+    "date": null,
+    "title": "La diplomatie d’Équinoxe",
+    "summary": "Les conflits reculent. De nouvelles communautés fondées par les grandes puissances s’émancipent rapidement.",
+    "source": "LDB1, p. 17"
+  },
+  {
+    "when": "400",
+    "date": null,
+    "title": "Paul Quercy découvre la grotte d’Arlis",
+    "summary": "Une immense cavité abritant un écosystème inattendu rend possible l’établissement d’une communauté polaire.",
+    "source": "LDB1, p. 34"
+  },
+  {
+    "when": "408",
+    "date": null,
+    "title": "Le secret des plantes d’Arlis",
+    "summary": "Les chercheurs identifient les végétaux comme des machines semi-organiques conçues par les Généticiens.",
+    "source": "LDB1, p. 34"
+  },
+  {
+    "when": "440",
+    "date": null,
+    "title": "Schisme du Trident",
+    "summary": "Tristan Lesark quitte Équinoxe avec des fidèles et plusieurs bâtiments militaires. Arimatti refuse de les arrêter.",
+    "source": "LDB1, p. 42–43"
+  },
+  {
+    "when": "448",
+    "date": null,
+    "title": "Premières attaques du Soleil Noir",
+    "summary": "Les dissidents frappent des installations du Culte du Trident et ouvrent un conflit durable.",
+    "source": "LDB1, p. 43"
+  },
+  {
+    "when": "467",
+    "date": null,
+    "title": "Le projet d’Omar Selanko",
+    "summary": "Depuis Galia, Selanko propose aux communautés méditerranéennes de réunir leurs ressources.",
+    "source": "LDB1, p. 45"
+  },
+  {
+    "when": "468",
+    "date": null,
+    "title": "Accord commercial avec l’Hégémonie",
+    "summary": "La Ligue Rouge signe un accord qui permet le retour d’Aaron Urik, élevé en territoire hégémonien.",
+    "source": "LDB1, p. 30"
+  },
+  {
+    "when": "469",
+    "date": null,
+    "title": "Le complot du baron Narval",
+    "summary": "Les agents d’Omar révèlent les préparatifs contre Galia et la présence de porteurs de parasites infiltrés dans les communautés.",
+    "source": "LDB1, p. 46"
+  },
+  {
+    "when": "26 mars 469",
+    "date": {
+      "year": 469,
+      "month": 3,
+      "day": 26
+    },
+    "title": "La Nuit Hérétique",
+    "summary": "Les communautés éliminent les représentants de la Voix Divine et lancent leurs flottes contre Calnaïs. Six jours de combats aboutissent à la destruction de la cité.",
+    "source": "LDB1, p. 46"
+  },
+  {
+    "when": "474 (déduit)",
+    "date": null,
+    "title": "Aaron Urik accède au pouvoir",
+    "summary": "Six ans après son retour, le nouveau dirigeant de la Ligue Rouge ouvre des négociations pour se rapprocher de l’Hégémonie.",
+    "source": "LDB1, p. 30"
+  },
+  {
+    "when": "477",
+    "date": null,
+    "title": "Destruction de Clanaon",
+    "summary": "Les forces de Ziar détruisent la communauté frontalière. Les Méditerranéens repoussent l’invasion. L’Empire de Ziar s’effondre quelques mois plus tard.",
+    "source": "LDB1, p. 46"
+  },
+  {
+    "when": "478",
+    "date": null,
+    "title": "Fondation de l’Union Méditerranéenne",
+    "summary": "Une semaine après la mort d’Omar Selanko, l’Union se constitue et s’allie aux restes de Ziar et des États du Rift.",
+    "source": "LDB1, p. 46"
+  },
+  {
+    "when": "498",
+    "date": null,
+    "title": "Réouverture de la base lunaire",
+    "summary": "Les communautés remettent en service l’installation lunaire et relancent l’exploration spatiale.",
+    "source": "LDB1, p. 17"
+  },
+  {
+    "when": "512",
+    "date": null,
+    "title": "Fondation de l’Alliance Polaire",
+    "summary": "Autour d’Arlis, plusieurs communautés se fédèrent sous l’autorité du primarque Alexandre.",
+    "source": "LDB1, p. 34"
+  },
+  {
+    "when": "543",
+    "date": null,
+    "title": "Les androïdes d’Arlis",
+    "summary": "L’exploitation des recherches impériales permet à l’Alliance Polaire de produire des androïdes et des cyborgs.",
+    "source": "LDB1, p. 34"
+  },
+  {
+    "when": "543",
+    "date": null,
+    "title": "Pietrich Van Dyn dirige l’Union",
+    "summary": "Le nouveau dirigeant poursuit le développement territorial de l’Union Méditerranéenne.",
+    "source": "LDB1, p. 46"
+  },
+  {
+    "when": "544",
+    "date": null,
+    "title": "Élection de Laelia Trenton",
+    "summary": "La présidente du Conseil corallien privilégie les échanges entre nations et la coopération contre la piraterie.",
+    "source": "LDB1, p. 39"
+  },
+  {
+    "when": "548",
+    "date": null,
+    "title": "Viramis devient haut amiral",
+    "summary": "L’Hégémonie confie sa marine à Viramis. Il ordonne la construction de l’Atlantis. En 566, sa flotte domine les océans.",
+    "source": "LDB1, p. 21"
+  },
+  {
+    "when": "560",
+    "date": null,
+    "title": "Épidémie à Équinoxe",
+    "summary": "Un quartier entier est incendié avec ses habitants sur ordre des autorités pour endiguer la contagion.",
+    "source": "LDB1, p. 43, 45"
+  },
+  {
+    "when": "560",
+    "date": null,
+    "title": "Udson face à Maul",
+    "summary": "Après le rachat de Maul par l’Alliance Polaire, l’Hégémonie finance une station concurrente dans la baie d’Hudson.",
+    "source": "LDB1, p. 68"
+  },
+  {
+    "when": "561",
+    "date": null,
+    "title": "Le sac de Kathaï",
+    "summary": "Les Licornes se font connaître en combattant aux côtés d’Eric Main-gauche et d’Andrack Six-dents.",
+    "source": "LDB1, p. 57"
+  },
+  {
+    "when": "564",
+    "date": null,
+    "title": "La panique d’Équinoxe",
+    "summary": "La répression sanglante de la panique marque la mémoire de la cité.",
+    "source": "LDB1, p. 45"
+  },
+  {
+    "when": "565",
+    "date": null,
+    "title": "La crise génétique demeure",
+    "summary": "Aucun traitement ne résout encore la stérilité ou la dégénérescence. Les dépôts impériaux restent très convoités.",
+    "source": "LDB1, p. 17"
+  },
+  {
+    "when": "566",
+    "date": null,
+    "title": "La Ligue face au déclin",
+    "summary": "Les pertes de guerre et la déportation de personnes fécondes menacent la survie de la Ligue Rouge.",
+    "source": "LDB1, p. 30"
+  },
+  {
+    "when": "566–569",
+    "date": null,
+    "title": "Les navires de l’Alliance Azure",
+    "summary": "Plusieurs bâtiments de l’ancienne Alliance réapparaissent sans explication établie.",
+    "source": "LDB1, p. 18"
+  },
+  {
+    "when": "566–569",
+    "date": null,
+    "title": "Destruction de Phalèone",
+    "summary": "Une petite communauté au nord de l’Hégémonie disparaît dans des circonstances inexpliquées.",
+    "source": "LDB1, p. 18"
+  },
+  {
+    "when": "566–569",
+    "date": null,
+    "title": "Les expéditions vers Europe",
+    "summary": "Depuis la station martienne, les expéditions vers Jupiter remportent leurs premiers succès dans la reconquête de la base Europe.",
+    "source": "LDB1, p. 18"
+  },
+  {
+    "when": "567",
+    "date": null,
+    "title": "La directive Exeter",
+    "summary": "Les Patriarches engagent la flotte de Viramis dans un plan dirigé contre la Ligue Rouge, le Corail et le Trident.",
+    "source": "LDB1, p. 21"
+  },
+  {
+    "when": "23 juin 567",
+    "date": {
+      "year": 567,
+      "month": 6,
+      "day": 23
+    },
+    "title": "Attaque de Fuego Liberdad",
+    "summary": "Face aux pirates, Fuego appelle l’Atlantis. Le secours tourne à l’occupation et les Hégémoniens s’emparent d’un dépôt généticien.",
+    "source": "LDB1, p. 17–18, 51"
+  },
+  {
+    "when": "23 juin 567",
+    "date": {
+      "year": 567,
+      "month": 6,
+      "day": 23
+    },
+    "title": "Trêve avec les Foreurs",
+    "summary": "Une délégation négocie avec des représentants de l’Hégémonie. La rencontre révèle la diversité des Foreurs et le raffinement de leur artisanat.",
+    "source": "LDB1, p. 93"
+  },
+  {
+    "when": "Quelques jours après le 23 juin 567",
+    "date": null,
+    "title": "L’Atlantis s’échoue",
+    "summary": "L’Argonaute de Telkran Raljik affronte le navire amiral hégémonien. L’échouage ne suffit pas à empêcher la saisie du dépôt.",
+    "source": "LDB1, p. 17–18, 21"
+  },
+  {
+    "when": "Milieu de 567",
+    "date": null,
+    "title": "Mise en service de l’Artémis",
+    "summary": "Le second bâtiment de classe Atlantis entre en service pendant les manœuvres hégémoniennes.",
+    "source": "LDB1, p. 18"
+  },
+  {
+    "when": "567",
+    "date": null,
+    "title": "Tirs orbitaux en Amérique du Sud",
+    "summary": "Des tirs d’armes satellitaires sont détectés près d’une flotte de guerre hégémonienne.",
+    "source": "LDB1, p. 18"
+  },
+  {
+    "when": "567",
+    "date": null,
+    "title": "Opération Minos",
+    "summary": "Craignant une attaque imminente, la Ligue prépare une frappe contre l’Hégémonie par la surface. Elle finit par annuler l’opération.",
+    "source": "LDB1, p. 18, 30"
+  },
+  {
+    "when": "567",
+    "date": null,
+    "title": "Llend attaquée",
+    "summary": "Les flottes pirates s’unissent après l’attaque de la station de loisirs. L’identité de l’adversaire reste incertaine.",
+    "source": "LDB1, p. 18"
+  },
+  {
+    "when": "567, projet",
+    "date": null,
+    "title": "La souveraineté de Sao",
+    "summary": "La principauté de Daverick envisage de devenir un État souverain. Le texte ne confirme pas que la transition a eu lieu.",
+    "source": "LDB1, p. 67"
+  },
+  {
+    "when": "567–568",
+    "date": null,
+    "title": "La guerre des espions",
+    "summary": "L’assassinat d’un ambassadeur hégémonien sur Équinoxe déclenche une lutte clandestine qui éprouve les services de Sernéa.",
+    "source": "LDB1, p. 18, 43"
+  },
+  {
+    "when": "567–568",
+    "date": null,
+    "title": "Rupture de la trêve",
+    "summary": "Après quelques mois de paix, les Foreurs reprennent leurs attaques contre les installations hégémoniennes.",
+    "source": "LDB1, p. 21–22"
+  },
+  {
+    "when": "567–568",
+    "date": null,
+    "title": "Abandon de l’offensive Exeter",
+    "summary": "Viramis ordonne l’arrêt de l’opération. Des extrémistes du Prisme résistent et les relations avec l’Alliance Polaire se tendent.",
+    "source": "LDB1, p. 21–22, 34"
+  },
+  {
+    "when": "568",
+    "date": null,
+    "title": "Purges en Hégémonie",
+    "summary": "Après avoir évité la guerre ouverte, Viramis tente de reprendre le contrôle de ses propres services.",
+    "source": "LDB1, p. 22"
+  },
+  {
+    "when": "568",
+    "date": null,
+    "title": "Bataille du Sillon Lau-Havre",
+    "summary": "Les pirates infligent une défaite à une flotte de l’Alliance Polaire.",
+    "source": "LDB1, p. 34"
+  },
+  {
+    "when": "568",
+    "date": null,
+    "title": "L’affaire Palia",
+    "summary": "Après l’abordage d’un navire affrété par Palia, les autorités coralliennes recherchent Meslar Main Rouge. Le bâtiment a été détruit.",
+    "source": "LDB1, p. 39"
+  },
+  {
+    "when": "Fin 568",
+    "date": null,
+    "title": "Une maladie dans les ports coralliens",
+    "summary": "Des victimes sont retrouvées desséchées. Les symptômes évoquent un vieillissement brutal et inquiètent les autorités.",
+    "source": "LDB1, p. 18, 39"
+  },
+  {
+    "when": "569",
+    "date": null,
+    "title": "Naissance d’Amazonia et de Rodhia",
+    "summary": "Le récit historique présente deux nouvelles nations. La carte des zones d’influence les mentionne déjà en 568.",
+    "source": "LDB1, p. 18 et carte des zones d’influence, PDF p. 287"
+  },
+  {
+    "when": "569",
+    "date": null,
+    "title": "L’Union Méditerranéenne s’affirme",
+    "summary": "L’Union accède au rang de grande puissance. Sa supériorité technologique sur l’Hégémonie reste discutée.",
+    "source": "LDB1, p. 18"
+  },
+  {
+    "when": "Sans date précise",
+    "date": null,
+    "title": "Le Trident reçu en Amazonia",
+    "summary": "Le roi Basanf reçoit des émissaires du Culte dans la capitale de cette nation dont la prospérité repose sur l’industrie pharmaceutique.",
+    "source": "LDB1, p. 49"
+  },
+  {
+    "when": "Sans date précise",
+    "date": null,
+    "title": "Rodhe devient Rodhia",
+    "summary": "La découverte de machines de l’Alliance Azure transforme Rodhe. Victorius succède à Paul Gan après la mort accidentelle de ce dernier et des représentants du Trident rejoignent le Conseil.",
+    "source": "LDB1, p. 51"
+  },
+  {
+    "when": "Sans date précise",
+    "date": null,
+    "title": "Le Léviathan détruit une flotte polaire",
+    "summary": "Une incursion dans les eaux de la communauté du Léviathan coûte une flotte à l’Alliance. Le Primarque envisage des représailles.",
+    "source": "LDB1, p. 34"
+  }
+]

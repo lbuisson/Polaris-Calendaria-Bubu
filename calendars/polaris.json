@@ -1,0 +1,165 @@
+{
+  "id": "custom-polaris",
+  "name": "Polaris — Alliance Azure",
+  "metadata": {
+    "id": "custom-polaris",
+    "system": "Polaris 3.1",
+    "author": "Laurent BUISSON « bubu »",
+    "isCustom": true,
+    "description": "An 0 de l’Alliance Azure. Chronologie dans les paramètres de Polaris Calendaria."
+  },
+  "years": {
+    "yearZero": 0,
+    "firstWeekday": 0
+  },
+  "leapYearConfig": {
+    "rule": "gregorian",
+    "start": 0
+  },
+  "months": {
+    "values": {
+      "polarism1xxxxxxx": {
+        "name": "Janvier",
+        "ordinal": 1,
+        "abbreviation": "Janv.",
+        "days": 31
+      },
+      "polarism2xxxxxxx": {
+        "name": "Février",
+        "ordinal": 2,
+        "abbreviation": "Févr.",
+        "days": 28,
+        "leapDays": 29
+      },
+      "polarism3xxxxxxx": {
+        "name": "Mars",
+        "ordinal": 3,
+        "abbreviation": "Mars",
+        "days": 31
+      },
+      "polarism4xxxxxxx": {
+        "name": "Avril",
+        "ordinal": 4,
+        "abbreviation": "Avr.",
+        "days": 30
+      },
+      "polarism5xxxxxxx": {
+        "name": "Mai",
+        "ordinal": 5,
+        "abbreviation": "Mai",
+        "days": 31
+      },
+      "polarism6xxxxxxx": {
+        "name": "Juin",
+        "ordinal": 6,
+        "abbreviation": "Juin",
+        "days": 30
+      },
+      "polarism7xxxxxxx": {
+        "name": "Juillet",
+        "ordinal": 7,
+        "abbreviation": "Juil.",
+        "days": 31
+      },
+      "polarism8xxxxxxx": {
+        "name": "Août",
+        "ordinal": 8,
+        "abbreviation": "Août",
+        "days": 31
+      },
+      "polarism9xxxxxxx": {
+        "name": "Septembre",
+        "ordinal": 9,
+        "abbreviation": "Sept.",
+        "days": 30
+      },
+      "polarism10xxxxxx": {
+        "name": "Octobre",
+        "ordinal": 10,
+        "abbreviation": "Oct.",
+        "days": 31
+      },
+      "polarism11xxxxxx": {
+        "name": "Novembre",
+        "ordinal": 11,
+        "abbreviation": "Nov.",
+        "days": 30
+      },
+      "polarism12xxxxxx": {
+        "name": "Décembre",
+        "ordinal": 12,
+        "abbreviation": "Déc.",
+        "days": 31
+      }
+    }
+  },
+  "days": {
+    "values": {
+      "polarisd1xxxxxxx": {
+        "name": "Lundi",
+        "ordinal": 1,
+        "abbreviation": "Lun."
+      },
+      "polarisd2xxxxxxx": {
+        "name": "Mardi",
+        "ordinal": 2,
+        "abbreviation": "Mar."
+      },
+      "polarisd3xxxxxxx": {
+        "name": "Mercredi",
+        "ordinal": 3,
+        "abbreviation": "Mer."
+      },
+      "polarisd4xxxxxxx": {
+        "name": "Jeudi",
+        "ordinal": 4,
+        "abbreviation": "Jeu."
+      },
+      "polarisd5xxxxxxx": {
+        "name": "Vendredi",
+        "ordinal": 5,
+        "abbreviation": "Ven."
+      },
+      "polarisd6xxxxxxx": {
+        "name": "Samedi",
+        "ordinal": 6,
+        "abbreviation": "Sam."
+      },
+      "polarisd7xxxxxxx": {
+        "name": "Dimanche",
+        "ordinal": 7,
+        "abbreviation": "Dim."
+      }
+    },
+    "daysPerYear": 365,
+    "hoursPerDay": 24,
+    "minutesPerHour": 60,
+    "secondsPerMinute": 60
+  },
+  "seasons": {
+    "values": {}
+  },
+  "eras": {},
+  "moons": {},
+  "festivals": {},
+  "cycles": {},
+  "canonicalHours": {},
+  "daylight": {
+    "enabled": false
+  },
+  "weeks": {
+    "enabled": false,
+    "type": "year-based",
+    "names": {}
+  },
+  "dateFormats": {
+    "short": "D MMM",
+    "long": "D MMMM Y",
+    "full": "D MMMM Y",
+    "time": "HH:mm",
+    "time12": "h:mm a",
+    "weekHeader": "[Semaine] W — Y",
+    "yearHeader": "Y",
+    "yearLabel": "Y"
+  }
+}
