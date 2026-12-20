@@ -1,6 +1,6 @@
 # Polaris Calendaria — Bubu
 
-[💗 Soutenir mon travail sur GitHub Sponsors](https://github.com/sponsors/lbuisson)
+[💗 Soutenir mon travail sur GitHub Sponsors](https://github.com/sponsors/lbuisson?utm_source=chatgpt.com)
 
 **Version 0.3.0** · Foundry VTT 14 · Calendaria 1.4.13 · Français
 
@@ -51,6 +51,15 @@ La recette en jeu reste à effectuer. Dans un monde de test, vérifiez la persis
 
 ## Crédits
 
-Calendrier et adaptation pour Foundry VTT par **Laurent BUISSON « bubu »**. Projet communautaire non officiel pour le jeu de rôle **Polaris**, créé par Philippe Tessier. Les droits sur l’univers et les ouvrages appartiennent à leurs titulaires respectifs. Calendaria est développé par Tyler (Sayshal). Aucun PDF du jeu n’est distribué.
+### Univers de Polaris
 
-[💗 Soutenir mon travail sur GitHub Sponsors](https://github.com/sponsors/lbuisson)
+**Polaris**, un jeu de rôle de Philippe TESSIER.<br>
+© 2016 Black Book Editions - Tous droits réservés.
+
+### Calendrier et module Foundry VTT
+
+Création communautaire indépendante de Laurent Buisson (bubu). Chronologie, développement et documentation réalisés avec l’aide de l’IA. Projet sans affiliation officielle avec les éditeurs de Polaris et de Foundry VTT ni avec Tyler (Sayshal), auteur de [Calendaria](https://foundryvtt.com/packages/calendaria). Aucun PDF du jeu n’est distribué.
+
+Ce calendrier vous plaît ? Vous pouvez soutenir le travail de Laurent sur Polaris.
+
+[💗 Soutenir mon travail sur GitHub Sponsors](https://github.com/sponsors/lbuisson?utm_source=chatgpt.com)
