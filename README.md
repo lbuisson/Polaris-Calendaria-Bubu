@@ -6,7 +6,7 @@
 
 Retrouvez les événements de Polaris 3.1 dans la chronologie du MJ. Recherchez un lieu, un nom, une année ou un ouvrage, puis importez les notes qui concernent votre campagne. Les événements ponctuels et les fêtes annuelles s’importent séparément.
 
-[Manifeste Foundry](https://raw.githubusercontent.com/lbuisson/Polaris-Calendaria-Bubu/main/module.json) · [Archive installable](https://raw.githubusercontent.com/lbuisson/Polaris-Calendaria-Bubu/main/dist/polaris-calendaria-0.3.0.zip) · [Chronologie complète du MJ](chronologie-polaris.md) · [Sources et arbitrages](SOURCES.md)
+[Chronologie complète du MJ](chronologie-polaris.md) · [Sources et arbitrages](SOURCES.md)
 
 | Vue | Entrées | Utilisation |
 | --- | ---: | --- |
