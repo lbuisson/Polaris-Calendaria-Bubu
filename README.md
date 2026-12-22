@@ -4,7 +4,7 @@
 
 [💗 Soutenir mon travail sur GitHub Sponsors](https://github.com/sponsors/lbuisson?utm_source=chatgpt.com)
 
-[Publication v1.0.0](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v1.0.0) · [Télécharger le ZIP 1.0.0](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v1.0.0/polaris-calendaria-1.0.0.zip) · [Manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json)
+[Manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json)
 
 ## Installation rapide
 
