@@ -4,7 +4,9 @@ const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8"
 const manifest = JSON.parse(read("module.json"));
 const cal = JSON.parse(read("calendars/polaris.json"));
 const data = JSON.parse(read("chronologie.json"));
-assert.equal(manifest.version, "0.3.0");
+assert.equal(manifest.version, "1.0.0");
+assert.equal(manifest.manifest, manifest.url + "/releases/latest/download/module.json");
+assert.equal(manifest.download, manifest.url + "/releases/download/v" + manifest.version + "/" + manifest.id + "-" + manifest.version + ".zip");
 assert.equal(cal.years.yearZero, 0);
 assert.equal(Object.keys(cal.days.values).length, 7);
 const months = Object.values(cal.months.values);

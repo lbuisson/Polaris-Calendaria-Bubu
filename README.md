@@ -2,11 +2,11 @@
 
 [💗 Soutenir mon travail sur GitHub Sponsors](https://github.com/sponsors/lbuisson?utm_source=chatgpt.com)
 
-**Version 0.3.0** · Foundry VTT 14 · Calendaria 1.4.13 · Français
+**Version 1.0.0** · Foundry VTT 14 · Calendaria 1.4.13 · Français
 
 Retrouvez les événements de Polaris 3.1 dans la chronologie du MJ. Recherchez un lieu, un nom, une année ou un ouvrage, puis importez les notes qui concernent votre campagne. Les événements ponctuels et les fêtes annuelles s’importent séparément.
 
-[Chronologie complète du MJ](chronologie-polaris.md) · [Sources et arbitrages](SOURCES.md)
+[Publication 1.0.0](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v1.0.0) · [Archive installable](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v1.0.0/polaris-calendaria-1.0.0.zip) · [Chronologie complète du MJ](chronologie-polaris.md) · [Sources et arbitrages](SOURCES.md)
 
 | Vue | Entrées | Utilisation |
 | --- | ---: | --- |
@@ -23,7 +23,7 @@ Les références et les résumés dévoilent des secrets de campagne, notamment 
 1. Dans la configuration de Foundry, ouvrez **Modules complémentaires → Installer un module**. Collez l’adresse suivante dans le champ URL du manifeste.
 
    ```text
-   https://raw.githubusercontent.com/lbuisson/Polaris-Calendaria-Bubu/main/module.json
+   https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json
    ```
 
 2. Installez [Calendaria](https://foundryvtt.com/packages/calendaria) et ses dépendances, dont 3DS Atlas. Activez les modules dans le monde.
@@ -38,6 +38,7 @@ Les notes sont créées en mode secret, sans rappel. Elles sont ensuite modifiab
 
 Sauvegardez le monde avant une migration. Dans Foundry, utilisez la mise à jour du module puis rechargez le monde.
 
+- **Depuis la 0.3.0** — Les données et l’identifiant du calendrier sont inchangés. Conservez vos notes et vos fêtes. Aucun nouvel import n’est nécessaire.
 - **Depuis la 0.2.0** — Gardez le calendrier existant. Les six notes d’origine conservent leurs titres et leurs dates. Si elles sont intactes, un import historique complet ajoute 106 notes. Les notes déjà présentes ne sont pas réécrites.
 - **Depuis la 0.1.1** — L’ancien ZIP contenait une définition JSON avec six événements dans les fêtes. Le nouveau calendrier utilise l’identifiant `custom-polaris` et crée les événements comme notes ponctuelles. Conservez une copie de votre calendrier. Si vous avez déjà importé les anciennes fêtes dans le calendrier cible, vérifiez-les avant l’import des six dates. Les anciennes fêtes ne sont ni supprimées ni converties automatiquement.
 
