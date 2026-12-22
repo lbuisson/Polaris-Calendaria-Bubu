@@ -1,12 +1,28 @@
-# Polaris Calendaria — Bubu
+# Polaris Calendaria — Bubu 1.0.0
+
+**Version stable publiée le 22 décembre 2026** · Foundry VTT 14 · Calendaria 1.4.13 · Français
 
 [💗 Soutenir mon travail sur GitHub Sponsors](https://github.com/sponsors/lbuisson?utm_source=chatgpt.com)
 
-**Version 1.0.0** · Foundry VTT 14 · Calendaria 1.4.13 · Français
+[Publication v1.0.0](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v1.0.0) · [Télécharger le ZIP 1.0.0](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v1.0.0/polaris-calendaria-1.0.0.zip) · [Manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json)
 
-Retrouvez les événements de Polaris 3.1 dans la chronologie du MJ. Recherchez un lieu, un nom, une année ou un ouvrage, puis importez les notes qui concernent votre campagne. Les événements ponctuels et les fêtes annuelles s’importent séparément.
+## Installation rapide
 
-[Publication 1.0.0](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v1.0.0) · [Archive installable](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v1.0.0/polaris-calendaria-1.0.0.zip) · [Chronologie complète du MJ](chronologie-polaris.md) · [Sources et arbitrages](SOURCES.md)
+Dans Foundry VTT, ouvrez **Modules complémentaires → Installer un module** et collez cette adresse dans **URL du manifeste**.
+
+```text
+https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json
+```
+
+Installez [Calendaria](https://foundryvtt.com/packages/calendaria) et ses dépendances, dont 3DS Atlas. Activez les modules dans le monde.
+
+**Vous utilisez déjà la 0.3.0 ?** Mettez le module à jour puis rechargez le monde. Vos notes et vos fêtes sont conservées. Aucun nouvel import n’est nécessaire.
+
+## Chronologie de Polaris 3.1
+
+Le MJ peut rechercher un lieu, un nom, une année ou un ouvrage, puis choisir les notes à importer. Les événements ponctuels et les fêtes annuelles s’importent séparément.
+
+[Chronologie complète du MJ](chronologie-polaris.md) · [Sources et arbitrages](SOURCES.md)
 
 | Vue | Entrées | Utilisation |
 | --- | ---: | --- |
@@ -18,19 +34,12 @@ Retrouvez les événements de Polaris 3.1 dans la chronologie du MJ. Recherchez 
 
 Les références et les résumés dévoilent des secrets de campagne, notamment les événements de *Domination*. La fenêtre est réservée au MJ. Les fichiers installés et le dépôt public restent lisibles par toute personne qui y accède.
 
-## Installation
+## Première configuration dans Calendaria
 
-1. Dans la configuration de Foundry, ouvrez **Modules complémentaires → Installer un module**. Collez l’adresse suivante dans le champ URL du manifeste.
-
-   ```text
-   https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json
-   ```
-
-2. Installez [Calendaria](https://foundryvtt.com/packages/calendaria) et ses dépendances, dont 3DS Atlas. Activez les modules dans le monde.
-3. En tant que MJ, ouvrez **Paramètres du jeu → Configurer les paramètres → Polaris Calendaria — Bubu → Ouvrir la chronologie**.
-4. Cliquez sur **Ajouter le calendrier**. Sélectionnez **Polaris — Alliance Azure** dans Calendaria puis rechargez le monde. Contrôlez la date affichée. Le module n’active aucun calendrier et ne règle pas l’horloge.
-5. Pour importer les dates historiques, choisissez **Dates précises**. Laissez la recherche vide pour les 112 notes ou filtrez la liste avant de cliquer sur **Importer**. Exemple avec « 23 juin 567 » pour ne retenir que Fuego Liberdad et la trêve avec les Foreurs.
-6. Passez à **Fêtes annuelles**, effacez votre recherche et choisissez une nation ou toutes. Chaque note se répète à partir de l’année active du monde. Cette année de départ est un réglage de campagne. Elle ne prétend pas dater la création des fêtes.
+1. En tant que MJ, ouvrez **Paramètres du jeu → Configurer les paramètres → Polaris Calendaria — Bubu → Ouvrir la chronologie**.
+2. Cliquez sur **Ajouter le calendrier**. Sélectionnez **Polaris — Alliance Azure** dans Calendaria puis rechargez le monde. Contrôlez la date affichée. Le module n’active aucun calendrier et ne règle pas l’horloge.
+3. Pour importer les dates historiques, choisissez **Dates précises**. Laissez la recherche vide pour les 112 notes ou filtrez la liste avant de cliquer sur **Importer**. Exemple avec « 23 juin 567 » pour ne retenir que Fuego Liberdad et la trêve avec les Foreurs.
+4. Passez à **Fêtes annuelles**, effacez votre recherche et choisissez une nation ou toutes. Chaque note se répète à partir de l’année active du monde. Cette année de départ est un réglage de campagne. Elle ne prétend pas dater la création des fêtes.
 
 Les notes sont créées en mode secret, sans rappel. Elles sont ensuite modifiables dans Calendaria. Fermer la fenêtre suspend l’import après la note en cours. Relancez le même filtre pour compléter la sélection. **Tout consulter** permet de parcourir les données sans importer.
 
