@@ -41,3 +41,9 @@ Les bornes sont inclusives. Hégémonie (PDF 30) couvre la séquence de Fuego Li
 ## Renseignements
 
 Les 29 dépêches sont des reformulations de rumeurs d’Univers (PDF 17, 87–88) et d’Hégémonie (PDF 29). Seul le texte de diffusion part dans le chat. La fiabilité, les divergences et les liens chronologiques sont réservés au panneau MJ. Un mois ou une partie de mois laisse la décision au MJ. Les versions divergentes sur Phalèone restent distinctes. Les formulations officielles ou mensongères ne remplacent pas la chronologie.
+
+## Usages et navigation
+
+Les 58 fêtes proviennent des calendriers nationaux. Les usages complémentaires reprennent République du Corail (PDF 19–20), Alliance Polaire (19–20), Union Méditerranéenne (29), Amazonia (73), Hégémonie (32) et Ligue Rouge (31). Lorsque la création de la fête ou le fait commémoré est explicitement daté, une borne empêche un nouvel import antérieur à ce repère. Ce garde-fou ne précise pas l’année de la première célébration. Les fêtes déjà installées ne sont pas décalées.
+
+Chaque fiche de navigation indique sa page PDF. Les profondeurs ne sont filtrées que si une plage ou la surface sont indiquées. Le tirage uniforme est un choix de consultation, sans fréquence officielle. Aucun malus n’est appliqué automatiquement.

@@ -56,7 +56,7 @@ export function selectEvents(events,query="",kind="history",nation="",from=null,
   });
 }
 export function config(e,year) {
-  const d=e.annual, startDate=d?{...d,year}:e.date;
+  const d=e.annual, startDate=d?{...d,year:Math.max(year,e.since??year)}:e.date;
   return {name:e.title,startDate,...(e.endDate?{endDate:e.endDate}:{}),
     conditionTree:d?{type:"group",mode:"and",children:["month","day"].map(field=>({type:"condition",field,op:"==",value:d[field]}))}:null,
     allDay:true,visibility:"secret",reminderType:"none",openSheet:false,

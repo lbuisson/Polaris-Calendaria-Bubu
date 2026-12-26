@@ -3164,7 +3164,8 @@
     },
     "nation": "République du Corail",
     "source": "République du Corail (PDF 19)",
-    "id": "pa0335"
+    "id": "pa0335",
+    "since": 296
   },
   {
     "title": "République du Corail — Jour de la Mère",
@@ -3177,7 +3178,8 @@
     },
     "nation": "République du Corail",
     "source": "République du Corail (PDF 19)",
-    "id": "pa0336"
+    "id": "pa0336",
+    "since": 568
   },
   {
     "title": "République du Corail — Fondation de la République",
@@ -3359,7 +3361,8 @@
     },
     "nation": "Alliance Polaire",
     "source": "Alliance Polaire (PDF 19)",
-    "id": "pa0350"
+    "id": "pa0350",
+    "since": 460
   },
   {
     "title": "Alliance Polaire — Jour du Primarque",
@@ -3424,7 +3427,8 @@
     },
     "nation": "Union Méditerranéenne",
     "source": "Union Méditerranéenne (PDF 29)",
-    "id": "pa0355"
+    "id": "pa0355",
+    "since": 469
   },
   {
     "title": "Union Méditerranéenne — Fête du labeur",
@@ -3450,7 +3454,8 @@
     },
     "nation": "Union Méditerranéenne",
     "source": "Union Méditerranéenne (PDF 29)",
-    "id": "pa0357"
+    "id": "pa0357",
+    "since": 478
   },
   {
     "title": "Union Méditerranéenne — Fêtes des Maisons Marchandes",
@@ -3684,7 +3689,8 @@
     },
     "nation": "Hégémonie",
     "source": "Hégémonie (PDF 32)",
-    "id": "pa0375"
+    "id": "pa0375",
+    "since": 280
   },
   {
     "title": "Hégémonie — Victoire de décembre",
@@ -3697,7 +3703,8 @@
     },
     "nation": "Hégémonie",
     "source": "Hégémonie (PDF 32)",
-    "id": "pa0376"
+    "id": "pa0376",
+    "since": 362
   },
   {
     "title": "Hégémonie — Ascension",
@@ -3723,7 +3730,8 @@
     },
     "nation": "Ligue Rouge",
     "source": "Ligue Rouge (PDF 31)",
-    "id": "pa0378"
+    "id": "pa0378",
+    "since": 302
   },
   {
     "title": "Ligue Rouge — Anniversaire de Khan Urik",
@@ -3749,7 +3757,8 @@
     },
     "nation": "Ligue Rouge",
     "source": "Ligue Rouge (PDF 31)",
-    "id": "pa0380"
+    "id": "pa0380",
+    "since": 340
   },
   {
     "title": "Ligue Rouge — Hommage à Paul Devraverit",
@@ -3762,7 +3771,8 @@
     },
     "nation": "Ligue Rouge",
     "source": "Ligue Rouge (PDF 31)",
-    "id": "pa0381"
+    "id": "pa0381",
+    "since": 339
   },
   {
     "title": "Ligue Rouge — Armistice de 339",
@@ -3775,7 +3785,8 @@
     },
     "nation": "Ligue Rouge",
     "source": "Ligue Rouge (PDF 31)",
-    "id": "pa0382"
+    "id": "pa0382",
+    "since": 339
   },
   {
     "title": "Ligue Rouge — Fête de la fécondité",
@@ -3801,7 +3812,8 @@
     },
     "nation": "Ligue Rouge",
     "source": "Ligue Rouge (PDF 31)",
-    "id": "pa0384"
+    "id": "pa0384",
+    "since": 376
   },
   {
     "title": "Ligue Rouge — Grand Conseil de Nazca",
@@ -3866,7 +3878,8 @@
     },
     "nation": "Ligue Rouge",
     "source": "Ligue Rouge (PDF 31)",
-    "id": "pa0389"
+    "id": "pa0389",
+    "since": 337
   },
   {
     "title": "Ligue Rouge — Mémoire du massacre de Nazca",
@@ -3879,7 +3892,8 @@
     },
     "nation": "Ligue Rouge",
     "source": "Ligue Rouge (PDF 31)",
-    "id": "pa0390"
+    "id": "pa0390",
+    "since": 362
   },
   {
     "title": "Ligue Rouge — Journée du Souvenir",

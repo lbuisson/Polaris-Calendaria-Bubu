@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import {readFileSync} from "node:fs";
+import {waters,eligibleWaters,holiday,usages} from "../milieu.mjs";
+import {config} from "../core.mjs";
+const events=JSON.parse(readFileSync(new URL("../chronologie.json",import.meta.url)));
+assert.equal(waters.length,12);assert.equal(new Set(waters.map(w=>w.nation)).size,6);
+assert(waters.every(w=>w.source&&w.text&&w.mj));
+assert(Object.keys(usages).every(id=>events.find(e=>e.id===id)?.annual));
+const mother=events.find(e=>e.title.endsWith("Jour de la Mère"));
+assert(!holiday(mother,567));assert.equal(config(mother,567).startDate.year,568);
+assert.equal(eligibleWaters("République du Corail",250).length,2);
+assert.equal(eligibleWaters("République du Corail",301).length,1);
+console.log("OK · 12 fiches de navigation, 6 nations, bornes des fêtes");
