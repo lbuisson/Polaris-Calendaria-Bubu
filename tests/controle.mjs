@@ -52,8 +52,8 @@ const mock={
 const saved = Object.getOwnPropertyDescriptors(globalThis);
 const mocks = {
  foundry:{applications:{api:{DialogV2:class{}}}},
- Hooks:{once:(name,cb)=>cb()},
- game:{user:{isGM:true},settings:{registerMenu:(id,k,opts)=>{assert.equal(id,manifest.id); menu=opts;}}},
+ Hooks:{once:(name,cb)=>{if(name==="init")cb();},on:()=>{}},
+ game:{user:{isGM:true},settings:{register:()=>{},registerMenu:(id,k,opts)=>{assert.equal(id,manifest.id); menu=opts;}}},
  CALENDARIA:mock,
  fetch:async url=>({ok:true,json:async()=>JSON.parse(readFileSync(url,"utf8"))}),
  document:{createElement:()=>({})}

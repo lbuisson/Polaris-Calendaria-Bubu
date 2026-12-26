@@ -21,3 +21,13 @@
 .pc-app label{color:inherit}
 .pc-app button{white-space:normal}
 .pc-app .pc-row input.pc-grow{width:auto}
+.pc-hud{position:fixed;bottom:85px;left:85px;z-index:65;width:214px;box-shadow:0 6px 24px #0007;border-left:3px solid var(--ice);background:linear-gradient(130deg,#113951,#061923)}
+.pc-hud small,.pc-hud span{display:block;color:var(--salt);overflow-wrap:anywhere}
+.pc-hud strong{display:block;color:var(--ice);font:32px/1.3 monospace;font-variant-numeric:tabular-nums}
+.pc-hud button{font-size:12px;padding:2px 6px;margin:6px 4px 0 0}
+.pc-hud [data-pc="hide"]{position:absolute;top:2px;right:4px}
+.pc-card p{color:var(--paper)}
+.pc-app .pc-line .pc-grow{flex:1}
+.pc-app .pc-row select.pc-grow{width:0}
+.pc-app :is(input,textarea,select,button):focus-visible{outline:2px solid var(--ice)}
+@media(max-width:700px){.pc-app{padding:6px;font-size:12px}.pc-hud{bottom:8px;left:8px;width:180px}}

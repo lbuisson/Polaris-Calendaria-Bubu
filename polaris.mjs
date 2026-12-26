@@ -1,3 +1,4 @@
+import { gazette,initWatch,hooks } from "./vigie.mjs";
 import { agenda } from "./agenda.mjs";
 import { localEvents } from "./milieu.mjs";
 import { news } from "./reseau.mjs";
@@ -73,6 +74,7 @@ const tabs=[["Chronologie",timeline]];
 tabs.push(["Dépêches",news]);
 tabs.push(["Fêtes et navigation",localEvents]);
 tabs.push(["Échéances",agenda]);
+tabs.push(["Gazette",gazette]);
 export class Timeline extends DialogV2 {
   constructor(){
     const content=document.createElement("div");
@@ -106,7 +108,9 @@ export class Timeline extends DialogV2 {
   }
 }
 Hooks.once("init",()=>{
+  initWatch();
   game.settings.registerMenu(MODULE,"timeline",{name:"Calendrier et chronologie de Polaris",label:"Ouvrir la chronologie",
     hint:"Consulter les ouvrages et gérer les notes du MJ.",icon:"fas fa-anchor",type:Timeline,restricted:true});
 });
+hooks();
 export { installCalendar,addNotes,selectEvents };
