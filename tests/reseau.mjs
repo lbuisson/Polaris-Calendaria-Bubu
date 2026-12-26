@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {wires,available,audience,card} from "../reseau.mjs";
+const w=wires.find(e=>e.fact==="pa0174");
+assert(!available(w,{year:567,month:9,day:11}));
+assert(available(w,{year:567,month:9,day:12}));
+assert.equal(wires.length,29);
+globalThis.game={users:[{isGM:true,id:"mj"},{name:"A",id:"a",character:{system:{biography:{originNation:"Hégémonie"}}}},{id:"b"}]};
+assert.deepEqual(audience("region",[],"Hégémonie").whisper,["mj","a"]);
+assert.deepEqual(audience("secret").whisper,["mj"]);
+assert.deepEqual(audience("private",["b"]).whisper,["mj","b"]);
+assert.throws(()=>audience("private",[]));
+assert.throws(()=>audience("region",[],"Ligue Rouge"));
+assert.deepEqual(audience("public").whisper,[]);
+const html=card("Équinoxe",[{...w,label:"12 septembre"},{text:"<img> [[1d20]] @UUID[secret]"}]);
+for(const bad of [w.truth,w.source,"<img>","[[","@UUID"])assert(!html.includes(bad));
+console.log("OK · 29 dépêches, dates de diffusion et destinataires");

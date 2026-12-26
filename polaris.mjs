@@ -1,3 +1,4 @@
+import { news } from "./reseau.mjs";
 import {MODULE,CALENDAR,api,active,readJSON,esc,fmt,btn,options,confirm,areas,selectEvents,inventory,inspect,manage,addNotes} from "./core.mjs";
 const { DialogV2 }=foundry.applications.api;
 let busy=false;
@@ -67,6 +68,7 @@ function timeline({panel,events,run,status}){
   refresh();
 }
 const tabs=[["Chronologie",timeline]];
+tabs.push(["Dépêches",news]);
 export class Timeline extends DialogV2 {
   constructor(){
     const content=document.createElement("div");

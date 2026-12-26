@@ -37,3 +37,7 @@ Les sources privées ne sont pas incluses. Les résumés sont rédigés pour jou
 ## Intervalles documentés
 
 Les bornes sont inclusives. Hégémonie (PDF 30) couvre la séquence de Fuego Liberdad du 23 au 30 juin 567 et la trêve du 23 juin au 24 août 567. La fin de la trêve reste aussi un jalon distinct. Ligue Rouge (PDF 28) situe la fermeture au sud de Horn du 6 au 22 octobre 567 et la coupure de Léis du 3 à la fin de mai 568. Hégémonie (PDF 250) situe les attaques sur Bermude du 25 avril au 2 mai 569. Les dates partielles restent en consultation. Les filtres de zone indexent les noms, lieux et ouvrages associés, sans déduire une nationalité pour les personnages.
+
+## Renseignements
+
+Les 29 dépêches sont des reformulations de rumeurs d’Univers (PDF 17, 87–88) et d’Hégémonie (PDF 29). Seul le texte de diffusion part dans le chat. La fiabilité, les divergences et les liens chronologiques sont réservés au panneau MJ. Un mois ou une partie de mois laisse la décision au MJ. Les versions divergentes sur Phalèone restent distinctes. Les formulations officielles ou mensongères ne remplacent pas la chronologie.
