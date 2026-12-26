@@ -1,32 +1,110 @@
-# Polaris-Calendaria-Bubu 2.0.0
+# Polaris-Calendaria-Bubu 2.0.1
 
-**Foundry VTT 14 · Calendaria 1.4.13 ou plus récent · Français · 26 décembre 2026**
+**Foundry VTT 14 · Calendaria 1.4.13 ou version compatible plus récente · Français · 26 décembre 2026**
 
 [💗 Soutenir mon travail sur GitHub Sponsors](https://github.com/sponsors/lbuisson?utm_source=chatgpt.com)
 
 [Manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json)
 
-Préparez les dates de votre campagne Polaris 3.1, retrouvez les fêtes locales et choisissez quand les nouvelles parviennent aux joueurs. Les références aux ouvrages et les précisions sur les rumeurs restent visibles dans le panneau du MJ.
+Préparez vos campagnes de Polaris 3.1 avec une chronologie documentée, des fêtes, des dépêches et des échéances liées aux fiches du monde.
 
-## Mise à jour depuis la 1.0.1
+| Votre situation | Parcours |
+| --- | --- |
+| Le module est absent du serveur | [Première installation](#première-installation) |
+| Le module est installé et vous ouvrez un nouveau monde | [Activation dans le monde](#activation-dans-le-monde) |
+| Vous utilisez déjà la 2.0.0 ou la 1.0.x | [Mise à jour](#mise-à-jour) |
+| Une commande manque ou le calendrier reste inactif | [Dépannage](#dépannage) |
 
-1. Sauvegardez le monde. Dans **Modules complémentaires**, mettez à jour **Polaris-Calendaria-Bubu**, puis rouvrez le monde. Le module garde son identifiant `polaris-calendaria`, son manifeste et le calendrier `custom-polaris`.
-2. Gardez votre calendrier et vos notes. Pour ajouter les dates de fin, ouvrez **Configurer les paramètres → Polaris-Calendaria-Bubu → Ouvrir la chronologie** depuis le compte du MJ actif.
-3. Choisissez **Périodes datées → Tout cocher → Compléter les périodes 1.0.x → Prévisualiser**. Contrôlez les titres puis confirmez. L’opération complète les anciennes notes secrètes reconnues, sans réécrire leur texte. Si aucun ajout n’est nécessaire, laissez la sélection telle quelle.
-
-Les étapes 1.1.0 à 1.5.0 sont intégrées à la 2.0.0. Aucune installation intermédiaire n’est nécessaire. Depuis la 1.0.0, l’ancien titre « Polaris Calendaria — Bubu » peut encore apparaître avant la mise à jour.
+**Nouveau en 2.0.1** — Dans le monde, le MJ peut ouvrir **Roue dentée → Paramètres de la partie → Polaris-Calendaria-Bubu → Première installation** ou **Mise à jour**. Ces guides affichent les versions installées, indiquent si le calendrier est actif et donnent accès à la chronologie et aux paramètres Calendaria. Depuis la 2.0.0, aucune migration de notes n’est nécessaire.
 
 ## Première installation
 
-Dans **Modules complémentaires → Installer un module**, collez cette adresse dans **URL du manifeste**.
+### Installation sur le serveur
+
+Cette opération se fait une fois sur le serveur avec les droits d’administration. Les joueurs rejoignent ensuite le monde sans installer le module chez eux.
+
+1. Depuis l’accueil de Foundry VTT 14, ouvrez **Modules → Installer un module**.
+2. En bas de la fenêtre, collez l’adresse complète ci-dessous dans **URL du Manifeste**. Elle doit se terminer par `module.json`.
+3. Cliquez sur **Installer** à côté de ce champ. Si Foundry propose des dépendances, choisissez leur installation automatique et attendez la confirmation.
+4. De retour dans **Modules**, vérifiez la présence de **3DS:ATLAS**, **Calendaria** (1.4.13 minimum) et **Polaris-Calendaria-Bubu**. Si une dépendance manque, utilisez le tableau ci-dessous, dans l’ordre indiqué.
 
 ```text
 https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json
 ```
 
-Installez et activez [Calendaria](https://foundryvtt.com/packages/calendaria) avec 3DS Atlas, puis activez Polaris-Calendaria-Bubu. Le système Polaris 3.1 et le module de station sont facultatifs.
+| Ordre | Nom dans Foundry | Si l’installation automatique échoue |
+| --- | --- | --- |
+| 1 | 3DS:ATLAS | [Copier l’adresse du manifeste de 3DS:ATLAS](https://github.com/Sayshal/3DS-ATLAS/releases/latest/download/module.json) |
+| 2 | Calendaria | [Copier l’adresse du manifeste de Calendaria](https://github.com/Sayshal/Calendaria/releases/latest/download/module.json) |
+| 3 | Polaris-Calendaria-Bubu | [Copier l’adresse du manifeste de Polaris](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json) |
 
-Le MJ ouvre la chronologie dans les paramètres, clique sur **Ajouter le calendrier**, puis sélectionne **Polaris — Alliance Azure** dans Calendaria et recharge le monde. Vérifiez la date de campagne avant de créer les fêtes. L’installation ne change pas l’heure du monde.
+Pour copier un lien du tableau, faites un clic droit dessus puis choisissez **Copier l’adresse du lien**. Utilisez ensuite le même champ **URL du Manifeste**. Le ZIP et l’adresse du dépôt ne conviennent pas à ce champ. Le système Polaris 3.1 et le module de station sont facultatifs.
+
+### Activation dans le monde
+
+Répétez cette étape pour chaque monde concerné.
+
+1. Dans **Mondes**, lancez le monde et connectez-vous comme MJ.
+2. Ouvrez la roue dentée de la barre latérale, puis **Gestion des modules**.
+3. Cochez **3DS:ATLAS**, **Calendaria** et **Polaris-Calendaria-Bubu**. Acceptez les dépendances proposées.
+4. Cliquez sur **Sauvegarder les paramètres de Modules** et acceptez le rechargement.
+5. Revenez dans **Roue dentée → Paramètres de la partie → Polaris-Calendaria-Bubu → Première installation**. Le guide doit indiquer que les trois modules sont actifs.
+
+### Création et sélection du calendrier
+
+1. Dans le guide, cliquez sur **Ouvrir la chronologie**. Si le calendrier est absent, cliquez une fois sur **Ajouter le calendrier** et attendez le message de confirmation. Si le calendrier existe déjà, passez directement à l’étape suivante.
+2. Fermez la chronologie et ouvrez **Paramètres Calendaria** depuis le guide. Vous pouvez aussi suivre **Roue dentée → Paramètres de la partie → Calendaria → Paramètres Calendaria**.
+3. Dans **Accueil → Calendrier Actif**, sélectionnez **Polaris — Alliance Azure**. Calendaria enregistre ce choix automatiquement. Cliquez sur **Recharger Maintenant** lorsque la fenêtre apparaît.
+4. Rouvrez **Première installation**. La mention **Polaris — Alliance Azure actif** doit apparaître avec la date du monde. Vérifiez l’année avant d’importer les fêtes. Si nécessaire, réglez la date dans Calendaria avec le MJ responsable de la campagne.
+
+Ajouter le calendrier enregistre sa définition. Le choisir dans Calendaria l’active pour le monde. Ces deux opérations ne créent aucune note.
+
+### Premier import facultatif
+
+Vous pouvez consulter les 391 entrées sans rien importer. Pour afficher des notes dans Calendaria, utilisez le compte du MJ actif et effectuez deux sélections séparées.
+
+1. Dans **Ouvrir la chronologie → Chronologie**, choisissez **Dates précises**. Videz la recherche et les champs d’année et sélectionnez **Toutes les zones** pour voir les 112 entrées datées. Vous pouvez aussi filtrer la liste.
+2. Cochez les lignes voulues ou **Tout cocher**. Choisissez **Importer les nouvelles notes → Prévisualiser**, relisez la sélection puis cliquez sur **Confirmer**. Attendez le bilan avant de fermer.
+3. Pour les fêtes, choisissez **Fêtes annuelles**, puis une nation ou **Toutes les nations**. Effacez la recherche, cochez les fêtes et répétez la prévisualisation et la confirmation. Il y a 58 fêtes en tout.
+4. Pour contrôler un import, ouvrez Calendaria avec le compte MJ. Si vous avez choisi les deux événements du **23 juin 567**, vérifiez que l’attaque de Fuego Liberdad et la trêve avec les Foreurs apparaissent séparément. Pour une fête, vérifiez l’année de départ puis la suivante.
+
+Les notes sont secrètes par défaut. La vue **Tout consulter** permet uniquement la lecture. Les filtres modifient la sélection à cocher.
+
+## Mise à jour
+
+### Actualiser le logiciel dans Foundry
+
+1. Notez la version actuelle et prévenez les joueurs avant de fermer le monde. Depuis la roue dentée, revenez à **Accueil de Foundry VTT** avec les droits d’administration.
+2. Dans **Mondes**, faites un clic droit sur le monde concerné → **Créer une sauvegarde**. Confirmez et attendez la fin de la sauvegarde. Répétez pour les autres mondes concernés.
+3. Ouvrez **Modules**, recherchez **Polaris-Calendaria-Bubu** et cliquez sur les **flèches circulaires** de sa fiche. L’infobulle indique **Effectuer la mise à jour si elle est disponible**. Cette commande cible uniquement le module sélectionné.
+4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette publication, vous devez voir **2.0.1**. Le manifeste stable reste identique.
+5. Relancez le monde en MJ. Vérifiez les trois modules dans **Gestion des modules**. Dans **Paramètres de la partie → Polaris-Calendaria-Bubu → Mise à jour**, vérifiez la version, le calendrier actif et la date. Contrôlez une note ou une échéance déjà connue dans Calendaria.
+
+### Que faire de mes notes existantes ?
+
+**Depuis la 2.0.0** — La mise à jour est terminée. Gardez le calendrier, les notes et les échéances. Il n’y a rien à réimporter. L’identifiant du module reste `polaris-calendaria` et celui du calendrier reste `custom-polaris`.
+
+**Depuis la 1.0.0 ou la 1.0.1** — Passez directement à la 2.0.1. Si vous aviez déjà importé les événements, vous pouvez compléter les dates de fin de cinq périodes.
+
+1. Ouvrez **Chronologie → Périodes datées**, videz les filtres et cliquez sur **Tout cocher**.
+2. Choisissez **Compléter les périodes 1.0.x → Prévisualiser**. Contrôlez les titres puis confirmez. Les notes anciennes reconnues conservent leur texte.
+3. Vérifiez par exemple la fermeture de la route de Horn du **6 au 22 octobre 567** inclus. Si aucune note n’est éligible, vérifiez les dates et les titres existants avant de relancer un import.
+
+**Actualiser les notes gérées** concerne les notes du monde. Pour mettre le logiciel à jour, utilisez les flèches circulaires à l’accueil de Foundry. Gardez le dossier `polaris-calendaria` et votre calendrier existant.
+
+## Dépannage
+
+| Symptôme | Vérification |
+| --- | --- |
+| Le module est installé mais sa page manque | Vérifiez les trois cases de **Gestion des modules** dans ce monde, sauvegardez et rechargez. Les guides sont réservés au MJ. |
+| Le calendrier est déjà créé mais reste inactif | Dans **Paramètres Calendaria → Accueil → Calendrier Actif**, choisissez **Polaris — Alliance Azure** puis rechargez le monde. |
+| Les flèches de mise à jour sont absentes | Vérifiez que vous êtes à l’accueil, dans **Modules**. Si la fiche affiche un cadenas, faites un clic droit et déverrouillez le module si vous souhaitez autoriser les mises à jour. |
+| La prévisualisation est grisée | Utilisez **Dates précises** ou **Fêtes annuelles**, puis cochez au moins une ligne après avoir réglé les filtres. |
+| Le bilan indique des notes ignorées | Vérifiez les doublons, les notes protégées et l’opération choisie. Une ancienne note renommée peut demander une vérification manuelle. |
+| Les joueurs ne voient pas les notes | C’est le réglage initial. Vérifiez leur visibilité avec le MJ avant de partager des informations de campagne. |
+
+[Documentation Foundry sur les modules](https://foundryvtt.com/article/modules/) · [Sauvegardes Foundry](https://foundryvtt.com/article/backups/)
+
 
 ## Les cinq onglets du MJ
 
@@ -96,6 +174,7 @@ node tests/milieu.mjs
 node tests/agenda.mjs
 node tests/gazette.mjs
 node tests/interface.mjs
+node tests/guide.mjs
 CALENDARIA_DIR="/chemin/vers/Data/modules/calendaria" node tests/calendaria.mjs
 ```
 

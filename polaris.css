@@ -31,3 +31,17 @@
 .pc-app .pc-row select.pc-grow{width:0}
 .pc-app :is(input,textarea,select,button):focus-visible{outline:2px solid var(--ice)}
 @media(max-width:700px){.pc-app{padding:6px;font-size:12px}.pc-hud{bottom:8px;left:8px;width:180px}}
+
+.pc-app.pc-guide .pc-panel{padding-right:7px;max-height:min(58vh,610px);scrollbar-color:#578d9a var(--deep)}
+.pc-guide .pc-deps{display:flex;flex-flow:row wrap;gap:4px 14px;list-style:none;padding:0;margin:6px 0;color:var(--salt);font-size:12px}
+.pc-guide .pc-advice{border-left:3px solid #e6b867;background:#122e3d;padding:8px 10px}
+.pc-guide .pc-advice[data-ready="true"]{border-color:var(--ice)}
+.pc-guide ol{padding-left:24px;margin:10px 0}
+.pc-guide ol li{padding-left:5px;margin-bottom:12px}
+.pc-guide ol li::marker,.pc-guide a{color:var(--ice)}
+.pc-guide a{text-decoration:underline;text-shadow:none}
+.pc-guide .pc-steps b{color:#fff}
+.pc-app.pc-guide input.pc-url{width:100%;margin:5px 0;font:13px/1.5 monospace;user-select:text}
+.pc-guide code{color:var(--paper);background:var(--steel)}
+.pc-guide nav button{flex:1}
+.pc-guide .pc-row:last-child{padding-top:8px;border-top:1px solid #345365}

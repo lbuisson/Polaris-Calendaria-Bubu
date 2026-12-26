@@ -1,3 +1,4 @@
+import { registerGuides } from "./guide.mjs";
 import { gazette,initWatch,hooks } from "./vigie.mjs";
 import { agenda } from "./agenda.mjs";
 import { localEvents } from "./milieu.mjs";
@@ -12,7 +13,7 @@ async function installCalendar() {
   if(!manager?.createCustomCalendar)throw Error("Vérifiez la version de Calendaria.");
   const calendar=await manager.createCustomCalendar(CALENDAR,await readJSON("calendars/polaris.json"));
   if(calendar?.metadata?.id!==CALENDAR)throw Error("Vérifiez les calendriers personnalisés dans Calendaria.");
-  return "Sélectionnez Polaris — Alliance Azure dans Calendaria puis rechargez le monde.";
+  return "Dans Paramètres Calendaria → Accueil → Calendrier Actif, choisissez Polaris — Alliance Azure, puis cliquez sur Recharger Maintenant.";
 }
 
 function timeline({panel,events,run,status}){
@@ -100,7 +101,7 @@ export class Timeline extends DialogV2 {
         for(const b of root.querySelectorAll("nav button"))b.setAttribute("aria-pressed",String(Number(b.dataset.pc)===i));
         panel.replaceChildren();
         await tabs[i][1]({panel,events,run,status});
-        return active()?"Polaris — Alliance Azure":"Calendrier inactif. Consultation uniquement.";
+        return active()?"Polaris — Alliance Azure":"Calendrier inactif. Pour importer, suivez le guide Première installation dans les paramètres de Polaris-Calendaria-Bubu.";
       };
       for(const b of root.querySelectorAll("nav button"))b.onclick=()=>run(()=>open(Number(b.dataset.pc)));
       return open(0);
@@ -109,8 +110,9 @@ export class Timeline extends DialogV2 {
 }
 Hooks.once("init",()=>{
   initWatch();
+  registerGuides();
   game.settings.registerMenu(MODULE,"timeline",{name:"Calendrier et chronologie de Polaris",label:"Ouvrir la chronologie",
-    hint:"Consulter les ouvrages et gérer les notes du MJ.",icon:"fas fa-anchor",type:Timeline,restricted:true});
+    hint:"Après activation du calendrier, importez les dates précises et les fêtes annuelles séparément. Vérifiez la sélection avant de confirmer.",icon:"fas fa-anchor",type:Timeline,restricted:true});
 });
 hooks();
 export { installCalendar,addNotes,selectEvents };

@@ -1,0 +1,116 @@
+import {MODULE,CALENDAR,api,esc,fmt,btn} from "./core.mjs";
+
+const {DialogV2}=foundry.applications.api;
+const project="https://github.com/lbuisson/Polaris-Calendaria-Bubu";
+export const manifestURL=project+"/releases/latest/download/module.json";
+const calendarName="Polaris — Alliance Azure";
+const dependencies=[
+  ["3ds-atlas","3DS:ATLAS"],
+  ["calendaria","Calendaria"],
+  [MODULE,"Polaris-Calendaria-Bubu"]
+];
+
+function status(){
+  const modules=dependencies.map(([id,label])=>{
+    const mod=game.modules?.get(id);
+    return {id,label,version:mod?.version,enabled:!!mod?.active};
+  });
+  const calendar=api();
+  const version=modules[1].version;
+  const outdated=version&&globalThis.foundry.utils?.isNewerVersion?.("1.4.13",version);
+  let advice,ready=false;
+  if(modules.some(m=>!m.enabled))advice="Vérifiez les trois modules dans Gestion des modules. Sauvegardez puis rechargez ce monde.";
+  else if(outdated)advice="Mettez Calendaria à jour depuis l’accueil de Foundry. La version minimale est 1.4.13.";
+  else if(!calendar?.getCalendar||!calendar?.getActiveCalendar)advice="Calendaria ne répond pas encore. Rechargez la partie et vérifiez les dépendances.";
+  else if(calendar.getActiveCalendar()?.metadata?.id===CALENDAR){
+    ready=true;
+    const d=calendar.getCurrentDateTime?.();
+    advice=calendarName+" actif"+(d?.day&&d.month?" · "+fmt(d):"")+". Vérifiez la date de campagne avant l’import.";
+  }else if(calendar.getCalendar(CALENDAR))advice="Calendrier déjà créé. Sélectionnez Polaris — Alliance Azure dans Calendaria, puis rechargez.";
+  else advice="Calendrier absent. Dans la chronologie, cliquez une fois sur « Ajouter le calendrier ».";
+  const me=game.modules?.get(MODULE);
+  const mismatch=me?.manifest!==manifestURL;
+  return `<ul class="pc-deps">${modules.map(m=>`<li>${esc(m.label)} ${esc(m.version)} · ${m.enabled?"actif":m.version?"inactif":"non détecté"}</li>`).join("")}</ul>
+    <p class="pc-advice" data-ready="${ready}">${esc(advice)}</p>
+    ${mismatch?"<p>Le manifeste local est absent ou différent. Comparez son adresse à celle du guide.</p>":""}`;
+}
+
+const setup=`<ol>
+  <li><b>Installer sur le serveur.</b> Depuis l’accueil de Foundry VTT 14, ouvrez <b>Modules → Installer un module</b>. Collez l’adresse ci-dessous dans <b>URL du Manifeste</b>, puis cliquez sur <b>Installer</b>. Acceptez les dépendances. Si vous consultez ce guide en jeu, le module est déjà installé.</li>
+  <li><b>Activer dans chaque monde.</b> Connectez-vous comme MJ. Dans la barre latérale, ouvrez la roue dentée → <b>Gestion des modules</b>. Cochez 3DS:ATLAS, Calendaria 1.4.13 ou plus récent et Polaris-Calendaria-Bubu. Sauvegardez et acceptez le rechargement.</li>
+  <li><b>Créer une seule fois.</b> Roue dentée → <b>Paramètres de la partie → Polaris-Calendaria-Bubu → Ouvrir la chronologie</b>. Cliquez sur <b>Ajouter le calendrier</b> si le calendrier est absent. Cette action ne sélectionne pas le calendrier.</li>
+  <li><b>Activer le calendrier.</b> Dans <b>Paramètres de la partie → Calendaria → Paramètres Calendaria → Accueil → Calendrier Actif</b>, choisissez <b>Polaris — Alliance Azure</b>. Cliquez sur <b>Recharger Maintenant</b>. Vérifiez la date et l’année du monde avant de poursuivre.</li>
+  <li><b>Importer les événements, si souhaité.</b> Rouvrez la chronologie. Sélectionnez <b>Dates précises</b>, filtrez ou laissez la recherche vide, puis cochez les lignes ou <b>Tout cocher</b>. Choisissez <b>Importer les nouvelles notes → Prévisualiser → Confirmer</b>. Attendez le bilan avant de fermer.</li>
+  <li><b>Ajouter les fêtes séparément.</b> Effacez les filtres, choisissez <b>Fêtes annuelles</b>, puis une nation ou toutes. Recommencez la sélection et la prévisualisation. Les notes sont secrètes. Les fêtes commencent durant l’année active ou plus tard si une borne historique l’impose.</li>
+</ol>`;
+
+const update=`<ol>
+  <li><b>Préparer.</b> Notez la version affichée ci-dessus. Terminez la session après avoir prévenu les joueurs. Revenez à l’accueil de Foundry avec les droits d’administration. Dans <b>Mondes</b>, faites un clic droit sur le monde → <b>Créer une sauvegarde</b>. Attendez la fin.</li>
+  <li><b>Mettre à jour le module.</b> Dans <b>Modules</b>, recherchez <b>Polaris-Calendaria-Bubu</b> et cliquez sur les flèches circulaires de sa fiche. Attendez la fin du téléchargement et vérifiez le numéro de version. Si l’icône manque, recherchez un cadenas et déverrouillez le module par clic droit si nécessaire.</li>
+  <li><b>Relancer.</b> Rouvrez le monde en MJ. Vérifiez les trois modules dans <b>Gestion des modules</b>. Revenez dans <b>Paramètres de la partie → Polaris-Calendaria-Bubu</b> et contrôlez le calendrier actif, la date et vos notes.</li>
+  <li><b>Depuis la 2.0.0.</b> Aucune migration à lancer pour la 2.0.1. Gardez le calendrier, les notes et les échéances. Vous n’avez rien à réimporter.</li>
+  <li><b>Depuis la 1.0.x.</b> Pour compléter les dates de fin, ouvrez la chronologie et choisissez <b>Périodes datées → Tout cocher → Compléter les périodes 1.0.x → Prévisualiser</b>. Vérifiez les titres puis confirmez. Jusqu’à cinq notes existantes sont concernées. Si aucune note n’est éligible, contrôlez les dates avant tout nouvel import.</li>
+</ol><p><b>Important.</b> « Actualiser les notes gérées » agit sur les notes du monde. La mise à jour du logiciel se fait à l’accueil de Foundry. Conservez le dossier <code>polaris-calendaria</code> et l’adresse du manifeste.</p>`;
+
+export class Guide extends DialogV2 {
+  static page="setup";
+  constructor(){
+    const content=document.createElement("div");
+    content.innerHTML=`<section class="pc-app pc-guide">
+      <nav class="pc-row">${btn("setup","Première installation")}${btn("update","Mise à jour")}</nav>
+      <div class="pc-panel">
+        <div class="pc-state" aria-live="polite"></div>
+        <div class="pc-steps"></div>
+        <label>URL du manifeste Foundry<input readonly class="pc-url" value="${manifestURL}"></label>
+        <small>Copiez l’adresse complète, y compris module.json. Le ZIP et l’adresse de la page GitHub ne conviennent pas à ce champ.</small>
+        <p><a href="${project}#readme" target="_blank" rel="noopener noreferrer">Guide complet et versions anciennes</a></p>
+      </div>
+      <div class="pc-row">${btn("timeline","Ouvrir la chronologie","pc-main")}${btn("calendar","Paramètres Calendaria")}${btn("refresh","Vérifier à nouveau")}</div>
+    </section>`;
+    super({window:{title:"Polaris-Calendaria-Bubu · Guide du MJ",resizable:true},position:{width:740},content,
+      buttons:[{action:"close",label:"Fermer",default:true}]});
+  }
+  async _onRender(context,options){
+    await super._onRender(context,options);
+    if(!game.user.isGM)return;
+    const root=this.element.querySelector(".pc-guide");
+    const button=id=>root.querySelector(`[data-pc="${id}"]`);
+    const refresh=()=>{
+      root.querySelector(".pc-state").innerHTML=status();
+      button("calendar").disabled=!game.modules?.get("calendaria")?.active||!game.settings.menus?.has("calendaria.settingsPanel");
+    };
+    const show=page=>{
+      for(const key of ["setup","update"])button(key).setAttribute("aria-pressed",String(key===page));
+      root.querySelector(".pc-steps").innerHTML=page==="setup"?setup:update;
+      root.querySelector(".pc-panel").scrollTop=0;
+      refresh();
+    };
+    root.querySelector(".pc-url").onclick=e=>e.currentTarget.select();
+    for(const key of ["setup","update"])button(key).onclick=()=>show(key);
+    button("refresh").onclick=refresh;
+    for(const [id,key] of [["timeline",MODULE+".timeline"],["calendar","calendaria.settingsPanel"]]){
+      button(id).onclick=async()=>{
+        const App=game.settings.menus?.get(key)?.type;
+        if(!App)return ui.notifications.warn("Ouvrez ce panneau depuis Paramètres de la partie.");
+        try{await new App().render(true);}
+        catch(error){ui.notifications.error(error.message);}
+      };
+    }
+    show(this.constructor.page);
+  }
+}
+class UpdateGuide extends Guide {
+  static page="update";
+}
+export function registerGuides(){
+  game.settings.registerMenu(MODULE,"installation",{
+    name:"Installer et activer le calendrier",label:"Première installation",icon:"fas fa-book-open",
+    hint:"Ouvrez la chronologie pour ajouter le calendrier, puis choisissez Polaris — Alliance Azure dans Calendaria → Accueil → Calendrier Actif. Rechargez avant d’importer les notes.",
+    type:Guide,restricted:true
+  });
+  game.settings.registerMenu(MODULE,"updateGuide",{
+    name:"Mettre à jour depuis l’accueil de Foundry",label:"Mise à jour",icon:"fas fa-rotate",
+    hint:"Sauvegardez le monde, puis utilisez les flèches circulaires de la fiche du module dans Modules. Depuis la 2.0.0, gardez vos notes sans réimporter. Ce guide n’installe rien.",
+    type:UpdateGuide,restricted:true
+  });
+}
