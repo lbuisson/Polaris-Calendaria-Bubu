@@ -4,7 +4,12 @@ const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8"
 const manifest = JSON.parse(read("module.json"));
 const cal = JSON.parse(read("calendars/polaris.json"));
 const data = JSON.parse(read("chronologie.json"));
-assert.equal(manifest.version, "1.0.0");
+assert.equal(manifest.id, "polaris-calendaria");
+assert.equal(manifest.title, "Polaris-Calendaria-Bubu");
+assert.equal(manifest.version, "1.0.1");
+assert.equal(manifest.url, "https://github.com/lbuisson/Polaris-Calendaria-Bubu");
+assert.equal(cal.id, "custom-polaris");
+assert.equal(cal.metadata.id, cal.id);
 assert.equal(manifest.manifest, manifest.url + "/releases/latest/download/module.json");
 assert.equal(manifest.download, manifest.url + "/releases/download/v" + manifest.version + "/" + manifest.id + "-" + manifest.version + ".zip");
 assert.equal(cal.years.yearZero, 0);
@@ -48,7 +53,7 @@ const saved = Object.getOwnPropertyDescriptors(globalThis);
 const mocks = {
  foundry:{applications:{api:{DialogV2:class{}}}},
  Hooks:{once:(name,cb)=>cb()},
- game:{user:{isGM:true},settings:{registerMenu:(id,k,opts)=>menu=opts}},
+ game:{user:{isGM:true},settings:{registerMenu:(id,k,opts)=>{assert.equal(id,manifest.id); menu=opts;}}},
  CALENDARIA:mock,
  fetch:async url=>({ok:true,json:async()=>JSON.parse(readFileSync(url,"utf8"))}),
  document:{createElement:()=>({})}

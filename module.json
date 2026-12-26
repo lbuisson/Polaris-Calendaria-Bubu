@@ -1,8 +1,8 @@
 {
   "id": "polaris-calendaria",
-  "title": "Polaris Calendaria — Bubu",
+  "title": "Polaris-Calendaria-Bubu",
   "description": "Polaris 3.1 pour Calendaria. Chronologie du MJ, notes historiques et fêtes annuelles de six nations.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "authors": [
     {
       "name": "Laurent BUISSON « bubu »",
@@ -30,6 +30,6 @@
   ],
   "url": "https://github.com/lbuisson/Polaris-Calendaria-Bubu",
   "manifest": "https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json",
-  "download": "https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v1.0.0/polaris-calendaria-1.0.0.zip",
+  "download": "https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v1.0.1/polaris-calendaria-1.0.1.zip",
   "bugs": "https://github.com/lbuisson/Polaris-Calendaria-Bubu/issues"
 }
