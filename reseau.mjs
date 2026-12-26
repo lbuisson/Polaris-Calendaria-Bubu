@@ -5,7 +5,7 @@ const U="Univers · PDF 17", L="Univers · PDF 88", H="Hégémonie · PDF 29";
 export const wires=[
  [567,7,0,"L’Hégémonie aurait profité d’un assaut pirate pour prendre Fuego Liberdad.","Version officielle de la Ligue. Annexion partiellement confirmée.","Univers · PDF 87–88","pa0157"],
  [567,7,0,"Les convois de l’Hégémonie auraient été pris pour cibles par la Ligue à Céara.","Fin juillet. Propagande hégémonienne, information fausse.","Univers · PDF 87"],
- [567,7,23,"Telkran Raljik aurait détruit l’Atlantis.","Faux. Le navire s’est échoué.","Univers · PDF 87","pa0159"],
+ [567,7,23,"Telkran Raljik aurait détruit l’Atlantis.","Faux. Le navire s’est échoué. Date associée à la rumeur, sans diffusion automatique.","Univers · PDF 87","pa0159"],
  [567,8,0,"Les services hégémoniens cherchent un nourrisson.","Recherche confirmée. Ne pas révéler le contexte.",U+" et "+H,"pa0172"],
  [567,8,0,"Un pirate aurait franchi la dorsale du Chili après avoir coulé deux navires de la Ligue.","Confirmé. Diffusion fin août.",L,"pa0171"],
  [567,9,0,"La Ligue aurait engagé de vastes recherches à la surface.","Confirmé. Diffusion début septembre.",L],
@@ -32,7 +32,7 @@ export const wires=[
  [568,1,0,"Les taxes frappant les produits de l’Hégémonie pourraient doubler.","Partiellement vrai.",U],
  [568,1,0,"Le Haut-Amiral Viramis aurait été assassiné.","Mi-janvier. Rumeur démentie.",U,"pa0208"],
  [568,1,0,"L’Hégémonie serait entrée en guerre contre toutes les autres puissances.","Fin janvier. Faux.",U,"pa0209"]
-].map(([year,month,day,text,truth,source,fact],i)=>({year,month,day,text,truth,source,fact,id:"fil"+i}));
+].map(([year,month,day,text,truth,source,fact],i)=>({year,month,day,text,truth,source,fact,id:"fil"+i,auto:day>0&&!(year===567&&month===7)}));
 export const period=w=>w.day?fmt(w):months[w.month-1]+" "+w.year;
 export const available=(w,d)=>w.day?key(w)<=key(d):w.year*12+w.month<=d.year*12+d.month;
 export const origin=u=>u.character?.system?.biography?.originNation||u.character?.system?.originNation||"";

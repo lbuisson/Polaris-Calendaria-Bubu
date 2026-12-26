@@ -49,8 +49,12 @@ export function clock(){
   hud.id="pc-clock";hud.className="pc-hud";
   hud.innerHTML=`<small>ALLIANCE AZURE</small><strong>${time(d)}</strong><span>${fmt(d)}</span>${btn("hide","×")}`;
   hud.querySelector("button").onclick=()=>game.settings.set(MODULE,"clock",false);
+  const cycle=ambience(d,get("profile"),get("day"),get("night"));
+  if(cycle)hud.insertAdjacentHTML("beforeend",`<small>${esc(cycle)}</small>`);
   if(gm){
-    const next=upcoming().find(e=>e.delta>=0);
+    const future=upcoming().filter(e=>e.delta>=0);
+    const next=future[0],watch=future.find(e=>e.kind==="Quart de service");
+    if(watch&&watch!==next)hud.insertAdjacentHTML("beforeend",`<small>Relève · ${esc(watch.title)} · ${time(watch.target)}</small>`);
     if(next)hud.insertAdjacentHTML("beforeend",`<small>MJ · ${esc(next.title)} · ${remaining(next.delta)}</small>`);
     const count=wires.filter(w=>w.day&&key(w)===key(d)).length;
     if(count)hud.insertAdjacentHTML("beforeend",`<small>${count} dépêche(s) datée(s)</small>`);
@@ -63,7 +67,7 @@ export function clock(){
   document.body.append(hud);
 }
 export function crossed(start,end){
-  return wires.filter(w=>w.day&&key(start)<key(w)&&key(w)<=key(end));
+  return wires.filter(w=>w.day&&w.auto&&key(start)<key(w)&&key(w)<=key(end));
 }
 async function tick(t,delta){
   if(!active())return clock();
@@ -78,6 +82,7 @@ async function tick(t,delta){
   await transmit("Veille MJ · Dépêches à relire",unseen.map(w=>({label:period(w),text:w.text})),audience("secret"),{wireIds:unseen.map(w=>w.id)});
 }
 export function initWatch(){
+  initCycle();
   game.settings.register(MODULE,"clock",{name:"Horloge de l’Alliance Azure",hint:"Affichage individuel. Seul le MJ voit les échéances et les commandes.",scope:"client",config:true,type:Boolean,default:false,onChange:()=>clock()});
   game.settings.register(MODULE,"alerts",{name:"Veille automatique des dépêches datées",hint:"À l’avancée du temps, les MJ reçoivent les nouvelles dont le jour de diffusion est connu.",scope:"world",config:true,type:Boolean,default:false,restricted:true});
 }
@@ -88,5 +93,26 @@ export function hooks(){
     Hooks.on(name,page=>{
       if(game.user.isGM&&page.getFlag?.(MODULE,"plan"))clock();
     });
+  }
+}
+
+// Les heures proviennent de la campagne, les ouvrages ne fixent pas de couvre-feu.
+export function ambience(d,profile,day,night){
+  if(!profile)return "";
+  if(profile==="equinoxe")return "Équinoxe · activité continue";
+  if(profile==="station")return "Station · rythme des tours de service";
+  if(!Number.isInteger(day)||!Number.isInteger(night)||day<0||day>23||night<0||night>23||day===night)return "";
+  const light=day<night?d.hour>=day&&d.hour<night:d.hour>=day||d.hour<night;
+  if(profile==="corail")return light?"Capitale du Corail · jour naturel":"Capitale du Corail · nuit naturelle";
+  if(profile==="ambassades")return light?"Ambassades · journée":"Ambassades · éclairage tamisé";
+  return light?"Cité · éclairage diurne":"Cité · éclairage réduit";
+}
+export function initCycle(){
+  const schedule={scope:"world",config:true,restricted:true,onChange:()=>clock()};
+  game.settings.register(MODULE,"profile",{...schedule,name:"Rythme de la communauté",type:String,default:"",
+    choices:{"":"Désactivé",station:"Station · tours de service",city:"Grande cité",equinoxe:"Équinoxe",ambassades:"Équinoxe · ambassades",corail:"Capitale du Corail"},
+    hint:"Livre de base 1, PDF 93 et Équinoxe, PDF 9. Indication sur l’horloge uniquement. Ne modifie pas les scènes."});
+  for(const [k,name] of [["day","Début du jour"],["night","Début de la nuit"]]){
+    game.settings.register(MODULE,k,{...schedule,name,type:Number,default:-1,hint:"Heure de campagne de 0 à 23. Laissez −1 pour ne pas imposer d’horaire."});
   }
 }

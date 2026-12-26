@@ -1,0 +1,43 @@
+import {readFileSync} from "node:fs";
+
+import {runInNewContext} from "node:vm";
+import assert from "node:assert/strict";
+import {config,key} from "../core.mjs";
+// Facultatif. Utiliser uniquement sa copie locale de confiance de Calendaria.
+if(!process.env.CALENDARIA_DIR){
+  console.log("Test du moteur ignoré. Fournir CALENDARIA_DIR pour le lancer.");
+  process.exit(0);
+}
+const path=process.env.CALENDARIA_DIR+"/";
+const m=JSON.parse(readFileSync(path+"calendaria.mjs.map"));
+const src=name=>m.sourcesContent[m.sources.indexOf("../scripts/"+name+".mjs")].replaceAll("\r","");
+const clean=s=>s.replace(/^import [^;]+;/gm,"").replace(/^export /gm,"");
+const c=src("constants"),api=src("api");
+const definitions=["CONDITION_FIELDS","CONDITION_GROUP_MODES","CONDITION_OPERATORS","MAX_NESTING_DEPTH","NOTE_VISIBILITY","DISPLAY_STYLES"].map(name=>c.match(new RegExp("const "+name+" = [^;]+;"))[0]).join("\n");
+const extract=(s,start,end)=>s.slice(s.indexOf(start),s.indexOf(end,s.indexOf(start))+end.length);
+const selected=definitions+"\n"+clean(src("notes/condition-engine"))+"\n"+clean(src("notes/recurrence"))+"\n"+
+clean(["compareDays","isSameDay"].map(n=>extract(src("notes/date-utils"),"export function "+n+"(","\n}")).join("\n"))+"\n"+
+clean(["getDefaultNoteData","sanitizeNoteData"].map(n=>extract(src("notes/note-data"),"export function "+n+"(","\n}")).join("\n"))+"\n"+
+extract(api,"function toPublic(date)","\n}")+"\n"+extract(api,"function toPublicStub(stub)","\n}")+"\n"+
+"const NoteManager={createNote:({noteData})=>sanitizeNoteData(noteData)}; const adapter={"+extract(api,"async createNote({","\n  },")+"};({adapter,isRecurringMatch,toPublicStub})";
+const {adapter,isRecurringMatch,toPublicStub}=runInNewContext(selected,{CalendarManager:{getActiveCalendar:()=>({})},game:{user:{isGM:true},time:{components:{}}},canAddNotes:()=>true},{timeout:2000});
+const D=JSON.parse(readFileSync(new URL("../chronologie.json",import.meta.url)));
+let checks=0;
+for(const e of D.filter(e=>e.annual||e.date)){
+ const input=config(e,567), data=await adapter.createNote(input),stub=toPublicStub({flagData:data});
+ assert.equal(data.visibility,"secret");
+ assert.equal(key(stub.flagData.startDate),key(input.startDate));
+ if(e.endDate)assert.equal(key(stub.flagData.endDate),key(e.endDate));
+ for(const y of [input.startDate.year,input.startDate.year+1]){
+  for(let month=1;month<=12;month++){
+   for(let day=1;day<=new Date(Date.UTC(y,month,0)).getUTCDate();day++){
+    const k=key({year:y,month,day});
+    const expected=e.annual?e.annual.month===month&&e.annual.day===day:k>=key(e.date)&&k<=key(e.endDate??e.date);
+    const match=isRecurringMatch(data,{year:y,month:month-1,dayOfMonth:day-1});
+    assert.equal(match,expected,e.title+" "+k);
+    checks++;
+   }
+  }
+ }
+}
+console.log("Calendaria",JSON.parse(readFileSync(path+"module.json")).version,"·",checks,"dates contrôlées");

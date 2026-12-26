@@ -19,7 +19,7 @@ export async function readJSON(path) {
 }
 export const options = (pairs,sel) => pairs.map(([v,t])=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(t)}</option>`).join("");
 export const btn = (id,name,cls="") => `<button type="button" class="${cls}" data-pc="${id}">${esc(name)}</button>`;
-export const confirm = (title,msg) => foundry.applications.api.DialogV2.confirm({window:{title},content:`<p>${esc(msg)}</p>`,yes:{label:"Confirmer"},no:{label:"Annuler",default:true},rejectClose:false});
+export const confirm = (title,msg) => foundry.applications.api.DialogV2.confirm({window:{title},content:`<div style="max-height:46vh;overflow:auto"><p>${esc(msg)}</p></div>`,yes:{label:"Confirmer"},no:{label:"Annuler",default:true},rejectClose:false});
 export function interval(e) {
   if(e.annual)return [-Infinity,Infinity];
   if(e.date)return [e.date.year,(e.endDate??e.date).year];
@@ -55,10 +55,23 @@ export function selectEvents(events,query="",kind="history",nation="",from=null,
     return text.includes(q)&&(!area||areas[area]?.test(text));
   });
 }
+// Calendaria 1.4.14 checks only the start day in isRecurringMatch without a tree.
+// Restrict every branch to its historical year so ranges never repeat.
+export function spanRule(start,end){
+  const children=[], rule=(field,op,value)=>({type:"condition",field,op,value});
+  for(let i=start.year*12+start.month-1;i<=end.year*12+end.month-1;i++){
+    const year=Math.floor(i/12),month=i%12+1;
+    const tests=[rule("year","==",year),rule("month","==",month)];
+    if(year===start.year&&month===start.month)tests.push(rule("day",">=",start.day));
+    if(year===end.year&&month===end.month)tests.push(rule("day","<=",end.day));
+    children.push({type:"group",mode:"and",children:tests});
+  }
+  return {type:"group",mode:"or",children};
+}
 export function config(e,year) {
   const d=e.annual, startDate=d?{...d,year:Math.max(year,e.since??year)}:e.date;
   return {name:e.title,startDate,...(e.endDate?{endDate:e.endDate}:{}),
-    conditionTree:d?{type:"group",mode:"and",children:["month","day"].map(field=>({type:"condition",field,op:"==",value:d[field]}))}:null,
+    conditionTree:d?{type:"group",mode:"and",children:["month","day"].map(field=>({type:"condition",field,op:"==",value:d[field]}))}:e.endDate?spanRule(e.date,e.endDate):null,
     allDay:true,visibility:"secret",reminderType:"none",openSheet:false,
     color:d?"#ba8732":"#138796",icon:d?"fas fa-calendar-days":"fas fa-anchor",
     content:"<p>"+esc(e.summary)+"</p><p><em>Polaris 3.1 · "+esc(e.source)+"</em></p>"};
@@ -106,9 +119,9 @@ export async function manage(events,status,stopped=()=>false,mode="add") {
       await track(page,e);
     }else if(mode==="extend"&&e.endDate&&r.legacy&&!r.legacy.mark){
       const {n,page}=r.legacy;
-      if(!page||n.flagData.endDate||n.flagData.conditionTree||!n.flagData.allDay||n.flagData.visibility!=="secret"
+      if(!page||n.flagData.endDate||n.flagData.hasDuration||n.flagData.conditionTree||!n.flagData.allDay||n.flagData.visibility!=="secret"
         ||!page.text?.content?.includes(esc(e.summary))){skip++;continue;}
-      if(!await a.updateNote(n.id,{endDate:{...e.endDate,hour:23,minute:59}}))throw Error("Période non appliquée.");
+      if(!await a.updateNote(n.id,{endDate:{...e.endDate,hour:23,minute:59},conditionTree:spanRule(e.date,e.endDate)}))throw Error("Période non appliquée.");
     }else if(r.safe&&["remove","sync"].includes(mode)){
       const fresh=inspect(e,inventory(a));
       if(!fresh.safe||fresh.page.uuid!==r.page.uuid){skip++;continue;}

@@ -1,3 +1,4 @@
+import {links,info,duration,routeForm} from "./liaisons.mjs";
 import {api,active,check,MODULE,fmt,key,esc,btn,options,months,config,confirm,pad,inventory} from "./core.mjs";
 export const kinds=["Anniversaire","Commémoration","Voyage","Réparation","Hospitalisation","Traitement","Formation","Construction","Contrat","Mission","Ressources","Quart de service","Autre"];
 export const time=d=>pad(d.hour??0)+":"+pad(d.minute??0);
@@ -23,7 +24,7 @@ export function upcoming(a=api()){
     const start=n.flagData.startDate;
     const target=mark.annual&&n.flagData.conditionTree?annualNext(start,d,a):start;
     const at=a.dateToTimestamp(target);
-    return [{title:n.name,id:n.id,subject:mark.subject,target,at,delta:at-now,
+    return [{title:n.name,id:n.id,subject:mark.subject,port:mark.port,target,at,delta:at-now,
       age:mark.birth?age(mark.birth,d):null,annual:mark.annual,kind:mark.kind}];
   }).sort((x,y)=>x.at-y.at);
 }
@@ -32,14 +33,13 @@ export function remaining(delta){
   const mins=Math.ceil(delta/60);
   return mins?`${Math.floor(mins/1440)} j ${Math.floor(mins%1440/60)} h ${mins%60} min`:"Maintenant";
 }
-export const links=()=>Array.from(game.actors??[]).filter(a=>["character","npc","vehicle"].includes(a.type)).map(a=>[a.uuid,a.name,a]);
 export function agenda({panel,run}){
   if(!active()){panel.textContent="Sélectionnez le calendrier Polaris pour gérer les échéances.";return;}
   const $=s=>panel.querySelector(s), a=api(),now=a.getCurrentDateTime(), docs=links();
   panel.innerHTML=`<div class="pc-row"><select class="type" aria-label="Type">${options(kinds.map(t=>[t,t]),"Mission")}</select>
    <select class="subject pc-grow" aria-label="Sujet">${options([["","Sans lien"],...docs])}</select>
    <input class="title pc-grow" placeholder="Intitulé" maxlength="100"></div>
-   <div class="pc-row"><span class="caption"></span>
+   ${routeForm(docs)}<div class="pc-row"><span class="caption"></span>
    <input class="day" type="number" aria-label="Jour" min="1" max="31" value="${now.day}">
    <select class="month" aria-label="Mois">${options(months.map((t,i)=>[i+1,t]),now.month)}</select>
    <input class="year" type="number" aria-label="Année" min="0" value="${now.year}">
@@ -49,7 +49,7 @@ export function agenda({panel,run}){
     <select class="unit" aria-label="Unité">${options([[60,"min"],[3600,"heures"],[86400,"jours"]],3600)}</select>
     ${btn("compute","Calculer")}</span>
     <label><input class="remind" type="checkbox"> Rappel MJ</label>${btn("save","Ajouter à Calendaria","pc-main")}</div>
-   <small class="info"></small><div class="pc-scroll"></div>`;
+   <small class="info"></small><div class="pc-row">${btn("sheet","Ouvrir la fiche")}<label><input type="checkbox" class="filter"> Échéances du sujet</label></div><div class="pc-scroll"></div>`;
   const kind=()=>$(".type").value,annual=()=>["Anniversaire","Commémoration"].includes(kind());
   const read=()=>{const [hour,minute]=$(".hour").value.split(":").map(Number);
     return {year:$(".year").valueAsNumber,month:Number($(".month").value),day:$(".day").valueAsNumber,hour,minute};};
@@ -57,32 +57,49 @@ export function agenda({panel,run}){
   function refresh(){
     $(".caption").textContent=kind()==="Anniversaire"?"Naissance":annual()?"Date d’origine":"Échéance";
     $(".offset").hidden=annual();
-    const doc=subject()?.[2],s=doc?.system,years=s?.identity?.age??s?.age;
-    $(".info").textContent=(years!=null&&["npc","character"].includes(doc.type)?"Âge sur la fiche · "+years+" ans. ":"")+
+    const doc=subject()?.[2];
+    $(".route").hidden=kind()!=="Voyage";
+    $('[data-pc="sheet"]').disabled=!doc;
+    draw();
+    $(".info").textContent=info(doc)+" "+
       (annual()?"Récurrence annuelle à partir de la prochaine occurrence. ":"Durée fournie par le MJ. ")+
       "Aucune modification de la fiche. Notes secrètes.";
   }
   function draw(){
-    const items=upcoming(),list=$(".pc-scroll");
+    const items=upcoming().filter(e=>!$(".filter").checked||[e.subject,e.port].includes($(".subject").value)),list=$(".pc-scroll");
     list.innerHTML=items.map((e,i)=>`<div class="pc-line"><span class="pc-grow"><small>${fmt(e.target)} · ${time(e.target)} · ${remaining(e.delta)}</small>
       <strong>${esc(e.title)}</strong>${e.age==null?"":"Âge actuel · "+e.age+" ans"} </span>${btn("open"+i,"Note")}</div>`).join("")||"Aucune échéance enregistrée par le module.";
     items.forEach((e,i)=>{list.querySelector(`[data-pc="open${i}"]`).onclick=()=>run(()=>check().openNote(e.id).then(()=>"Note ouverte."));});
   }
+  $(".filter").onchange=draw;
+  $('[data-pc="sheet"]').onclick=()=>run(async()=>{
+    const d=subject()?.[2];
+    if(!d)return "Aucun sujet.";
+    await d.sheet.render(true);
+    return "Fiche ouverte.";
+  });
+  $('[data-pc="sail"]').onclick=()=>run(()=>{
+    const minutes=duration($(".miles").valueAsNumber,$(".knots").valueAsNumber);
+    $(".duration").value=minutes;$(".unit").value="60";
+    return calculate();
+  });
   $(".type").onchange=$(".subject").onchange=refresh;
-  $('[data-pc="compute"]').onclick=()=>run(()=>{
+  $('[data-pc="compute"]').onclick=()=>run(calculate);
+  function calculate(){
     const a=check(),delta=$(".duration").valueAsNumber*Number($(".unit").value);
     if(!Number.isSafeInteger(delta)||delta<=0||delta>315576000)throw Error("Précisez une durée positive de dix ans au plus ou saisissez la date.");
     const d=a.timestampToDate(a.dateToTimestamp(a.getCurrentDateTime())+delta);
     for(const f of ["day","month","year"]) $("."+f).value=d[f];
     $(".hour").value=time(d);
     return "Échéance calculée · "+fmt(d)+" à "+time(d);
-  });
+  }
   $('[data-pc="save"]').onclick=()=>run(async()=>{
     const a=check(),d=read(),now=a.getCurrentDateTime(),subjectId=subject()?.[0]??"";
     if(!valid(d,a))throw Error("Date inexistante. Vérifiez le jour et l’année.");
     if(annual()&&key(d)>key(now))throw Error("La date d’origine est dans le futur.");
     const start=annual()?annualNext(d,now,a):d;
-    const name=[$(".title").value.trim(),subject()?.[1]].filter(Boolean).join(" · ");
+    const port=kind()==="Voyage"?docs.find(([id])=>id===$(".port").value):null;
+    const name=[$(".title").value.trim(),subject()?.[1],port?.[1]].filter(Boolean).join(" · ");
     if(!name)throw Error("Indiquez un intitulé ou liez une fiche.");
     const title=kind()+" · "+name;
     if(!annual()&&a.dateToTimestamp(start)<a.dateToTimestamp(now))throw Error("Choisissez une échéance à venir.");
@@ -90,11 +107,11 @@ export function agenda({panel,run}){
     if(!await confirm("Ajouter une note secrète",title+" · "+fmt(start)+" à "+time(start)+(annual()?" · chaque année":"")))return "Annulé.";
     const rule=annual()?config({annual:{month:d.month,day:d.day},title},start.year).conditionTree:null;
     const page=await check().createNote({name:title,content:`<p>${esc(title)}</p>`+(annual()?"<p>Origine · "+fmt(d)+"</p>":""),startDate:start,
-      subjects:subjectId?[subjectId]:[],conditionTree:rule,allDay:false,openSheet:false,visibility:"secret",
+      subjects:[...new Set([subjectId,port?.[0]].filter(Boolean))],conditionTree:rule,allDay:false,openSheet:false,visibility:"secret",
       reminderType:$(".remind").checked?"toast":"none",reminderTargets:"gm",icon:"fas fa-clock",color:"#2698a8"});
     if(!page)throw Error("Échéance non créée.");
-    await page.setFlag(MODULE,"plan",{subject:subjectId,kind:kind(),annual:annual(),birth:kind()==="Anniversaire"?d:null});
+    await page.setFlag(MODULE,"plan",{subject:subjectId,port:port?.[0]??"",kind:kind(),annual:annual(),birth:kind()==="Anniversaire"?d:null});
     draw();return "Note créée. Les modifications se font dans Calendaria.";
   });
-  refresh();draw();
+  refresh();
 }

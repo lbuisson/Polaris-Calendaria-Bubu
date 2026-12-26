@@ -88,7 +88,8 @@ try {
  await run.addNotes(select("history"),{});
  await run.addNotes(select("history"),{});
  assert.equal(notes.length,112);
- assert.ok(notes.every(n=>!n.flagData.conditionTree));
+ assert.equal(notes.filter(n=>n.flagData.conditionTree).length,5);
+ assert(notes.every(n=>!n.flagData.conditionTree||n.flagData.endDate));
  await run.addNotes(select("annual","","Hégémonie"),{});
  assert.equal(notes.length,127);
  await run.addNotes(annual,{});
