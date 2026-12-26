@@ -1,3 +1,4 @@
+import { agenda } from "./agenda.mjs";
 import { localEvents } from "./milieu.mjs";
 import { news } from "./reseau.mjs";
 import {MODULE,CALENDAR,api,active,readJSON,esc,fmt,btn,options,confirm,areas,selectEvents,inventory,inspect,manage,addNotes} from "./core.mjs";
@@ -71,6 +72,7 @@ function timeline({panel,events,run,status}){
 const tabs=[["Chronologie",timeline]];
 tabs.push(["Dépêches",news]);
 tabs.push(["Fêtes et navigation",localEvents]);
+tabs.push(["Échéances",agenda]);
 export class Timeline extends DialogV2 {
   constructor(){
     const content=document.createElement("div");
