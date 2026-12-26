@@ -1,0 +1,128 @@
+export const MODULE = "polaris-calendaria", CALENDAR = "custom-polaris";
+export const api = () => globalThis.CALENDARIA?.api;
+export const esc = s => String(s ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
+export const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+export const months="janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split(" ");
+export const fmt = d => d ? `${d.day===1?"1er":d.day} ${months[d.month-1]} ${d.year??""}`.trim() : "";
+export const key = d => (d.year*100+d.month)*100+d.day;
+export const pad = n => String(n).padStart(2,"0");
+export const active = () => api()?.getActiveCalendar()?.metadata?.id===CALENDAR;
+export function check() {
+  if(!game.user.isGM || !active()) throw Error("Sélectionnez Polaris — Alliance Azure dans Calendaria avec un compte MJ.");
+  if(game.users?.activeGM && game.users.activeGM.id!==game.user.id) throw Error("Lancez cette opération depuis le compte du MJ actif.");
+  return api();
+}
+export async function readJSON(path) {
+  const r=await fetch(new URL(path,import.meta.url),{cache:"no-cache"});
+  if(!r.ok) throw Error("Lecture impossible de "+path);
+  return r.json();
+}
+export const options = (pairs,sel) => pairs.map(([v,t])=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(t)}</option>`).join("");
+export const btn = (id,name,cls="") => `<button type="button" class="${cls}" data-pc="${id}">${esc(name)}</button>`;
+export const confirm = (title,msg) => foundry.applications.api.DialogV2.confirm({window:{title},content:`<p>${esc(msg)}</p>`,yes:{label:"Confirmer"},no:{label:"Annuler",default:true},rejectClose:false});
+export function interval(e) {
+  if(e.annual)return [-Infinity,Infinity];
+  if(e.date)return [e.date.year,(e.endDate??e.date).year];
+  if(e.when.startsWith("Avant"))return [-Infinity,-1];
+  if(e.when.includes("IIe siècle"))return [101,200];
+  const y=e.when.match(/\d+/g)?.map(Number);
+  return y?[y[0],y.at(-1)]:null;
+}
+export const areas = {
+  "Hégémonie":/hegemon|keryss|hatteras|patriarches|viramis/,
+  "Ligue Rouge":/ligue|nazca|pacifia|parasema|leis\b|falklands/,
+  "République du Corail":/corail|corallien|bermude|azuria/,
+  "Alliance Polaire":/alliance polaire|polaire|primarque/,
+  "Union Méditerranéenne":/mediterran|maisons marchandes/,
+  "Amazonia":/amazoni|rodhia|rodhe/,
+  "Équinoxe":/equinoxe|rockhall|trident/,
+  "Stations indépendantes":/independant|phaleone|fuego liberdad/,
+  "Pirates":/pirate|raljik/, "Foreurs":/foreur/,
+  "Organisations et factions":/culte|trident|prisme|soleil noir|fraternite|o\.e\.s\.m|enclave de fer|cortex|secnet/
+};
+export function selectEvents(events,query="",kind="history",nation="",from=null,to=null,area="") {
+  const q=norm(query.trim());
+  return events.filter(e=>{
+    if(kind==="day"&&!e.date || kind==="other"&&(e.date||e.annual) ||
+      kind==="annual"&&(!e.annual||(nation&&e.nation!==nation)) ||
+      kind==="optional"&&!e.optional || !["optional","all"].includes(kind)&&e.optional ||
+      kind==="history"&&e.annual || kind==="range"&&!e.endDate) return false;
+    if(from!=null || to!=null){
+      const span=interval(e);
+      if(!span || span[1]<(from??-Infinity) || span[0]>(to??Infinity))return false;
+    }
+    const text=norm([e.when,e.title,e.summary,e.source,fmt(e.endDate)].join(" "));
+    return text.includes(q)&&(!area||areas[area]?.test(text));
+  });
+}
+export function config(e,year) {
+  const d=e.annual, startDate=d?{...d,year}:e.date;
+  return {name:e.title,startDate,...(e.endDate?{endDate:e.endDate}:{}),
+    conditionTree:d?{type:"group",mode:"and",children:["month","day"].map(field=>({type:"condition",field,op:"==",value:d[field]}))}:null,
+    allDay:true,visibility:"secret",reminderType:"none",openSheet:false,
+    color:d?"#ba8732":"#138796",icon:d?"fas fa-calendar-days":"fas fa-anchor",
+    content:"<p>"+esc(e.summary)+"</p><p><em>Polaris 3.1 · "+esc(e.source)+"</em></p>"};
+}
+function same(note,e) {
+  const d=note.flagData?.startDate, date=e.date??e.annual;
+  return note.name===e.title&&d?.month===date.month&&d.day===date.day&&
+    (e.annual?!!note.flagData.conditionTree:d.year===date.year);
+}
+// Compare the stored page, rather than the input HTML which Foundry can normalise.
+function stamp(page) {
+  const j=page.parent;
+  return JSON.stringify([page.name,page.text?.content,page.system?.toObject?.()??page.system,j?.name,j?.ownership]);
+}
+export function inventory(a=api()) {
+  return (a?.getAllNotes?.()??[]).filter(n=>n.calendarId===CALENDAR).map(n=>{
+    const page=a.getNoteDocument?.(n.id);
+    return {n,page,mark:page?.getFlag?.(MODULE,"origin")};
+  });
+}
+export function inspect(e,rows) {
+  const owned=rows.filter(r=>r.mark?.id===e.id);
+  const old=rows.filter(r=>same(r.n,e));
+  if(!owned.length)return {state:old.length?"existante":"nouvelle",legacy:old.length===1?old[0]:null};
+  const {n,page,mark}=owned[0];
+  const safe=owned.length===1&&!old.some(r=>r.n.id!==n.id)&&mark.page===page.uuid&&mark.stamp===stamp(page)
+    &&page.parent?.pages?.size===1&&page.parent.getFlag?.("calendaria","isCalendarNote")===true;
+  return {state:safe?"gérée":"protégée",page,n,safe};
+}
+async function track(page,e) {
+  if(page?.setFlag && page.uuid) await page.setFlag(MODULE,"origin",{id:e.id,page:page.uuid,stamp:stamp(page)});
+}
+export async function manage(events,status,stopped=()=>false,mode="add") {
+  const a=check(), year=a.getCurrentDateTime().year, rows=inventory(a);
+  let done=0,skip=0;
+  for(const e of events) {
+    if(stopped())break;
+    check();
+    if(!e.annual&&!e.date){skip++;continue;}
+    const r=inspect(e,rows);
+    status.textContent=`${done+skip+1}/${events.length} · ${e.title}`;
+    if(mode==="add"&&r.state==="nouvelle"){
+      const page=await a.createNote(config(e,year));
+      if(!page)throw Error("Création interrompue sur "+e.title);
+      await track(page,e);
+    }else if(mode==="extend"&&e.endDate&&r.legacy&&!r.legacy.mark){
+      const {n,page}=r.legacy;
+      if(!page||n.flagData.endDate||n.flagData.conditionTree||!n.flagData.allDay||n.flagData.visibility!=="secret"
+        ||!page.text?.content?.includes(esc(e.summary))){skip++;continue;}
+      if(!await a.updateNote(n.id,{endDate:{...e.endDate,hour:23,minute:59}}))throw Error("Période non appliquée.");
+    }else if(r.safe&&["remove","sync"].includes(mode)){
+      const fresh=inspect(e,inventory(a));
+      if(!fresh.safe||fresh.page.uuid!==r.page.uuid){skip++;continue;}
+      if(mode==="remove"){
+        if(!await a.deleteNote(r.n.id))throw Error("Suppression non confirmée.");
+      }else{
+        const {name,content,endDate}=config(e,year);
+        const page=await a.updateNote(r.n.id,{name,content,...(endDate?{endDate:{...endDate,hour:23,minute:59}}:{})});
+        if(!page)throw Error("Mise à jour interrompue.");
+        await track(page,e);
+      }
+    }else{skip++;continue;}
+    done++;
+  }
+  return `${done} opération(s) réalisée(s) · ${skip} ignorée(s) · ${events.length-done-skip} restante(s).`;
+}
+export const addNotes=(events,status,stopped)=>manage(events,status,stopped,"add");

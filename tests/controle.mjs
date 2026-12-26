@@ -6,7 +6,7 @@ const cal = JSON.parse(read("calendars/polaris.json"));
 const data = JSON.parse(read("chronologie.json"));
 assert.equal(manifest.id, "polaris-calendaria");
 assert.equal(manifest.title, "Polaris-Calendaria-Bubu");
-assert.equal(manifest.version, "1.0.1");
+assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
 assert.equal(manifest.url, "https://github.com/lbuisson/Polaris-Calendaria-Bubu");
 assert.equal(cal.id, "custom-polaris");
 assert.equal(cal.metadata.id, cal.id);

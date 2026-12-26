@@ -1,186 +1,106 @@
-const MODULE = "polaris-calendaria";
-const CALENDAR = "custom-polaris";
-const { DialogV2 } = foundry.applications.api;
-let busy = false;
-
-async function readJSON(path) {
-  const response = await fetch(new URL(path, import.meta.url), { cache: "no-cache" });
-  if (!response.ok) throw new Error("Lecture impossible de " + path);
-  return response.json();
-}
-
-function escapeHTML(value) {
-  return value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-}
-
-function normalize(text) {
-  return text.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-}
-
+import {MODULE,CALENDAR,api,active,readJSON,esc,fmt,btn,options,confirm,areas,selectEvents,inventory,inspect,manage,addNotes} from "./core.mjs";
+const { DialogV2 }=foundry.applications.api;
+let busy=false;
 async function installCalendar() {
-  const { api, managers } = globalThis.CALENDARIA;
-  if (api.getCalendar(CALENDAR)) return "Calendrier déjà présent. Aucune modification.";
-  const manager = managers?.CalendarManager;
-  if (!manager?.createCustomCalendar) throw new Error("Vérifiez la version de Calendaria.");
-  const calendar = await manager.createCustomCalendar(CALENDAR, await readJSON("calendars/polaris.json"));
-  if (calendar?.metadata?.id !== CALENDAR) throw new Error("Vérifiez les calendriers personnalisés dans Calendaria avant de réessayer.");
-  return "Calendrier ajouté. Sélectionnez Polaris — Alliance Azure dans Calendaria puis rechargez le monde.";
+  if(!game.user.isGM || !api()) throw Error("Calendaria indisponible ou accès refusé.");
+  if(api().getCalendar(CALENDAR))return "Calendrier déjà présent. Aucune modification.";
+  const manager=globalThis.CALENDARIA.managers?.CalendarManager;
+  if(!manager?.createCustomCalendar)throw Error("Vérifiez la version de Calendaria.");
+  const calendar=await manager.createCustomCalendar(CALENDAR,await readJSON("calendars/polaris.json"));
+  if(calendar?.metadata?.id!==CALENDAR)throw Error("Vérifiez les calendriers personnalisés dans Calendaria.");
+  return "Sélectionnez Polaris — Alliance Azure dans Calendaria puis rechargez le monde.";
 }
 
-function sameNote(note, event) {
-  const d = note.flagData?.startDate;
-  const date = event.date ?? event.annual;
-  return note.calendarId === CALENDAR && note.name === event.title &&
-    d?.month === date.month && d.day === date.day &&
-    (event.annual ? !!note.flagData.conditionTree : d.year === date.year);
-}
-
-function noteConfig(e, startYear) {
-  const annual = e.annual;
-  const startDate = annual ? { ...annual, year: startYear } : { ...e.date };
-  // Calendaria 1.4.13 uses one-based dates for both the public API and rule values.
-  const conditionTree = annual ? {
-    type: "group", mode: "and",
-    children: ["month", "day"].map(field => ({ type: "condition", field, op: "==", value: annual[field] }))
-  } : null;
-  return {
-    name: e.title, startDate, conditionTree, allDay: true,
-    visibility: "secret", reminderType: "none", openSheet: false,
-    color: annual ? "#ba8732" : "#138796",
-    icon: annual ? "fas fa-calendar-days" : "fas fa-anchor",
-    content: "<p>" + escapeHTML(e.summary) + "</p><p><em>Polaris 3.1 · " + escapeHTML(e.source) + "</em></p>"
-  };
-}
-
-async function addNotes(events, status, stopped = () => false) {
-  const api = globalThis.CALENDARIA.api;
-  const check = () => {
-    if (!game.user.isGM || api.getActiveCalendar()?.metadata?.id !== CALENDAR)
-      throw new Error("Sélectionnez Polaris — Alliance Azure dans Calendaria avec un compte MJ.");
-  };
-  check();
-  const year = api.getCurrentDateTime().year;
-  const old = api.getAllNotes();
-  let added = 0, skipped = 0;
-  for (const e of events) {
-    if (stopped()) break;
-    check();
-    if (!e.annual && !e.date) continue;
-    if (old.some(n => sameNote(n, e))) { skipped++; continue; }
-    status.textContent = "Import " + (added + skipped + 1) + "/" + events.length + " · " + e.title;
-    const created = await api.createNote(noteConfig(e, year));
-    if (!created) throw new Error("Interruption sur « " + e.title + " ». Vérifiez les permissions avant de relancer.");
-    added++;
+function timeline({panel,events,run,status}){
+  const kinds=[["history","Histoire"],["day","Dates précises"],["range","Périodes datées"],["annual","Fêtes annuelles"],["other","Autres repères"],["optional","Scénario et campagne"],["all","Tout consulter"]];
+  const nations=[...new Set(events.filter(e=>e.annual).map(e=>e.nation))];
+  panel.innerHTML=`<div class="pc-row">
+    <input type="search" aria-label="Recherche" placeholder="Nom, lieu, ouvrage…" class="pc-grow">
+    <select aria-label="Type" class="kind">${options(kinds)}</select>
+    <select class="area" aria-label="Zone">${options([["","Toutes les zones"],...Object.keys(areas).map(n=>[n,n])])}</select>
+    <select class="nation" aria-label="Nation des fêtes" hidden>${options([["","Toutes les nations"],...nations.map(n=>[n,n])])}</select>
+    <input type="number" class="from" placeholder="De" aria-label="Année de début">
+    <input type="number" class="to" placeholder="À" aria-label="Année de fin"></div>
+    <div class="pc-row">${btn("all","Tout cocher")}${btn("none","Décocher")}<span class="pc-count pc-grow"></span>${btn("calendar","Ajouter le calendrier")}</div>
+    <div class="pc-scroll"></div>
+    <div class="pc-row"><select aria-label="Opération" class="mode">${options([["add","Importer les nouvelles notes"],["extend","Compléter les périodes 1.0.x"],["sync","Actualiser les notes gérées"],["remove","Retirer les notes gérées"]])}</select>
+      ${btn("preview","Prévisualiser","pc-main")}</div>
+    <small>Notes secrètes. Les années filtrent les repères historiques. Les fêtes commencent durant l’année active. Une note modifiée reste protégée.</small>`;
+  const $=s=>panel.querySelector(s), list=$(".pc-scroll");
+  let shown=[],rows=[];
+  const selected=()=>shown.filter(e=>list.querySelector(`[value="${e.id}"]`)?.checked);
+  function count(){
+    $(".pc-count").textContent=`${shown.length} résultats · ${selected().length} cochés`;
+    $('[data-pc="preview"]').disabled=!selected().length;
   }
-  return added + " ajout(s), " + skipped + " déjà présent(s), " + (events.length - added - skipped) + " restant(s).";
-}
-
-function selectEvents(events, query, kind, nation) {
-  const q = normalize(query.trim());
-  return events.filter(e => {
-    if (kind === "day" && !e.date) return false;
-    if (kind === "other" && (e.date || e.annual)) return false;
-    if (kind === "annual" && (!e.annual || (nation && e.nation !== nation))) return false;
-    if (kind === "optional" && !e.optional) return false;
-    if (kind !== "optional" && kind !== "all" && e.optional) return false;
-    if (kind === "history" && e.annual) return false;
-    return normalize([e.when,e.title,e.summary,e.source].join(" ")).includes(q);
+  function refresh(){
+    const kind=$(".kind").value, annual=kind==="annual";
+    $(".area").hidden=annual; $(".nation").hidden=!annual;
+    const year=k=>$(k).value===""?null:Number($(k).value);
+    const lo=year(".from"),hi=year(".to");
+    rows=active()?inventory():[];
+    shown=lo!=null&&hi!=null&&lo>hi?[]:selectEvents(events,$("input").value,kind,$(".nation").value,lo,hi,annual?"":$(".area").value);
+    list.innerHTML=shown.map(e=>{
+      const pick=(e.date||e.annual)&&kind!=="all", state=pick?inspect(e,rows).state:"consultation";
+      return `<label class="pc-line">${pick?`<input type="checkbox" value="${e.id}">`:""}<span><small>${esc(e.when)}${e.endDate?" → "+fmt(e.endDate):""} · ${state}</small><strong>${esc(e.title)}</strong>${esc(e.summary)}<small>${esc(e.source)}</small></span></label>`;
+    }).join("")||"Aucun résultat. Vérifiez la période et les filtres.";
+    list.scrollTop=0;count();
+  }
+  for(const el of panel.querySelectorAll(".pc-row:first-child input, .pc-row:first-child select"))el.oninput=refresh;
+  list.onchange=count;
+  for(const key of ["all","none"]) $(`[data-pc="${key}"]`).onclick=()=>{for(const el of list.querySelectorAll("input"))el.checked=key==="all";count();};
+  $('[data-pc="calendar"]').onclick=()=>run(installCalendar);
+  $('[data-pc="preview"]').onclick=()=>run(async()=>{
+    const mode=$(".mode").value, chosen=selected(), action=$(".mode").selectedOptions[0].textContent;
+    if(!active())throw Error("Sélectionnez Polaris — Alliance Azure dans Calendaria.");
+    rows=inventory();
+    const planned=chosen.filter(e=>{
+      const r=inspect(e,rows);
+      return mode==="add"?r.state==="nouvelle":mode==="extend"?e.endDate&&r.legacy&&!r.legacy.mark&&!r.legacy.n.flagData.endDate:r.safe;
+    });
+    if(!planned.length)return "Aucune note éligible. Les doublons et les notes protégées sont ignorés.";
+    const preview=planned.map(e=>e.title).join(" · ");
+    if(!await confirm(action,`${planned.length} sur ${chosen.length} sélectionnées. ${mode==="remove"?"Suppression définitive des notes gérées et de leurs journaux dédiés. ":""}${preview}`))return "Annulé.";
+    try{return await manage(planned,status,()=>!panel.isConnected,mode);}
+    finally{refresh();}
   });
+  refresh();
 }
-
-class Timeline extends DialogV2 {
-  constructor() {
-    const content = document.createElement("div");
-    content.innerHTML = `<section class="polaris-timeline">
-      <div class="flexrow" style="gap:8px;margin-bottom:8px">
-        <button type="button" data-polaris="calendar">Ajouter le calendrier</button>
-        <button type="button" data-polaris="import" disabled>Importer la sélection</button>
-      </div>
-      <p>Les notes sont réservées au MJ. Les fêtes se répètent dès l’année active. Fermer cette fenêtre interrompt l’import après la note en cours.</p>
-      <div class="flexrow" style="gap:8px">
-        <input type="search" aria-label="Rechercher" placeholder="Année, lieu, source…" style="flex:1.5">
-        <select aria-label="Type" class="kind">
-          <option value="history">Histoire</option><option value="day">Dates précises</option>
-          <option value="annual">Fêtes annuelles</option><option value="other">Autres repères</option>
-          <option value="optional">Scénario et campagne</option><option value="all">Tout consulter</option>
-        </select>
-        <select aria-label="Nation des fêtes" class="nation" hidden><option value="">Toutes les nations</option></select>
-      </div>
-      <p role="status">Chargement…</p>
-      <div class="polaris-results" style="overflow:auto;height:44vh;padding-right:10px"></div>
-    </section>`;
-    super({
-      window: { title: "Polaris • Chronologie des profondeurs", resizable: true },
-      position: { width: 790 }, content,
-      buttons: [{ action: "close", label: "Fermer", default: true }]
+const tabs=[["Chronologie",timeline]];
+export class Timeline extends DialogV2 {
+  constructor(){
+    const content=document.createElement("div");
+    content.innerHTML=`<section class="pc-app"><nav class="pc-row">${tabs.map(([t],i)=>btn(i,t)).join("")}</nav><div class="pc-panel"></div><output role="status">Chargement…</output></section>`;
+    super({window:{title:"Polaris-Calendaria-Bubu · Alliance Azure",resizable:true},position:{width:920},content,
+      buttons:[{action:"close",label:"Fermer",default:true}]});
+  }
+  async _onRender(context,opts){
+    await super._onRender(context,opts);
+    if(!game.user.isGM)return;
+    const root=this.element.querySelector(".pc-app"),panel=root.querySelector(".pc-panel"),status=root.querySelector("output");
+    root.onkeydown=e=>{if(e.key==="Enter"&&e.target.matches("input"))e.preventDefault();};
+    async function run(task){
+      if(busy||!game.user.isGM)return;
+      busy=true;root.inert=true;status.textContent="En cours…";
+      try{status.textContent=(await task())||"Terminé.";}
+      catch(e){status.textContent=e.message;ui.notifications.error(e.message);}
+      finally{busy=false;root.inert=false;}
+    }
+    await run(async()=>{
+      const events=await readJSON("chronologie.json");
+      const open=async i=>{
+        for(const b of root.querySelectorAll("nav button"))b.setAttribute("aria-pressed",String(Number(b.dataset.pc)===i));
+        panel.replaceChildren();
+        await tabs[i][1]({panel,events,run,status});
+        return active()?"Polaris — Alliance Azure":"Calendrier inactif. Consultation uniquement.";
+      };
+      for(const b of root.querySelectorAll("nav button"))b.onclick=()=>run(()=>open(Number(b.dataset.pc)));
+      return open(0);
     });
   }
-
-  async _onRender(context, options) {
-    await super._onRender(context, options);
-    const root = this.element.querySelector(".polaris-timeline");
-    const status = root.querySelector('[role="status"]');
-    const input = root.querySelector("input");
-    const kind = root.querySelector(".kind");
-    const nation = root.querySelector(".nation");
-    const list = root.querySelector(".polaris-results");
-    const calendar = root.querySelector('[data-polaris="calendar"]');
-    const send = root.querySelector('[data-polaris="import"]');
-    try {
-      const events = await readJSON("chronologie.json");
-      for (const n of new Set(events.filter(e => e.annual).map(e => e.nation))) nation.add(new Option(n,n));
-      let selection = [];
-      function refresh() {
-        nation.hidden = kind.value !== "annual";
-        const results = selectEvents(events, input.value, kind.value, nation.value);
-        selection = results.filter(e => e.date || (kind.value === "annual" && e.annual));
-        send.disabled = !selection.length || busy || kind.value === "all";
-        send.textContent = kind.value === "all" ? "Consultation" : "Importer " + selection.length + " note(s)";
-        status.textContent = results.length + " / " + events.length + " repères · " + (kind.value === "annual" ? "Récurrence annuelle" : "Seules les dates précises sont importables ici");
-        list.innerHTML = results.map(e => `
-          <article style="border-top:1px solid #69899866;padding:10px 0">
-            <small>${escapeHTML(e.when)} · ${escapeHTML(e.source)}</small>
-            <div style="font-size:1.1em;margin:4px 0"><strong>${escapeHTML(e.title)}</strong></div>
-            <div>${escapeHTML(e.summary)}</div>
-          </article>`).join("") || "<p>Aucun résultat pour cette sélection.</p>";
-        list.scrollTop = 0;
-      }
-      input.oninput = kind.onchange = nation.onchange = refresh;
-      input.onkeydown = event => { if (event.key === "Enter") event.preventDefault(); };
-      refresh();
-      async function perform(install) {
-        if (!game.user.isGM || busy) return;
-        busy = true;
-        const controls = [calendar,send,input,kind,nation];
-        controls.forEach(c => c.disabled = true);
-        let message;
-        try {
-          if (!globalThis.CALENDARIA?.api) throw new Error("Calendaria indisponible.");
-          message = install ? await installCalendar() : await addNotes(selection, status, () => !root.isConnected);
-          ui.notifications.info(message);
-        } catch (error) {
-          message = error.message;
-          ui.notifications.error(message);
-        } finally {
-          busy = false;
-          controls.forEach(c => c.disabled = false);
-          refresh();
-          status.textContent = message;
-        }
-      }
-      calendar.onclick = () => perform(true);
-      send.onclick = () => perform(false);
-    } catch (error) { status.textContent = error.message; }
-  }
 }
-
-Hooks.once("init", () => {
-  game.settings.registerMenu(MODULE, "timeline", {
-    name: "Calendrier et chronologie de Polaris",
-    label: "Ouvrir la chronologie",
-    hint: "Consultez les repères historiques ou installez le calendrier et les notes du MJ.",
-    icon: "fas fa-anchor", type: Timeline, restricted: true
-  });
+Hooks.once("init",()=>{
+  game.settings.registerMenu(MODULE,"timeline",{name:"Calendrier et chronologie de Polaris",label:"Ouvrir la chronologie",
+    hint:"Consulter les ouvrages et gérer les notes du MJ.",icon:"fas fa-anchor",type:Timeline,restricted:true});
 });
-
-export { installCalendar, addNotes, selectEvents };
+export { installCalendar,addNotes,selectEvents };

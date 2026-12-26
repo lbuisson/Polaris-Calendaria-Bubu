@@ -2,7 +2,7 @@
 
 **Réservé au MJ** · [Sources et conventions](SOURCES.md) · [Installation](README.md)
 
-Les dates en gras correspondent aux notes ponctuelles. Les fêtes sont regroupées par nation en fin de document.
+Les dates en gras correspondent aux notes datées. Les fêtes sont regroupées par nation en fin de document.
 
 ## Des origines à la fin de l’Alliance Azure
 
@@ -180,8 +180,8 @@ Les dates en gras correspondent aux notes ponctuelles. Les fêtes sont regroupé
 | Janvier 567 | **Le Trident s’installe à Ranéat** — Une délégation permanente du Culte ouvre un canal de négociation avec Amazonia. | Amazonia (PDF 25) |
 | Juin 567 | **Préparatifs d’Exeter** — Des purges et des contrôles renforcés précèdent les manœuvres navales qui se prolongent jusqu’en décembre. | Hégémonie (PDF 30) |
 | **13 juin 567** | **Panne d’oxygène à Cruz** — Une cinquantaine de personnes, surtout âgées, succombent à une défaillance du réseau de distribution. | Ligue Rouge (PDF 27) |
-| **23 juin 567** | **Attaque de Fuego Liberdad** — Face aux pirates, Fuego appelle l’Atlantis. Le secours tourne à l’occupation et les Hégémoniens s’emparent d’un dépôt généticien. | LDB1, p. 17–18, 51 |
-| **23 juin 567** | **Trêve avec les Foreurs** — Une délégation négocie avec des représentants de l’Hégémonie. La rencontre révèle la diversité des Foreurs et le raffinement de leur artisanat. Le calendrier hégémonien retient le 23 juin, comme le Livre de base. La rubrique des rumeurs d’Univers situe la négociation au 24. | LDB1, p. 93 · Hégémonie (PDF 30) · Univers (PDF 17) |
+| **23 juin 567 → 30 juin 567** | **Attaque de Fuego Liberdad** — Face aux pirates, Fuego appelle l’Atlantis. Le secours tourne à l’occupation et les Hégémoniens s’emparent d’un dépôt généticien. | LDB1, p. 17–18, 51 · Hégémonie (PDF 30) |
+| **23 juin 567 → 24 août 567** | **Trêve avec les Foreurs** — Une délégation négocie avec des représentants de l’Hégémonie. La rencontre révèle la diversité des Foreurs et le raffinement de leur artisanat. Le calendrier hégémonien retient le 23 juin, comme le Livre de base. La rubrique des rumeurs d’Univers situe la négociation au 24. | LDB1, p. 93 · Hégémonie (PDF 30) · Univers (PDF 17) |
 | **25 juin 567** | **L’Atlantis s’échoue** — L’affrontement avec l’Argonaute de Telkran Raljik immobilise le navire amiral près de Fuego Liberdad. Le supplément Hégémonie confirme l’échouage malgré le naufrage évoqué dans Univers. | LDB1, p. 17–18, 21 · Hégémonie (PDF 30) |
 | **26 juin 567** | **L’Hégémonie annonce un impôt naval** — Le régime compte financer les manœuvres de ses flottes par une contribution spéciale. | Hégémonie (PDF 30) |
 | **27 juin 567** | **Des proteus à Nazca** — Un contrôle ordinaire débouche sur plusieurs heures de combat. Trente-cinq civils et douze agents perdent la vie. | Ligue Rouge (PDF 27) |
@@ -208,7 +208,7 @@ Les dates en gras correspondent aux notes ponctuelles. Les fêtes sont regroupé
 | **19 septembre 567** | **Trafic d’organes dans la Ligue** — Le Magiar annonce l’arrestation d’une douzaine de chercheurs qui approvisionnaient des clients fortunés. | Ligue Rouge (PDF 27) |
 | **23 septembre 567** | **Naufrage au large de Parasema** — Un bâtiment militaire expérimental sombre avec son équipage. Les enquêteurs envisagent un sabotage. | Ligue Rouge (PDF 27) |
 | **6 octobre 567** | **Attentat à Mornington** — Un groupe de fanatiques tente de tuer le gouverneur en public. Personne ne revendique l’opération. | Ligue Rouge (PDF 28) |
-| **6 octobre 567** | **Fermeture de la route de Horn** — Les courants et les tourbillons bloquent le passage au sud de Horn jusqu’au 22 octobre. Les marchands se réfugient dans les ports. | Ligue Rouge (PDF 28) |
+| **6 octobre 567 → 22 octobre 567** | **Fermeture de la route de Horn** — Les courants et les tourbillons bloquent le passage au sud de Horn jusqu’au 22 octobre. Les marchands se réfugient dans les ports. | Ligue Rouge (PDF 28) |
 | **13 octobre 567** | **Explosion dans une mine d’Ozark** — L’explosion fait de nombreux morts dans la cité hégémonienne. | Hégémonie (PDF 30) |
 | **28 octobre 567** | **Von Dien échappe à un attentat** — Ozark reste bouclée six heures après l’attaque contre l’amiral. Les assaillants sont exécutés. | Hégémonie (PDF 30) |
 | **7 novembre 567** | **Collision au large de Keryss** — Un bâtiment militaire heurte un transport de passagers. Plusieurs dizaines de civils meurent. | Hégémonie (PDF 30) |
@@ -254,7 +254,7 @@ Les dates en gras correspondent aux notes ponctuelles. Les fêtes sont regroupé
 | **27 avril 568** | **Adoption de la loi Mobinberg** — Les communautés de la Ligue obtiennent le droit de créer une milice pour défendre leurs installations. | Ligue Rouge (PDF 28) |
 | Mai 568 | **Les militaires se divisent** — Des purges dans les services et l’armée accentuent la rivalité entre les fidèles de Viramis et les partisans d’Ulyr. | Hégémonie (PDF 31) |
 | Mai 568 | **Les passeurs de Gibraltar** — L’Union démantèle un réseau qui faisait franchir la Mâchoire à de petits submersibles dissimulés sous d’autres navires. | Union Méditerranéenne (PDF 28) |
-| **3 mai 568** | **Les tunnels de Léis sont coupés** — Un séisme interrompt les communications souterraines avec Nazca jusqu’à la fin du mois. | Ligue Rouge (PDF 28) |
+| **3 mai 568 → 31 mai 568** | **Les tunnels de Léis sont coupés** — Un séisme interrompt les communications souterraines avec Nazca jusqu’à la fin du mois. | Ligue Rouge (PDF 28) |
 | **18 mai 568** | **Sécession de Zengara** — La flotte impose un blocus à la communauté de Parasema. Quinze jours de négociations permettent de régler la crise. | Ligue Rouge (PDF 28) |
 | Juin 568 | **Les tunnels de la mer d’Europe** — Deux chantiers commencent pour relier la mer d’Europe à l’Adriatique et à la baie de Bucarest. | Union Méditerranéenne (PDF 28) |
 | Juin 568 | **Saisie d’un navire à Bélem** — Un incident dans un bar conduit à l’arrestation de pirates dont le sort reste inconnu. | Amazonia (PDF 21) |
@@ -344,7 +344,7 @@ Les dates en gras correspondent aux notes ponctuelles. Les fêtes sont regroupé
 | **24 avril 569** | **Débarquement en Amérique du Sud** — Les forces de l’Empire du Corail prennent pied sur les terres émergées sud-américaines. | Hégémonie (PDF 214) |
 | **25 avril 569** | **Coalition contre Oracle** — La Ligue Rouge, l’Hégémonie et l’Alliance Orbitale unissent leurs moyens contre le dépôt azuréen au cœur de la puissance impériale. | Hégémonie (PDF 214) · Ligue Rouge (PDF 202) |
 | **25 avril 569** | **Chute de Parasema et désastre d’Oneral** — Les Coralliens conquièrent Parasema mais perdent leur flotte dans une catastrophe qui dévaste une partie de la province d’Oneral. | Hégémonie (PDF 214) · Ligue Rouge (PDF 202) |
-| **25 avril 569** | **Début des attaques sur Bermude** — Des chasseurs coralliens frappent les installations de la cité jusqu’au 2 mai. | Hégémonie (PDF 250) |
+| **25 avril 569 → 2 mai 569** | **Début des attaques sur Bermude** — Des chasseurs coralliens frappent les installations de la cité jusqu’au 2 mai. | Hégémonie (PDF 250) |
 | Après mai 569 | **Viramis et Vilma Terrastet** — Le mariage du Haut-Amiral et de la baronne permet de préserver l’unité de l’Hégémonie. Viramis amnistie les insurgés et réorganise le Prisme. | Hégémonie (PDF 215) |
 | **3 mai 569** | **Bataille des Canaries et destruction d’Oracle** — L’Hégémonie défait la flotte amirale du Corail. La destruction du dépôt met fin à l’invasion mais l’Empire subsiste. | Hégémonie (PDF 214) · Ligue Rouge (PDF 202) |
 | Juillet 569 | **Recrudescence des raids à Manag** — La zone tampon subit une nouvelle vague de raids après la campagne corallienne. | Ligue Rouge (PDF 264) |

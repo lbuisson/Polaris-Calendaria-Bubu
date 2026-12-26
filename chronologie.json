@@ -4,98 +4,112 @@
     "date": null,
     "title": "Le repli sous les mers",
     "summary": "Les cataclysmes rendent la surface presque inhabitable. Les survivants se réfugient dans les océans et dépendent encore de quelques usines automatisées.",
-    "source": "LDB1, p. 15"
+    "source": "LDB1, p. 15",
+    "id": "pa0001"
   },
   {
     "when": "Avant l’an 0",
     "date": null,
     "title": "L’Empire des Généticiens",
     "summary": "Le fluide permet aux Généticiens d’imposer leur pouvoir. Les cités se multiplient sous les mers et sous terre. Des missions atteignent la Lune et Mars.",
-    "source": "LDB1, p. 15"
+    "source": "LDB1, p. 15",
+    "id": "pa0002"
   },
   {
     "when": "Avant l’an 0",
     "date": null,
     "title": "La chute des Généticiens",
     "summary": "L’Alliance Azure remporte la guerre civile. Les maîtres de l’Empire sabotent leurs archives. Le rôle du Flux Polaris dans la victoire reste incertain.",
-    "source": "LDB1, p. 15"
+    "source": "LDB1, p. 15",
+    "id": "pa0003"
   },
   {
     "when": "0",
     "date": null,
     "title": "Début du règne de l’Alliance Azure",
     "summary": "La première année du nouveau régime fixe l’origine de la chronologie. La population mondiale est estimée à moins de 900 millions.",
-    "source": "LDB1, p. 15"
+    "source": "LDB1, p. 15",
+    "id": "pa0004"
   },
   {
     "when": "0–150",
     "date": null,
     "title": "L’âge d’or",
     "summary": "La reconstruction des cités et la maîtrise de la fusion et des bio-implants accompagnent le doublement de la population.",
-    "source": "LDB1, p. 15–16"
+    "source": "LDB1, p. 15–16",
+    "id": "pa0005"
   },
   {
     "when": "0–150",
     "date": null,
     "title": "Retour sur la Lune",
     "summary": "L’Alliance remet en service une base de lancement. Son expédition lunaire ne trouve aucun survivant des colonies impériales.",
-    "source": "LDB1, p. 16"
+    "source": "LDB1, p. 16",
+    "id": "pa0006"
   },
   {
     "when": "127",
     "date": null,
     "title": "Première station de Rockhall",
     "summary": "Netéria, station minière d’Oléross Pagan, est la première implantation du seuil où naîtra la communauté du Trident.",
-    "source": "LDB1, p. 42 · Équinoxe (PDF 5)"
+    "source": "LDB1, p. 42 · Équinoxe (PDF 5)",
+    "id": "pa0007"
   },
   {
     "when": "136",
     "date": null,
     "title": "Six prétendants à Rockhall",
     "summary": "La richesse du seuil attire cinq concurrents autour de Netéria. La coexistence dure jusqu’à la dislocation de l’Alliance Azure.",
-    "source": "Équinoxe (PDF 5)"
+    "source": "Équinoxe (PDF 5)",
+    "id": "pa0008"
   },
   {
     "when": "Milieu du IIe siècle",
     "date": null,
     "title": "Les Foreurs attaquent",
     "summary": "La destruction des cités souterraines oblige les populations à se replier vers les océans.",
-    "source": "LDB1, p. 16"
+    "source": "LDB1, p. 16",
+    "id": "pa0009"
   },
   {
     "when": "150",
     "date": null,
     "title": "La perte de Cléotra",
     "summary": "Tyrius Febock annonce devant le Sénat la destruction de la cité souterraine. Des rapports similaires vont révéler l’ampleur des attaques des Foreurs.",
-    "source": "République du Corail (PDF 22)"
+    "source": "République du Corail (PDF 22)",
+    "id": "pa0010"
   },
   {
     "when": "150",
     "date": null,
     "title": "Galia et Néogênes s’allient",
     "summary": "Les deux cités méditerranéennes s’engagent à faire front commun contre les Foreurs.",
-    "source": "Union Méditerranéenne (PDF 31)"
+    "source": "Union Méditerranéenne (PDF 31)",
+    "id": "pa0011"
   },
   {
     "when": "Fin du IIe siècle",
     "date": null,
     "title": "La crise de la fécondité",
     "summary": "Les scientifiques mesurent la progression de la stérilité et de la dégénérescence génétique. Les tentatives de sélection aggravent le problème.",
-    "source": "LDB1, p. 16"
+    "source": "LDB1, p. 16",
+    "id": "pa0012"
   },
   {
     "when": "220",
     "date": null,
     "title": "Attentat au Dôme du Sénat",
     "summary": "Les Fils de l’Apocalypse frappent en pleine réunion des dirigeants et désorganisent le gouvernement de l’Alliance Azure.",
-    "source": "République du Corail (PDF 22)"
+    "source": "République du Corail (PDF 22)",
+    "id": "pa0013"
   },
   {
     "when": "250",
     "date": null,
     "title": "Dislocation de l’Alliance Azure",
     "summary": "L’amiral Febock ne parvient pas à maintenir l’unité. Les communautés s’isolent et les guerres locales se multiplient.",
-    "source": "LDB1, p. 16"
+    "source": "LDB1, p. 16",
+    "id": "pa0014"
   },
   {
     "when": "12 novembre 250",
@@ -106,49 +120,56 @@
     },
     "title": "Netéria attaque ses rivales",
     "summary": "La station minière tente d’imposer son autorité sur le seuil de Rockhall. Les combats se prolongent plus d’un an.",
-    "source": "Équinoxe (PDF 5)"
+    "source": "Équinoxe (PDF 5)",
+    "id": "pa0015"
   },
   {
     "when": "251",
     "date": null,
     "title": "Indépendance de la République du Corail",
     "summary": "Le Livre de base lie la proclamation à la chute de l’Alliance en 250. Le supplément situe en 251 le début de la République comme nation.",
-    "source": "LDB1, p. 16, 37 · République du Corail (PDF 22)"
+    "source": "LDB1, p. 16, 37 · République du Corail (PDF 22)",
+    "id": "pa0016"
   },
   {
     "when": "Fin 251",
     "date": null,
     "title": "Les mines de Rockhall",
     "summary": "Après une découverte souterraine, des flux thermiques apparaissent. La présence d’un dépôt généticien demeure une hypothèse.",
-    "source": "LDB1, p. 42"
+    "source": "LDB1, p. 42",
+    "id": "pa0017"
   },
   {
     "when": "256",
     "date": null,
     "title": "Naissance de la communauté du Trident",
     "summary": "Les habitants du seuil de Rockhall se regroupent sous une autorité commune.",
-    "source": "LDB1, p. 42"
+    "source": "LDB1, p. 42",
+    "id": "pa0018"
   },
   {
     "when": "256–300",
     "date": null,
     "title": "Les émissaires du Trident",
     "summary": "Les voyages des habitants de Rockhall pour promouvoir la paix font naître le projet d’une cité commune aux nations.",
-    "source": "Équinoxe (PDF 5)"
+    "source": "Équinoxe (PDF 5)",
+    "id": "pa0019"
   },
   {
     "when": "260",
     "date": null,
     "title": "L’Union commerciale méditerranéenne",
     "summary": "Galia, Carthagène et Oméross concluent un accord pour contrôler le détroit de Gibraltar.",
-    "source": "Union Méditerranéenne (PDF 31)"
+    "source": "Union Méditerranéenne (PDF 31)",
+    "id": "pa0020"
   },
   {
     "when": "268",
     "date": null,
     "title": "Gallasteno prend le commandement de la flotte",
     "summary": "Le Haut Conseil du Corail confie sa flotte à Guillaume Gallasteno. Cet ancien pirate retourne les tactiques des pillards contre eux.",
-    "source": "LDB1, p. 37"
+    "source": "LDB1, p. 37",
+    "id": "pa0021"
   },
   {
     "when": "27 novembre 280",
@@ -159,28 +180,32 @@
     },
     "title": "Le coup d’État des amiraux d’Hatteras",
     "summary": "Les amiraux mettent fin aux luttes de succession. Trenton développe les forces armées et finance la recherche de dépôts impériaux.",
-    "source": "LDB1, p. 20 · Hégémonie (PDF 37)"
+    "source": "LDB1, p. 20 · Hégémonie (PDF 37)",
+    "id": "pa0022"
   },
   {
     "when": "282",
     "date": null,
     "title": "Gallasteno accède à la présidence",
     "summary": "Ses victoires lui valent la présidence du Conseil. Les pirates commencent à s’unir pour prendre les champs de coraux.",
-    "source": "LDB1, p. 37"
+    "source": "LDB1, p. 37",
+    "id": "pa0023"
   },
   {
     "when": "284",
     "date": null,
     "title": "Assassinats au sommet de la République",
     "summary": "Gallasteno, cinq conseillers et deux amiraux sont tués. Six jours après, les pirates envahissent la République du Corail.",
-    "source": "LDB1, p. 37"
+    "source": "LDB1, p. 37",
+    "id": "pa0024"
   },
   {
     "when": "284–296",
     "date": null,
     "title": "Douze ans de guerre au Corail",
     "summary": "Les raids détruisent Azuria et plusieurs champs de coraux. La République devra consacrer plus de trente ans à sa reconstruction.",
-    "source": "LDB1, p. 37–38"
+    "source": "LDB1, p. 37–38",
+    "id": "pa0025"
   },
   {
     "when": "12 février 296",
@@ -191,21 +216,24 @@
     },
     "title": "Le Corail neutralise les flottes pirates",
     "summary": "Le croiseur d’Ormar le Poulpe disparaît. Les champs de coraux perturbent l’électronique des pirates tout en épargnant les bâtiments de la République.",
-    "source": "LDB1, p. 37–38 · République du Corail (PDF 24)"
+    "source": "LDB1, p. 37–38 · République du Corail (PDF 24)",
+    "id": "pa0026"
   },
   {
     "when": "300",
     "date": null,
     "title": "Repeuplement de la République",
     "summary": "Le Haut Conseil définit une politique démographique pour enrayer les conséquences de la stérilité.",
-    "source": "République du Corail (PDF 24)"
+    "source": "République du Corail (PDF 24)",
+    "id": "pa0027"
   },
   {
     "when": "301",
     "date": null,
     "title": "Keryss succède à Trenton",
     "summary": "Après le suicide de l’amiral Trenton, Keryss engage les croiseurs d’Hatteras dans une série de conquêtes.",
-    "source": "LDB1, p. 20"
+    "source": "LDB1, p. 20",
+    "id": "pa0028"
   },
   {
     "when": "27 décembre 301",
@@ -216,7 +244,8 @@
     },
     "title": "Bataille de Shackleton",
     "summary": "Paul Devraverit remporte contre Hatteras une victoire inespérée qui encourage les communautés à se rallier à lui.",
-    "source": "Ligue Rouge (PDF 36)"
+    "source": "Ligue Rouge (PDF 36)",
+    "id": "pa0029"
   },
   {
     "when": "6 janvier 302",
@@ -227,35 +256,40 @@
     },
     "title": "La Grande Alliance de Devraverit",
     "summary": "Paul Devraverit prend la tête de l’Union des Communautés du Pacifique. La Ligue retient cette date pour célébrer la Grande Alliance. La constitution de l’État intervient en 340.",
-    "source": "LDB1, p. 28 · Ligue Rouge (PDF 31, 37)"
+    "source": "LDB1, p. 28 · Ligue Rouge (PDF 31, 37)",
+    "id": "pa0030"
   },
   {
     "when": "330",
     "date": null,
     "title": "Le Corail renoue avec le commerce",
     "summary": "Les échanges ont retrouvé leur niveau d’avant-guerre. Les champs régénérés protègent à nouveau la République.",
-    "source": "LDB1, p. 38"
+    "source": "LDB1, p. 38",
+    "id": "pa0031"
   },
   {
     "when": "333",
     "date": null,
     "title": "Le Corail prévient la République",
     "summary": "Les porte-parole annoncent que le corail ne pourra plus assurer longtemps une défense active. La République prépare son réarmement.",
-    "source": "LDB1, p. 38"
+    "source": "LDB1, p. 38",
+    "id": "pa0032"
   },
   {
     "when": "333",
     "date": null,
     "title": "Le Parlement corallien reçoit les pouvoirs",
     "summary": "À son arrivée à la présidence, Alec Fanstorm transfère les pouvoirs du Conseil au Parlement.",
-    "source": "République du Corail (PDF 24)"
+    "source": "République du Corail (PDF 24)",
+    "id": "pa0033"
   },
   {
     "when": "336",
     "date": null,
     "title": "Les accords de Fanstorm",
     "summary": "Le président propose aux communautés voisines des échanges et une défense mutuelle pour sécuriser les approvisionnements.",
-    "source": "LDB1, p. 38"
+    "source": "LDB1, p. 38",
+    "id": "pa0034"
   },
   {
     "when": "6 octobre 337",
@@ -266,7 +300,8 @@
     },
     "title": "Bataille de Ferguson",
     "summary": "La Ligue Rouge conserve la mémoire de cette bataille dans son calendrier militaire.",
-    "source": "Ligue Rouge (PDF 31)"
+    "source": "Ligue Rouge (PDF 31)",
+    "id": "pa0035"
   },
   {
     "when": "9 avril 339",
@@ -277,7 +312,8 @@
     },
     "title": "Mort de Paul Devraverit",
     "summary": "Le chef de la Grande Alliance est retrouvé mort dans son bureau peu avant la signature de la paix. L’année se déduit de la séquence de l’armistice de 339.",
-    "source": "Ligue Rouge (PDF 31, 37)"
+    "source": "Ligue Rouge (PDF 31, 37)",
+    "id": "pa0036"
   },
   {
     "when": "23 mai 339",
@@ -288,7 +324,8 @@
     },
     "title": "Fin de la guerre contre Hatteras",
     "summary": "Les adversaires d’Hatteras obtiennent la paix après des années de harcèlement des lignes de ravitaillement. L’avenir de leur alliance reste en débat.",
-    "source": "LDB1, p. 20, 29 · Ligue Rouge (PDF 31, 37)"
+    "source": "LDB1, p. 20, 29 · Ligue Rouge (PDF 31, 37)",
+    "id": "pa0037"
   },
   {
     "when": "7 juillet 339",
@@ -299,14 +336,16 @@
     },
     "title": "Le Grand Conseil de Nazca",
     "summary": "Après plusieurs défections, les représentants des communautés choisissent de maintenir leur union sous la forme d’un État. L’année se déduit de la séquence de l’armistice de 339.",
-    "source": "Ligue Rouge (PDF 31, 37)"
+    "source": "Ligue Rouge (PDF 31, 37)",
+    "id": "pa0038"
   },
   {
     "when": "340",
     "date": null,
     "title": "L’Alliance du Trident",
     "summary": "La communauté de Rockhall franchit une nouvelle étape politique avec la formation de l’Alliance.",
-    "source": "LDB1, p. 42"
+    "source": "LDB1, p. 42",
+    "id": "pa0039"
   },
   {
     "when": "12 mars 340",
@@ -317,63 +356,72 @@
     },
     "title": "La Ligue Rouge se constitue en État",
     "summary": "La décision des délégués réunis à Nazca entre en vigueur. Bjorn Urik prend en main le nouvel État.",
-    "source": "LDB1, p. 29 · Ligue Rouge (PDF 31, 37)"
+    "source": "LDB1, p. 29 · Ligue Rouge (PDF 31, 37)",
+    "id": "pa0040"
   },
   {
     "when": "345",
     "date": null,
     "title": "Reprise démographique au Corail",
     "summary": "La politique de repeuplement porte ses fruits malgré la progression de la stérilité dans le reste du monde.",
-    "source": "LDB1, p. 38"
+    "source": "LDB1, p. 38",
+    "id": "pa0041"
   },
   {
     "when": "346",
     "date": null,
     "title": "Olmon hérite d’Hatteras",
     "summary": "La mort de Keryss porte son fils au pouvoir. Les révoltes s’apaisent malgré les doutes de ses adversaires.",
-    "source": "LDB1, p. 20"
+    "source": "LDB1, p. 20",
+    "id": "pa0042"
   },
   {
     "when": "348",
     "date": null,
     "title": "Premier accident de l’Effet Polaris",
     "summary": "Un incident lié à l’Effet Polaris fait 112 morts dans l’Alliance du Trident.",
-    "source": "LDB1, p. 42"
+    "source": "LDB1, p. 42",
+    "id": "pa0043"
   },
   {
     "when": "349",
     "date": null,
     "title": "Le projet Équinoxe",
     "summary": "L’Alliance du Trident choisit la fosse d’Ariane pour y bâtir une cité neutre.",
-    "source": "LDB1, p. 42"
+    "source": "LDB1, p. 42",
+    "id": "pa0044"
   },
   {
     "when": "350",
     "date": null,
     "title": "Début du chantier d’Équinoxe",
     "summary": "Les communautés de l’Alliance fournissent le matériel nécessaire à l’édification d’une station au cœur du flux.",
-    "source": "LDB1, p. 42"
+    "source": "LDB1, p. 42",
+    "id": "pa0045"
   },
   {
     "when": "351",
     "date": null,
     "title": "Bilan des guerres sous-marines",
     "summary": "La population a diminué de plus de moitié. Plus d’un tiers des survivants sont stériles.",
-    "source": "LDB1, p. 16"
+    "source": "LDB1, p. 16",
+    "id": "pa0046"
   },
   {
     "when": "352",
     "date": null,
     "title": "L’hypothèse de Léori Arimatti",
     "summary": "Arimatti distingue la capacité à déclencher l’Effet Polaris de celle à en maîtriser les conséquences.",
-    "source": "LDB1, p. 42"
+    "source": "LDB1, p. 42",
+    "id": "pa0047"
   },
   {
     "when": "356–360",
     "date": null,
     "title": "Modernisation de la flotte rouge",
     "summary": "La Ligue rénove ses vieux bâtiments et reconstitue une flotte de croiseurs.",
-    "source": "LDB1, p. 29"
+    "source": "LDB1, p. 29",
+    "id": "pa0048"
   },
   {
     "when": "6 avril 357",
@@ -384,56 +432,64 @@
     },
     "title": "Assassinat d’Olmon",
     "summary": "Le souverain d’Hatteras est tué deux jours après s’être proclamé empereur.",
-    "source": "LDB1, p. 21"
+    "source": "LDB1, p. 21",
+    "id": "pa0049"
   },
   {
     "when": "358",
     "date": null,
     "title": "Les Patriarches prennent le pouvoir",
     "summary": "Soutenu par la marine, le Conseil de l’Élite installe le Conseil des Patriarches à la tête d’Hatteras.",
-    "source": "LDB1, p. 21"
+    "source": "LDB1, p. 21",
+    "id": "pa0050"
   },
   {
     "when": "359",
     "date": null,
     "title": "La République reconstitue sa flotte",
     "summary": "La flotte corallienne peut à nouveau défendre le pays avec des mercenaires. Helena Triasse succède à Alec Fanstorm.",
-    "source": "LDB1, p. 38"
+    "source": "LDB1, p. 38",
+    "id": "pa0051"
   },
   {
     "when": "359",
     "date": null,
     "title": "Ronacu disparaît",
     "summary": "Un séisme suivi d’un glissement de terrain anéantit la ville de la Ligue Rouge.",
-    "source": "Ligue Rouge (PDF 38)"
+    "source": "Ligue Rouge (PDF 38)",
+    "id": "pa0052"
   },
   {
     "when": "360",
     "date": null,
     "title": "Accords entre le Corail et la Ligue Rouge",
     "summary": "Les accords économiques ouvrent à la République l’accès aux matières premières et aux techniques minières de la Ligue.",
-    "source": "LDB1, p. 38"
+    "source": "LDB1, p. 38",
+    "id": "pa0053"
   },
   {
     "when": "Fin 360",
     "date": null,
     "title": "Grœndald prend la tête de la Ligue",
     "summary": "Bjorn Urik se retire et transmet le pouvoir à son fils à la veille d’une nouvelle guerre.",
-    "source": "LDB1, p. 29"
+    "source": "LDB1, p. 29",
+    "id": "pa0054"
   },
   {
     "when": "361",
     "date": null,
     "title": "Les dépôts d’Hatteras",
     "summary": "Les explorateurs découvrent des réserves technologiques des Généticiens. Leurs défenses retardent l’accès aux découvertes qui vont bouleverser la guerre.",
-    "source": "LDB1, p. 16, 21"
+    "source": "LDB1, p. 16, 21",
+    "id": "pa0055"
   },
   {
     "when": "361",
     "date": null,
     "title": "La coalition contre Hatteras",
     "summary": "La Ligue Rouge et des dizaines de petits États tentent de s’emparer des découvertes d’Hatteras. Les combats gagnent toutes les frontières.",
-    "source": "LDB1, p. 16, 29"
+    "source": "LDB1, p. 16, 29",
+    "id": "pa0056"
   },
   {
     "when": "30 juin 362",
@@ -444,7 +500,8 @@
     },
     "title": "Hatteras renverse le cours de la guerre",
     "summary": "Vingt-huit navires surgissent à une profondeur inattendue et frappent la principale flotte de la Ligue Rouge. Les bombardiers d’Hatteras attaquent simultanément les capitales ennemies avec l’appui de techno-hybrides.",
-    "source": "LDB1, p. 21"
+    "source": "LDB1, p. 21",
+    "id": "pa0057"
   },
   {
     "when": "13 novembre 362",
@@ -455,7 +512,8 @@
     },
     "title": "Massacre de Nazca",
     "summary": "Les bombardiers d’Hatteras ravagent la ville. Des commandos interviennent ensuite parmi les survivants.",
-    "source": "Ligue Rouge (PDF 31, 39)"
+    "source": "Ligue Rouge (PDF 31, 39)",
+    "id": "pa0058"
   },
   {
     "when": "12 décembre 362",
@@ -466,105 +524,120 @@
     },
     "title": "Cessez-le-feu après la reconquête",
     "summary": "La Ligue demande la suspension des combats après le désastre de Nazca. Hatteras accepte et les positions se figent pour huit ans.",
-    "source": "LDB1, p. 21 · Hégémonie (PDF 39) · Ligue Rouge (PDF 39)"
+    "source": "LDB1, p. 21 · Hégémonie (PDF 39) · Ligue Rouge (PDF 39)",
+    "id": "pa0059"
   },
   {
     "when": "365",
     "date": null,
     "title": "Achèvement d’Équinoxe",
     "summary": "La cité neutre ouvre ses portes et attire aussitôt des navires venus de tous les océans.",
-    "source": "LDB1, p. 42"
+    "source": "LDB1, p. 42",
+    "id": "pa0060"
   },
   {
     "when": "370",
     "date": null,
     "title": "Naissance de l’Hégémonie",
     "summary": "Hatteras cède la place à l’Hégémonie. Le nouveau régime impose la sélection génétique et encourage la création de colonies sous sa protection. Elle célèbre sa fondation le 22 mars.",
-    "source": "LDB1, p. 16, 21 · Hégémonie (PDF 32)"
+    "source": "LDB1, p. 16, 21 · Hégémonie (PDF 32)",
+    "id": "pa0061"
   },
   {
     "when": "370",
     "date": null,
     "title": "Le recensement de Léori",
     "summary": "Léori Arimatti rassemble plus de six cents cas de libération incontrôlée de l’Effet Polaris sur un siècle.",
-    "source": "Équinoxe (PDF 6)"
+    "source": "Équinoxe (PDF 6)",
+    "id": "pa0062"
   },
   {
     "when": "371",
     "date": null,
     "title": "Mort de Léori Arimatti",
     "summary": "Une crise cardiaque emporte le chercheur après la réalisation du prototype d’inhibiteur. Simon reprend ses travaux.",
-    "source": "Équinoxe (PDF 6)"
+    "source": "Équinoxe (PDF 6)",
+    "id": "pa0063"
   },
   {
     "when": "372",
     "date": null,
     "title": "Un niveau d’Équinoxe disparaît",
     "summary": "Une libération du pouvoir Polaris détruit un niveau de la station. Les investisseurs désertent la cité.",
-    "source": "Équinoxe (PDF 6)"
+    "source": "Équinoxe (PDF 6)",
+    "id": "pa0064"
   },
   {
     "when": "373",
     "date": null,
     "title": "Le Corail entre en guerre",
     "summary": "La République s’allie à la Ligue Rouge contre l’Hégémonie. La Ligue reprend des territoires perdus.",
-    "source": "LDB1, p. 30"
+    "source": "LDB1, p. 30",
+    "id": "pa0065"
   },
   {
     "when": "373",
     "date": null,
     "title": "Fondation du Culte du Trident",
     "summary": "Simon Arimatti termine le premier inhibiteur de Polaris et devient Déméter. Le Culte recherche les personnes susceptibles de contrôler le Flux.",
-    "source": "LDB1, p. 42 · Équinoxe (PDF 6)"
+    "source": "LDB1, p. 42 · Équinoxe (PDF 6)",
+    "id": "pa0066"
   },
   {
     "when": "373–440",
     "date": null,
     "title": "Équinoxe devient un centre international",
     "summary": "L’O.E.S.M. et les Veilleurs apparaissent durant cette période. Ariane accueille la recherche génétique et le sol s’impose dans les échanges internationaux.",
-    "source": "LDB1, p. 42"
+    "source": "LDB1, p. 42",
+    "id": "pa0067"
   },
   {
     "when": "375",
     "date": null,
     "title": "La flotte envoyée contre Équinoxe",
     "summary": "Piotr Devrac invite les chefs militaires à négocier. La Ligue et l’Hégémonie envoient une armada contre la cité. Le Flux Polaris la détruit.",
-    "source": "LDB1, p. 16–17, 30"
+    "source": "LDB1, p. 16–17, 30",
+    "id": "pa0068"
   },
   {
     "when": "375",
     "date": null,
     "title": "Destitution de Grœndald",
     "summary": "Les généraux de la Ligue renversent leur dirigeant qui menace le Corail. Ils acceptent de participer aux négociations.",
-    "source": "LDB1, p. 30, 38"
+    "source": "LDB1, p. 30, 38",
+    "id": "pa0069"
   },
   {
     "when": "375",
     "date": null,
     "title": "Le Concile des Amiraux",
     "summary": "Les nations encadrent la guerre sous-marine, protègent les hydrocultures et reconnaissent la neutralité d’Équinoxe. Les personnes capables de manipuler le Flux doivent être confiées au Trident.",
-    "source": "LDB1, p. 17, 30"
+    "source": "LDB1, p. 17, 30",
+    "id": "pa0070"
   },
   {
     "when": "375",
     "date": null,
     "title": "Le Grand Conseil Génétique",
     "summary": "Le Concile confie à un conseil permanent installé sur Équinoxe la mise en commun des avancées génétiques des nations.",
-    "source": "LDB1, p. 17"
+    "source": "LDB1, p. 17",
+    "id": "pa0071"
   },
   {
     "when": "375",
     "date": null,
     "title": "L’espace devient un projet commun",
     "summary": "Les États conviennent d’entretenir ensemble le dernier site de lancement terrestre et de recoloniser les stations orbitales sous statut neutre.",
-    "source": "LDB1, p. 17"
+    "source": "LDB1, p. 17",
+    "id": "pa0072"
   },
   {
     "when": "376–400",
     "date": null,
     "title": "La diplomatie d’Équinoxe",
     "summary": "Les conflits reculent. De nouvelles communautés fondées par les grandes puissances s’émancipent rapidement.",
-    "source": "LDB1, p. 17"
+    "source": "LDB1, p. 17",
+    "id": "pa0073"
   },
   {
     "when": "2 juin 376",
@@ -575,63 +648,72 @@
     },
     "title": "Proclamation de la paix",
     "summary": "Après les négociations ouvertes en 375, la Ligue célèbre l’armistice qui clôt la guerre contre l’Hégémonie.",
-    "source": "Ligue Rouge (PDF 31, 40)"
+    "source": "Ligue Rouge (PDF 31, 40)",
+    "id": "pa0074"
   },
   {
     "when": "397–399",
     "date": null,
     "title": "L’expédition de Paul Quercy",
     "summary": "Parti avec une mission scientifique en 397, Quercy fonde deux ans plus tard sa propre communauté dans le Nord.",
-    "source": "Alliance Polaire (PDF 22)"
+    "source": "Alliance Polaire (PDF 22)",
+    "id": "pa0075"
   },
   {
     "when": "400",
     "date": null,
     "title": "Paul Quercy découvre la grotte d’Arlis",
     "summary": "Une immense cavité abritant un écosystème inattendu rend possible l’établissement d’une communauté polaire.",
-    "source": "LDB1, p. 34"
+    "source": "LDB1, p. 34",
+    "id": "pa0076"
   },
   {
     "when": "408",
     "date": null,
     "title": "Le secret des plantes d’Arlis",
     "summary": "Les chercheurs identifient les végétaux comme des machines semi-organiques conçues par les Généticiens.",
-    "source": "LDB1, p. 34"
+    "source": "LDB1, p. 34",
+    "id": "pa0077"
   },
   {
     "when": "409",
     "date": null,
     "title": "L’Union Polaire garde le secret",
     "summary": "Les communautés rassemblées autour de Quercy dissimulent l’existence de leur union et les ressources du dépôt.",
-    "source": "Alliance Polaire (PDF 23)"
+    "source": "Alliance Polaire (PDF 23)",
+    "id": "pa0078"
   },
   {
     "when": "Vers 411",
     "date": null,
     "title": "Les pirates s’intéressent au Nord",
     "summary": "Les incursions des pirates mettent en péril le développement de l’Union Polaire.",
-    "source": "Alliance Polaire (PDF 23)"
+    "source": "Alliance Polaire (PDF 23)",
+    "id": "pa0079"
   },
   {
     "when": "Vers 431",
     "date": null,
     "title": "Premières constructions navales à Arlis",
     "summary": "Le grand chantier produit ses premiers bâtiments pendant que les équipages se forment.",
-    "source": "Alliance Polaire (PDF 23)"
+    "source": "Alliance Polaire (PDF 23)",
+    "id": "pa0080"
   },
   {
     "when": "440",
     "date": null,
     "title": "Schisme du Trident",
     "summary": "Tristan Lesark quitte Équinoxe avec des fidèles et plusieurs bâtiments militaires. Arimatti refuse de les arrêter.",
-    "source": "LDB1, p. 42–43"
+    "source": "LDB1, p. 42–43",
+    "id": "pa0081"
   },
   {
     "when": "448",
     "date": null,
     "title": "Premières attaques du Soleil Noir",
     "summary": "Les dissidents frappent des installations du Culte du Trident et ouvrent un conflit durable.",
-    "source": "LDB1, p. 43"
+    "source": "LDB1, p. 43",
+    "id": "pa0082"
   },
   {
     "when": "6 mai 460",
@@ -642,28 +724,32 @@
     },
     "title": "Mort de Paul Quercy",
     "summary": "Une crise cardiaque emporte le fondateur de la communauté. Le Conseil doit préserver l’unité politique sans lui.",
-    "source": "Alliance Polaire (PDF 23)"
+    "source": "Alliance Polaire (PDF 23)",
+    "id": "pa0083"
   },
   {
     "when": "467",
     "date": null,
     "title": "Le projet d’Omar Selanko",
     "summary": "Depuis Galia, Selanko propose aux communautés méditerranéennes de réunir leurs ressources.",
-    "source": "LDB1, p. 45"
+    "source": "LDB1, p. 45",
+    "id": "pa0084"
   },
   {
     "when": "468",
     "date": null,
     "title": "Accord commercial avec l’Hégémonie",
     "summary": "La Ligue Rouge signe un accord qui permet le retour d’Aaron Urik, élevé en territoire hégémonien.",
-    "source": "LDB1, p. 30"
+    "source": "LDB1, p. 30",
+    "id": "pa0085"
   },
   {
     "when": "469",
     "date": null,
     "title": "Le complot du baron Narval",
     "summary": "Les agents d’Omar révèlent les préparatifs contre Galia et la présence de porteurs de parasites infiltrés dans les communautés.",
-    "source": "LDB1, p. 46"
+    "source": "LDB1, p. 46",
+    "id": "pa0086"
   },
   {
     "when": "26 mars 469",
@@ -674,35 +760,40 @@
     },
     "title": "La Nuit Hérétique",
     "summary": "Les communautés éliminent les représentants de la Voix Divine et lancent leurs flottes contre Calnaïs. Six jours de combats aboutissent à la destruction de la cité.",
-    "source": "LDB1, p. 46"
+    "source": "LDB1, p. 46",
+    "id": "pa0087"
   },
   {
     "when": "474",
     "date": null,
     "title": "Aaron Urik accède au pouvoir",
     "summary": "Le nouveau dirigeant de la Ligue Rouge doit affronter la défiance de plusieurs provinces.",
-    "source": "LDB1, p. 30 · Ligue Rouge (PDF 40)"
+    "source": "LDB1, p. 30 · Ligue Rouge (PDF 40)",
+    "id": "pa0088"
   },
   {
     "when": "475",
     "date": null,
     "title": "Le don de Jason Hélio",
     "summary": "Un novice du Trident démontre une maîtrise exceptionnelle de l’Effet Polaris sans formation préalable.",
-    "source": "Équinoxe (PDF 6)"
+    "source": "Équinoxe (PDF 6)",
+    "id": "pa0089"
   },
   {
     "when": "Fin 476",
     "date": null,
     "title": "Sécession de Parasema",
     "summary": "La rupture avec la Ligue Rouge s’étend à toute la province et menace l’économie nationale.",
-    "source": "Ligue Rouge (PDF 40)"
+    "source": "Ligue Rouge (PDF 40)",
+    "id": "pa0090"
   },
   {
     "when": "477",
     "date": null,
     "title": "Destruction de Clanaon",
     "summary": "Les forces de Ziar détruisent la communauté frontalière. Les Méditerranéens repoussent l’invasion. L’Empire de Ziar s’effondre quelques mois plus tard.",
-    "source": "LDB1, p. 46"
+    "source": "LDB1, p. 46",
+    "id": "pa0091"
   },
   {
     "when": "12 novembre 478",
@@ -713,7 +804,8 @@
     },
     "title": "Fondation de l’Union Méditerranéenne",
     "summary": "La date officielle, confirmée par la fête nationale, marque l’union des communautés méditerranéennes. Omar Selanko meurt une semaine avant l’annonce.",
-    "source": "LDB1, p. 46 · Union Méditerranéenne (PDF 29, 32)"
+    "source": "LDB1, p. 46 · Union Méditerranéenne (PDF 29, 32)",
+    "id": "pa0092"
   },
   {
     "when": "6 janvier 479",
@@ -724,182 +816,208 @@
     },
     "title": "Premier président du Conseil communautaire",
     "summary": "Lésiur Narkal, industriel de Néo-Troie, reçoit un premier mandat de quatre ans à la tête des institutions fédérales.",
-    "source": "Union Méditerranéenne (PDF 32)"
+    "source": "Union Méditerranéenne (PDF 32)",
+    "id": "pa0093"
   },
   {
     "when": "490",
     "date": null,
     "title": "Les pirates reviennent à Arlis",
     "summary": "Les assaillants se heurtent désormais aux bâtiments produits par les chantiers de l’Union Polaire.",
-    "source": "Alliance Polaire (PDF 23)"
+    "source": "Alliance Polaire (PDF 23)",
+    "id": "pa0094"
   },
   {
     "when": "498",
     "date": null,
     "title": "Réouverture de la base lunaire",
     "summary": "Les communautés remettent en service l’installation lunaire et relancent l’exploration spatiale.",
-    "source": "LDB1, p. 17"
+    "source": "LDB1, p. 17",
+    "id": "pa0095"
   },
   {
     "when": "500",
     "date": null,
     "title": "Retour industriel à la surface",
     "summary": "Avec le soutien de la Ligue, le Corail remet des usines en service et développe les forages et l’exploitation des sédiments.",
-    "source": "République du Corail (PDF 26)"
+    "source": "République du Corail (PDF 26)",
+    "id": "pa0096"
   },
   {
     "when": "509",
     "date": null,
     "title": "Emma Carlysle succède à Narkal",
     "summary": "Le premier président méditerranéen quitte la vie politique pour raisons de santé.",
-    "source": "Union Méditerranéenne (PDF 33)"
+    "source": "Union Méditerranéenne (PDF 33)",
+    "id": "pa0097"
   },
   {
     "when": "510",
     "date": null,
     "title": "De l’Union à l’Alliance Polaire",
     "summary": "Sous Anton, la puissance industrielle du Nord commence à porter le nom d’Alliance Polaire. Le récit général retient 512 pour sa fondation.",
-    "source": "Alliance Polaire (PDF 23)"
+    "source": "Alliance Polaire (PDF 23)",
+    "id": "pa0098"
   },
   {
     "when": "512",
     "date": null,
     "title": "Fondation de l’Alliance Polaire",
     "summary": "Autour d’Arlis, plusieurs communautés se fédèrent sous l’autorité du primarque Alexandre.",
-    "source": "LDB1, p. 34"
+    "source": "LDB1, p. 34",
+    "id": "pa0099"
   },
   {
     "when": "512",
     "date": null,
     "title": "Jason Hélio devient Déméter",
     "summary": "Le novice remarqué en 475 succède à Simon Arimatti à la tête du Trident.",
-    "source": "Équinoxe (PDF 6)"
+    "source": "Équinoxe (PDF 6)",
+    "id": "pa0100"
   },
   {
     "when": "516",
     "date": null,
     "title": "Offensive du Soleil Noir",
     "summary": "Le groupe frappe plusieurs stations stratégiques en recourant à l’Effet Polaris.",
-    "source": "Équinoxe (PDF 6)"
+    "source": "Équinoxe (PDF 6)",
+    "id": "pa0101"
   },
   {
     "when": "520",
     "date": null,
     "title": "Création de la Légion du Crépuscule",
     "summary": "La République du Corail se dote d’une force destinée à explorer la surface.",
-    "source": "République du Corail (PDF 26)"
+    "source": "République du Corail (PDF 26)",
+    "id": "pa0102"
   },
   {
     "when": "520",
     "date": null,
     "title": "Rapprochement polaire et hégémonien",
     "summary": "Le Primarque cherche à conclure des accords de coopération économique et scientifique avec l’Hégémonie.",
-    "source": "Alliance Polaire (PDF 24)"
+    "source": "Alliance Polaire (PDF 24)",
+    "id": "pa0103"
   },
   {
     "when": "520",
     "date": null,
     "title": "Premier contact sur Roraima",
     "summary": "Des chercheurs hégémoniens rencontrent des Amazoniens sur l’île.",
-    "source": "Amazonia (PDF 24)"
+    "source": "Amazonia (PDF 24)",
+    "id": "pa0104"
   },
   {
     "when": "521",
     "date": null,
     "title": "Francis Pern bat Emma Carlysle",
     "summary": "La présidente méditerranéenne échoue à obtenir un quatrième mandat face au candidat d’Oméross.",
-    "source": "Union Méditerranéenne (PDF 33)"
+    "source": "Union Méditerranéenne (PDF 33)",
+    "id": "pa0105"
   },
   {
     "when": "536",
     "date": null,
     "title": "Mort d’Aaron Urik",
     "summary": "Khan hérite d’une Ligue Rouge dont la crise démographique demeure entière.",
-    "source": "Ligue Rouge (PDF 41)"
+    "source": "Ligue Rouge (PDF 41)",
+    "id": "pa0106"
   },
   {
     "when": "540",
     "date": null,
     "title": "Xen apparaît en Hégémonie",
     "summary": "Les produits de cette nouvelle société ouvrent un débouché à l’industrie amazonienne.",
-    "source": "Amazonia (PDF 25)"
+    "source": "Amazonia (PDF 25)",
+    "id": "pa0107"
   },
   {
     "when": "543",
     "date": null,
     "title": "Les androïdes d’Arlis",
     "summary": "L’exploitation des recherches impériales permet à l’Alliance Polaire de produire des androïdes et des cyborgs.",
-    "source": "LDB1, p. 34"
+    "source": "LDB1, p. 34",
+    "id": "pa0108"
   },
   {
     "when": "543",
     "date": null,
     "title": "Pietrich Van Dyn dirige l’Union",
     "summary": "Le nouveau dirigeant poursuit le développement territorial de l’Union Méditerranéenne.",
-    "source": "LDB1, p. 46"
+    "source": "LDB1, p. 46",
+    "id": "pa0109"
   },
   {
     "when": "544",
     "date": null,
     "title": "Élection de Laelia Trenton",
     "summary": "La présidente du Conseil corallien privilégie les échanges entre nations et la coopération contre la piraterie.",
-    "source": "LDB1, p. 39"
+    "source": "LDB1, p. 39",
+    "id": "pa0110"
   },
   {
     "when": "546",
     "date": null,
     "title": "L’Argonaute inquiète les puissances",
     "summary": "L’arrivée de Telkran Raljik et de son navire accélère les débats sur une réponse commune à la piraterie.",
-    "source": "République du Corail (PDF 26)"
+    "source": "République du Corail (PDF 26)",
+    "id": "pa0111"
   },
   {
     "when": "548",
     "date": null,
     "title": "Viramis devient haut amiral",
     "summary": "L’Hégémonie confie sa marine à Viramis. Il ordonne la construction de l’Atlantis. En 566, sa flotte domine les océans.",
-    "source": "LDB1, p. 21"
+    "source": "LDB1, p. 21",
+    "id": "pa0112"
   },
   {
     "when": "549",
     "date": null,
     "title": "Les États du Rift à Bélem",
     "summary": "Des représentants du Rift engagent des discussions avec les autorités amazoniennes.",
-    "source": "Amazonia (PDF 25)"
+    "source": "Amazonia (PDF 25)",
+    "id": "pa0113"
   },
   {
     "when": "550",
     "date": null,
     "title": "Commande du Bellérophon",
     "summary": "Pietrich Van Dyn charge Charles Penrose de concevoir le futur navire amiral de l’Union.",
-    "source": "Union Méditerranéenne (PDF 33)"
+    "source": "Union Méditerranéenne (PDF 33)",
+    "id": "pa0114"
   },
   {
     "when": "550",
     "date": null,
     "title": "Le Soleil Noir déploie les chasseurs Trident",
     "summary": "Ces chasseurs rejoignent pour la première fois les moyens de combat de la faction dissidente.",
-    "source": "Équinoxe (PDF 6)"
+    "source": "Équinoxe (PDF 6)",
+    "id": "pa0115"
   },
   {
     "when": "554",
     "date": null,
     "title": "Création de Mistral",
     "summary": "L’entreprise soutenue par Van Dyn devient rapidement la première société de l’Union Méditerranéenne.",
-    "source": "Union Méditerranéenne (PDF 33)"
+    "source": "Union Méditerranéenne (PDF 33)",
+    "id": "pa0116"
   },
   {
     "when": "555",
     "date": null,
     "title": "Alpha parle au nom du Primarque",
     "summary": "Alexandre disparaît de la vie publique et s’exprime désormais par son intermédiaire.",
-    "source": "Alliance Polaire (PDF 24)"
+    "source": "Alliance Polaire (PDF 24)",
+    "id": "pa0117"
   },
   {
     "when": "Vers 555",
     "date": null,
     "title": "Les géno-adaptés quittent Amazonia",
     "summary": "Les premiers représentants de cette communauté se montrent hors des frontières amazoniennes.",
-    "source": "Amazonia (PDF 25)"
+    "source": "Amazonia (PDF 25)",
+    "id": "pa0118"
   },
   {
     "when": "556",
@@ -907,7 +1025,8 @@
     "title": "L’accident du département Cassiopée",
     "summary": "Dans le scénario Iter Horribilis II, Aéa Tyss survit à une exposition au Flux qui tue plus de trente personnes.",
     "source": "Iter Horribilis II (PDF 5)",
-    "optional": true
+    "optional": true,
+    "id": "pa0119"
   },
   {
     "when": "557–562",
@@ -915,63 +1034,72 @@
     "title": "Travaux clandestins de Cassiopée",
     "summary": "La station du scénario fait l’objet de cinq années de transformations conduites discrètement.",
     "source": "Iter Horribilis II (PDF 5)",
-    "optional": true
+    "optional": true,
+    "id": "pa0120"
   },
   {
     "when": "557",
     "date": null,
     "title": "Bataille du Grand Mok",
     "summary": "L’Hégémonie affronte un adversaire qui dispose de stations et d’un navire généticien.",
-    "source": "Hégémonie (PDF 31)"
+    "source": "Hégémonie (PDF 31)",
+    "id": "pa0121"
   },
   {
     "when": "558",
     "date": null,
     "title": "Le seuil des Aiguilles",
     "summary": "La marine hégémonienne défend la Fédération du Cap contre les pirates.",
-    "source": "Hégémonie (PDF 31)"
+    "source": "Hégémonie (PDF 31)",
+    "id": "pa0122"
   },
   {
     "when": "559",
     "date": null,
     "title": "Répression de Tenag",
     "summary": "L’Hégémonie réprime la sécession de la communauté pendant une semaine.",
-    "source": "Hégémonie (PDF 31)"
+    "source": "Hégémonie (PDF 31)",
+    "id": "pa0123"
   },
   {
     "when": "560",
     "date": null,
     "title": "Udson face à Maul",
     "summary": "Après le rachat de Maul par l’Alliance Polaire, l’Hégémonie finance une station concurrente dans la baie d’Hudson.",
-    "source": "LDB1, p. 68"
+    "source": "LDB1, p. 68",
+    "id": "pa0124"
   },
   {
     "when": "560",
     "date": null,
     "title": "Bataille de Spar",
     "summary": "Les forces hégémoniennes affrontent le Soleil Noir.",
-    "source": "Hégémonie (PDF 31)"
+    "source": "Hégémonie (PDF 31)",
+    "id": "pa0125"
   },
   {
     "when": "Février 560",
     "date": null,
     "title": "La Peste Écarlate à Équinoxe",
     "summary": "Loptéros fait incendier un quartier touché par la Peste Écarlate. Des milliers de personnes périssent dans cette opération.",
-    "source": "LDB1, p. 43, 45 · Équinoxe (PDF 7) · Recueil de scénarios (PDF 58)"
+    "source": "LDB1, p. 43, 45 · Équinoxe (PDF 7) · Recueil de scénarios (PDF 58)",
+    "id": "pa0126"
   },
   {
     "when": "561",
     "date": null,
     "title": "Le sac de Kathaï",
     "summary": "Les Licornes se font connaître en combattant aux côtés d’Eric Main-gauche et d’Andrack Six-dents.",
-    "source": "LDB1, p. 57"
+    "source": "LDB1, p. 57",
+    "id": "pa0127"
   },
   {
     "when": "561",
     "date": null,
     "title": "Bataille de Hess et siège de Horteg",
     "summary": "Les Hégémoniens combattent les pirates à Hess et les Semeurs de Pestilence sur mer et sous terre à Horteg.",
-    "source": "Hégémonie (PDF 31)"
+    "source": "Hégémonie (PDF 31)",
+    "id": "pa0128"
   },
   {
     "when": "27 juin 561",
@@ -982,21 +1110,24 @@
     },
     "title": "Signature de l’accord Trenton",
     "summary": "Le sac de Kathaï par quarante-trois confréries convainc les nations de coordonner leur lutte contre la piraterie.",
-    "source": "République du Corail (PDF 26)"
+    "source": "République du Corail (PDF 26)",
+    "id": "pa0129"
   },
   {
     "when": "562",
     "date": null,
     "title": "Inauguration de la ville d’Arlis",
     "summary": "Les diplomates étrangers découvrent la cité que les Polariens ont achevée sous le jardin.",
-    "source": "Alliance Polaire (PDF 24)"
+    "source": "Alliance Polaire (PDF 24)",
+    "id": "pa0130"
   },
   {
     "when": "562",
     "date": null,
     "title": "Batailles de Barents et de Baffin",
     "summary": "L’Hégémonie affronte un ennemi non identifié à Barents et vise des installations d’origine inconnue à Baffin.",
-    "source": "Hégémonie (PDF 31)"
+    "source": "Hégémonie (PDF 31)",
+    "id": "pa0131"
   },
   {
     "when": "563",
@@ -1004,77 +1135,88 @@
     "title": "Werner Wernher prend la direction de la station",
     "summary": "Dans Iter Horribilis II, il succède deux mois après sa mutation au directeur décédé et commence à recruter son équipe.",
     "source": "Iter Horribilis II (PDF 5)",
-    "optional": true
+    "optional": true,
+    "id": "pa0132"
   },
   {
     "when": "563",
     "date": null,
     "title": "Leïcal et la campagne du Nouvel Ordre",
     "summary": "L’Hégémonie combat les Foreurs dans le sous-sol de Leïcal et mène une campagne distincte contre la confrérie du Nouvel Ordre.",
-    "source": "Hégémonie (PDF 31)"
+    "source": "Hégémonie (PDF 31)",
+    "id": "pa0133"
   },
   {
     "when": "564",
     "date": null,
     "title": "Affrontements à Katal et Udson",
     "summary": "Les Veilleurs et l’Hégémonie s’allient à Katal. À Udson, les intérêts hégémoniens et polariens s’opposent.",
-    "source": "Hégémonie (PDF 31)"
+    "source": "Hégémonie (PDF 31)",
+    "id": "pa0134"
   },
   {
     "when": "Décembre 564",
     "date": null,
     "title": "La panique d’Équinoxe",
     "summary": "Une émeute et des incendies provoquent des mouvements de foule sur deux niveaux de la cité. La répression marque les survivants.",
-    "source": "LDB1, p. 45 · Équinoxe (PDF 7)"
+    "source": "LDB1, p. 45 · Équinoxe (PDF 7)",
+    "id": "pa0135"
   },
   {
     "when": "565",
     "date": null,
     "title": "La crise génétique demeure",
     "summary": "Aucun traitement ne résout encore la stérilité ou la dégénérescence. Les dépôts impériaux restent très convoités.",
-    "source": "LDB1, p. 17"
+    "source": "LDB1, p. 17",
+    "id": "pa0136"
   },
   {
     "when": "565",
     "date": null,
     "title": "Batailles du Mississippi et de Wharton",
     "summary": "Des mutants et des Foreurs menacent une usine hégémonienne. Au bassin de Wharton, le Corail et l’Hégémonie affrontent les pirates.",
-    "source": "Hégémonie (PDF 31)"
+    "source": "Hégémonie (PDF 31)",
+    "id": "pa0137"
   },
   {
     "when": "566",
     "date": null,
     "title": "La Ligue face au déclin",
     "summary": "Les pertes de guerre et la déportation de personnes fécondes menacent la survie de la Ligue Rouge.",
-    "source": "LDB1, p. 30"
+    "source": "LDB1, p. 30",
+    "id": "pa0138"
   },
   {
     "when": "566–569",
     "date": null,
     "title": "Les navires de l’Alliance Azure",
     "summary": "Plusieurs bâtiments de l’ancienne Alliance réapparaissent sans explication établie.",
-    "source": "LDB1, p. 18"
+    "source": "LDB1, p. 18",
+    "id": "pa0139"
   },
   {
     "when": "566–569",
     "date": null,
     "title": "Les expéditions vers Europe",
     "summary": "Depuis la station martienne, les expéditions vers Jupiter remportent leurs premiers succès dans la reconquête de la base Europe.",
-    "source": "LDB1, p. 18"
+    "source": "LDB1, p. 18",
+    "id": "pa0140"
   },
   {
     "when": "566",
     "date": null,
     "title": "Batailles de Miramar et de Gibbs",
     "summary": "L’Hégémonie vise la station pirate de Miramar et affronte aussi des pirates à Gibbs.",
-    "source": "Hégémonie (PDF 31)"
+    "source": "Hégémonie (PDF 31)",
+    "id": "pa0141"
   },
   {
     "when": "566",
     "date": null,
     "title": "Lancement du programme Élite",
     "summary": "L’Alliance Polaire cherche à établir des implantations durables à la surface.",
-    "source": "Alliance Polaire (PDF 24)"
+    "source": "Alliance Polaire (PDF 24)",
+    "id": "pa0142"
   },
   {
     "when": "566",
@@ -1082,7 +1224,8 @@
     "title": "Création de la Fraternité des Cétacés",
     "summary": "Dans la campagne de bubu, Kristina Archfellow fonde la fraternité en hommage aux dauphins.",
     "source": "Kristina Archfellow (PDF 2) · Fraternité des Cétacés (PDF 2) · Kristina Archfellow (PNJ) (PDF 2)",
-    "optional": true
+    "optional": true,
+    "id": "pa0143"
   },
   {
     "when": "25 février 566",
@@ -1093,84 +1236,96 @@
     },
     "title": "Destruction d’Iriscéa",
     "summary": "Le chantier de cette ville de la mer intérieure d’Australie est détruit avant que ses centres de recherche puissent ouvrir.",
-    "source": "République du Corail (PDF 26, 88)"
+    "source": "République du Corail (PDF 26, 88)",
+    "id": "pa0144"
   },
   {
     "when": "567",
     "date": null,
     "title": "La directive Exeter",
     "summary": "Les Patriarches engagent la flotte de Viramis dans un plan dirigé contre la Ligue Rouge, le Corail et le Trident.",
-    "source": "LDB1, p. 21"
+    "source": "LDB1, p. 21",
+    "id": "pa0145"
   },
   {
     "when": "567",
     "date": null,
     "title": "Tirs orbitaux en Amérique du Sud",
     "summary": "Des tirs d’armes satellitaires sont détectés près d’une flotte de guerre hégémonienne.",
-    "source": "LDB1, p. 18"
+    "source": "LDB1, p. 18",
+    "id": "pa0146"
   },
   {
     "when": "567",
     "date": null,
     "title": "Opération Minos",
     "summary": "Craignant une attaque imminente, la Ligue prépare une frappe contre l’Hégémonie par la surface. Elle finit par annuler l’opération.",
-    "source": "LDB1, p. 18, 30"
+    "source": "LDB1, p. 18, 30",
+    "id": "pa0147"
   },
   {
     "when": "567",
     "date": null,
     "title": "Llend attaquée",
     "summary": "Les flottes pirates s’unissent après l’attaque de la station de loisirs. L’identité de l’adversaire reste incertaine.",
-    "source": "LDB1, p. 18"
+    "source": "LDB1, p. 18",
+    "id": "pa0148"
   },
   {
     "when": "567, projet",
     "date": null,
     "title": "La souveraineté de Sao",
     "summary": "La principauté de Daverick envisage de devenir un État souverain. Le texte ne confirme pas que la transition a eu lieu.",
-    "source": "LDB1, p. 67"
+    "source": "LDB1, p. 67",
+    "id": "pa0149"
   },
   {
     "when": "567–568",
     "date": null,
     "title": "La guerre des espions",
     "summary": "L’assassinat d’un ambassadeur hégémonien sur Équinoxe déclenche une lutte clandestine qui éprouve les services de Sernéa.",
-    "source": "LDB1, p. 18, 43"
+    "source": "LDB1, p. 18, 43",
+    "id": "pa0150"
   },
   {
     "when": "567–568",
     "date": null,
     "title": "La reprise des combats souterrains",
     "summary": "Les installations souterraines de l’Hégémonie redeviennent des cibles entre la fin de la trêve et l’offensive générale de janvier 568.",
-    "source": "LDB1, p. 21–22 · Hégémonie (PDF 30)"
+    "source": "LDB1, p. 21–22 · Hégémonie (PDF 30)",
+    "id": "pa0151"
   },
   {
     "when": "567",
     "date": null,
     "title": "De Ceara à Saint-Paul",
     "summary": "L’Hégémonie affronte un ennemi inconnu à Ceara et le Soleil Noir à Saint-Paul. Ses forces interviennent aussi aux Falklands, au Rio Grande et à Shackleton.",
-    "source": "Hégémonie (PDF 31)"
+    "source": "Hégémonie (PDF 31)",
+    "id": "pa0152"
   },
   {
     "when": "567",
     "date": null,
     "title": "Opération Nemrod",
     "summary": "Les forces hégémoniennes de surface, les troupes souterraines et les équipages de la marine affrontent plusieurs factions.",
-    "source": "Hégémonie (PDF 31)"
+    "source": "Hégémonie (PDF 31)",
+    "id": "pa0153"
   },
   {
     "when": "Janvier 567",
     "date": null,
     "title": "Le Trident s’installe à Ranéat",
     "summary": "Une délégation permanente du Culte ouvre un canal de négociation avec Amazonia.",
-    "source": "Amazonia (PDF 25)"
+    "source": "Amazonia (PDF 25)",
+    "id": "pa0154"
   },
   {
     "when": "Juin 567",
     "date": null,
     "title": "Préparatifs d’Exeter",
     "summary": "Des purges et des contrôles renforcés précèdent les manœuvres navales qui se prolongent jusqu’en décembre.",
-    "source": "Hégémonie (PDF 30)"
+    "source": "Hégémonie (PDF 30)",
+    "id": "pa0155"
   },
   {
     "when": "13 juin 567",
@@ -1181,7 +1336,8 @@
     },
     "title": "Panne d’oxygène à Cruz",
     "summary": "Une cinquantaine de personnes, surtout âgées, succombent à une défaillance du réseau de distribution.",
-    "source": "Ligue Rouge (PDF 27)"
+    "source": "Ligue Rouge (PDF 27)",
+    "id": "pa0156"
   },
   {
     "when": "23 juin 567",
@@ -1192,7 +1348,13 @@
     },
     "title": "Attaque de Fuego Liberdad",
     "summary": "Face aux pirates, Fuego appelle l’Atlantis. Le secours tourne à l’occupation et les Hégémoniens s’emparent d’un dépôt généticien.",
-    "source": "LDB1, p. 17–18, 51"
+    "source": "LDB1, p. 17–18, 51 · Hégémonie (PDF 30)",
+    "id": "pa0157",
+    "endDate": {
+      "year": 567,
+      "month": 6,
+      "day": 30
+    }
   },
   {
     "when": "23 juin 567",
@@ -1203,7 +1365,13 @@
     },
     "title": "Trêve avec les Foreurs",
     "summary": "Une délégation négocie avec des représentants de l’Hégémonie. La rencontre révèle la diversité des Foreurs et le raffinement de leur artisanat. Le calendrier hégémonien retient le 23 juin, comme le Livre de base. La rubrique des rumeurs d’Univers situe la négociation au 24.",
-    "source": "LDB1, p. 93 · Hégémonie (PDF 30) · Univers (PDF 17)"
+    "source": "LDB1, p. 93 · Hégémonie (PDF 30) · Univers (PDF 17)",
+    "id": "pa0158",
+    "endDate": {
+      "year": 567,
+      "month": 8,
+      "day": 24
+    }
   },
   {
     "when": "25 juin 567",
@@ -1214,7 +1382,8 @@
     },
     "title": "L’Atlantis s’échoue",
     "summary": "L’affrontement avec l’Argonaute de Telkran Raljik immobilise le navire amiral près de Fuego Liberdad. Le supplément Hégémonie confirme l’échouage malgré le naufrage évoqué dans Univers.",
-    "source": "LDB1, p. 17–18, 21 · Hégémonie (PDF 30)"
+    "source": "LDB1, p. 17–18, 21 · Hégémonie (PDF 30)",
+    "id": "pa0159"
   },
   {
     "when": "26 juin 567",
@@ -1225,7 +1394,8 @@
     },
     "title": "L’Hégémonie annonce un impôt naval",
     "summary": "Le régime compte financer les manœuvres de ses flottes par une contribution spéciale.",
-    "source": "Hégémonie (PDF 30)"
+    "source": "Hégémonie (PDF 30)",
+    "id": "pa0160"
   },
   {
     "when": "27 juin 567",
@@ -1236,7 +1406,8 @@
     },
     "title": "Des proteus à Nazca",
     "summary": "Un contrôle ordinaire débouche sur plusieurs heures de combat. Trente-cinq civils et douze agents perdent la vie.",
-    "source": "Ligue Rouge (PDF 27)"
+    "source": "Ligue Rouge (PDF 27)",
+    "id": "pa0161"
   },
   {
     "when": "30 juin 567",
@@ -1247,7 +1418,8 @@
     },
     "title": "Mise en service de l’Artémis",
     "summary": "L’Hégémonie lance son deuxième bâtiment de classe Atlantis en pleine crise de Fuego Liberdad.",
-    "source": "LDB1, p. 18 · Hégémonie (PDF 30, 40)"
+    "source": "LDB1, p. 18 · Hégémonie (PDF 30, 40)",
+    "id": "pa0162"
   },
   {
     "when": "30 juin 567",
@@ -1258,14 +1430,16 @@
     },
     "title": "Valastor remplace Vira Our",
     "summary": "Le commandement passe à un officier partisan d’une expansion aux dépens de la Ligue Rouge.",
-    "source": "Univers (PDF 17, 88)"
+    "source": "Univers (PDF 17, 88)",
+    "id": "pa0163"
   },
   {
     "when": "Juillet 567",
     "date": null,
     "title": "Le Trident reçu en Amazonia",
     "summary": "Basanf accueille la délégation du Culte dans la capitale. Les deux parties progressent malgré leurs désaccords.",
-    "source": "LDB1, p. 49 · Amazonia (PDF 25)"
+    "source": "LDB1, p. 49 · Amazonia (PDF 25)",
+    "id": "pa0164"
   },
   {
     "when": "1 juillet 567",
@@ -1276,7 +1450,8 @@
     },
     "title": "Manifestations contre les taxes alimentaires",
     "summary": "Plusieurs villes de la Ligue protestent contre la réforme sans que les rassemblements ne dégénèrent.",
-    "source": "Ligue Rouge (PDF 27)"
+    "source": "Ligue Rouge (PDF 27)",
+    "id": "pa0165"
   },
   {
     "when": "12 juillet 567",
@@ -1287,7 +1462,8 @@
     },
     "title": "Un convoi disparaît dans le Pacifique",
     "summary": "Les navires de la Ligue en route vers le Corail sont détruits. La présence de la cargaison écarte l’hypothèse d’un pillage ordinaire.",
-    "source": "Ligue Rouge (PDF 27)"
+    "source": "Ligue Rouge (PDF 27)",
+    "id": "pa0166"
   },
   {
     "when": "17 juillet 567",
@@ -1298,7 +1474,8 @@
     },
     "title": "Arrestation de Lars BER 23 567",
     "summary": "Le régime hégémonien poursuit cet opposant pour un crime contre les Patriarches.",
-    "source": "Hégémonie (PDF 30)"
+    "source": "Hégémonie (PDF 30)",
+    "id": "pa0167"
   },
   {
     "when": "18 juillet 567",
@@ -1309,7 +1486,8 @@
     },
     "title": "Vira Our est innocentée",
     "summary": "Le jugement se conclut par un acquittement. Les récits qui annoncent son exécution sont faux.",
-    "source": "Univers (PDF 17)"
+    "source": "Univers (PDF 17)",
+    "id": "pa0168"
   },
   {
     "when": "4 août 567",
@@ -1320,7 +1498,8 @@
     },
     "title": "Collision devant le port de Nazca",
     "summary": "Deux cargos se percutent et immobilisent le trafic pendant plusieurs heures.",
-    "source": "Ligue Rouge (PDF 27)"
+    "source": "Ligue Rouge (PDF 27)",
+    "id": "pa0169"
   },
   {
     "when": "6 août 567",
@@ -1331,7 +1510,8 @@
     },
     "title": "Destruction de Phalèone",
     "summary": "La station indépendante est détruite. Les récits attribuant le désastre aux pirates ou à un virus ne livrent chacun qu’une partie de l’explication.",
-    "source": "LDB1, p. 18 · Univers (PDF 17)"
+    "source": "LDB1, p. 18 · Univers (PDF 17)",
+    "id": "pa0170"
   },
   {
     "when": "17 août 567",
@@ -1342,7 +1522,8 @@
     },
     "title": "Incursion sur la dorsale du Chili",
     "summary": "Un navire pirate coule deux bâtiments de la Ligue et traverse ses eaux territoriales.",
-    "source": "Univers (PDF 88)"
+    "source": "Univers (PDF 88)",
+    "id": "pa0171"
   },
   {
     "when": "18 août 567",
@@ -1353,7 +1534,8 @@
     },
     "title": "Telma Tiltane frappe à Keryss",
     "summary": "Après l’attaque d’un centre de repeuplement, les autorités recherchent un nourrisson et nettoient les bas-fonds de la ville.",
-    "source": "Hégémonie (PDF 30) · Guide technique (PDF 22)"
+    "source": "Hégémonie (PDF 30) · Guide technique (PDF 22)",
+    "id": "pa0172"
   },
   {
     "when": "20 août 567",
@@ -1364,7 +1546,8 @@
     },
     "title": "Fin de la couverture de Brenton",
     "summary": "Le Prisme met fin aux activités du bar qui servait de couverture à Telma Tiltane près du canyon de l’Hudson.",
-    "source": "Hégémonie (PDF 148)"
+    "source": "Hégémonie (PDF 148)",
+    "id": "pa0173"
   },
   {
     "when": "21 août 567",
@@ -1375,7 +1558,8 @@
     },
     "title": "Des navires en forme de pieuvre",
     "summary": "Des marchands sont coulés par des bâtiments inhabituels. Le récit de l’attaque commence à circuler le 12 septembre.",
-    "source": "Univers (PDF 17)"
+    "source": "Univers (PDF 17)",
+    "id": "pa0174"
   },
   {
     "when": "23 août 567",
@@ -1386,7 +1570,8 @@
     },
     "title": "Incendie à Pacifia",
     "summary": "Une foule prise de panique dans le secteur marchand fait des dizaines de victimes.",
-    "source": "Ligue Rouge (PDF 27)"
+    "source": "Ligue Rouge (PDF 27)",
+    "id": "pa0175"
   },
   {
     "when": "24 août 567",
@@ -1397,7 +1582,8 @@
     },
     "title": "Fin de la trêve avec les Foreurs",
     "summary": "Le calendrier hégémonien clôt la trêve entamée le 23 juin. La nouvelle offensive générale interviendra en janvier.",
-    "source": "Hégémonie (PDF 30) · Univers (PDF 17)"
+    "source": "Hégémonie (PDF 30) · Univers (PDF 17)",
+    "id": "pa0176"
   },
   {
     "when": "24 août 567",
@@ -1408,7 +1594,8 @@
     },
     "title": "Nouveau chantier hégémonien",
     "summary": "La construction d’une ville commence dans le nord-est du territoire.",
-    "source": "Univers (PDF 17)"
+    "source": "Univers (PDF 17)",
+    "id": "pa0177"
   },
   {
     "when": "25 août 567",
@@ -1419,7 +1606,8 @@
     },
     "title": "Rassemblement dans la plaine abyssale d’Argentine",
     "summary": "Des dizaines de pirates convergent vers la région. La nouvelle met plusieurs semaines à se diffuser.",
-    "source": "Univers (PDF 17, 88)"
+    "source": "Univers (PDF 17, 88)",
+    "id": "pa0178"
   },
   {
     "when": "25 août 567",
@@ -1430,7 +1618,8 @@
     },
     "title": "Un héros de guerre arrêté",
     "summary": "Un officier hégémonien est arrêté. Les informations ultérieures sur son exécution sont erronées.",
-    "source": "Univers (PDF 17)"
+    "source": "Univers (PDF 17)",
+    "id": "pa0179"
   },
   {
     "when": "9 septembre 567",
@@ -1441,7 +1630,8 @@
     },
     "title": "Impact en Amérique du Nord",
     "summary": "Un météore frappe le continent. La nouvelle commence à circuler en octobre.",
-    "source": "Hégémonie (PDF 29) · Univers (PDF 17)"
+    "source": "Hégémonie (PDF 29) · Univers (PDF 17)",
+    "id": "pa0180"
   },
   {
     "when": "19 septembre 567",
@@ -1452,7 +1642,8 @@
     },
     "title": "Raids de la sécurité hégémonienne",
     "summary": "Les services de sécurité interviennent dans les principales villes contre les réseaux qu’ils accusent de subversion.",
-    "source": "Hégémonie (PDF 30)"
+    "source": "Hégémonie (PDF 30)",
+    "id": "pa0181"
   },
   {
     "when": "19 septembre 567",
@@ -1463,7 +1654,8 @@
     },
     "title": "Trafic d’organes dans la Ligue",
     "summary": "Le Magiar annonce l’arrestation d’une douzaine de chercheurs qui approvisionnaient des clients fortunés.",
-    "source": "Ligue Rouge (PDF 27)"
+    "source": "Ligue Rouge (PDF 27)",
+    "id": "pa0182"
   },
   {
     "when": "23 septembre 567",
@@ -1474,7 +1666,8 @@
     },
     "title": "Naufrage au large de Parasema",
     "summary": "Un bâtiment militaire expérimental sombre avec son équipage. Les enquêteurs envisagent un sabotage.",
-    "source": "Ligue Rouge (PDF 27)"
+    "source": "Ligue Rouge (PDF 27)",
+    "id": "pa0183"
   },
   {
     "when": "6 octobre 567",
@@ -1485,7 +1678,8 @@
     },
     "title": "Attentat à Mornington",
     "summary": "Un groupe de fanatiques tente de tuer le gouverneur en public. Personne ne revendique l’opération.",
-    "source": "Ligue Rouge (PDF 28)"
+    "source": "Ligue Rouge (PDF 28)",
+    "id": "pa0184"
   },
   {
     "when": "6 octobre 567",
@@ -1496,7 +1690,13 @@
     },
     "title": "Fermeture de la route de Horn",
     "summary": "Les courants et les tourbillons bloquent le passage au sud de Horn jusqu’au 22 octobre. Les marchands se réfugient dans les ports.",
-    "source": "Ligue Rouge (PDF 28)"
+    "source": "Ligue Rouge (PDF 28)",
+    "id": "pa0185",
+    "endDate": {
+      "year": 567,
+      "month": 10,
+      "day": 22
+    }
   },
   {
     "when": "13 octobre 567",
@@ -1507,7 +1707,8 @@
     },
     "title": "Explosion dans une mine d’Ozark",
     "summary": "L’explosion fait de nombreux morts dans la cité hégémonienne.",
-    "source": "Hégémonie (PDF 30)"
+    "source": "Hégémonie (PDF 30)",
+    "id": "pa0186"
   },
   {
     "when": "28 octobre 567",
@@ -1518,7 +1719,8 @@
     },
     "title": "Von Dien échappe à un attentat",
     "summary": "Ozark reste bouclée six heures après l’attaque contre l’amiral. Les assaillants sont exécutés.",
-    "source": "Hégémonie (PDF 30)"
+    "source": "Hégémonie (PDF 30)",
+    "id": "pa0187"
   },
   {
     "when": "7 novembre 567",
@@ -1529,7 +1731,8 @@
     },
     "title": "Collision au large de Keryss",
     "summary": "Un bâtiment militaire heurte un transport de passagers. Plusieurs dizaines de civils meurent.",
-    "source": "Hégémonie (PDF 30)"
+    "source": "Hégémonie (PDF 30)",
+    "id": "pa0188"
   },
   {
     "when": "13 novembre 567",
@@ -1540,7 +1743,8 @@
     },
     "title": "Cortex rachète dix-neuf sociétés",
     "summary": "Le groupe étend son contrôle sur les entreprises de génie génétique de la Ligue.",
-    "source": "Ligue Rouge (PDF 28)"
+    "source": "Ligue Rouge (PDF 28)",
+    "id": "pa0189"
   },
   {
     "when": "14 novembre 567",
@@ -1551,7 +1755,8 @@
     },
     "title": "Libération de captifs à Nazca",
     "summary": "Les autorités portuaires interceptent un convoi et libèrent 180 personnes destinées à des laboratoires.",
-    "source": "Ligue Rouge (PDF 28)"
+    "source": "Ligue Rouge (PDF 28)",
+    "id": "pa0190"
   },
   {
     "when": "23 novembre 567",
@@ -1562,7 +1767,8 @@
     },
     "title": "Grippe bleue à Bermude",
     "summary": "Les autorités placent plusieurs secteurs de la ville en quarantaine.",
-    "source": "Hégémonie (PDF 30)"
+    "source": "Hégémonie (PDF 30)",
+    "id": "pa0191"
   },
   {
     "when": "12 décembre 567",
@@ -1573,7 +1779,8 @@
     },
     "title": "Manifestation réprimée à Keryss",
     "summary": "Les autorités répondent par la force et durcissent les contrôles en invoquant une intervention étrangère.",
-    "source": "Hégémonie (PDF 30)"
+    "source": "Hégémonie (PDF 30)",
+    "id": "pa0192"
   },
   {
     "when": "23 décembre 567",
@@ -1584,7 +1791,8 @@
     },
     "title": "Le Soleil Noir frappe le Trident",
     "summary": "Un navire-monastère du Culte est pris pour cible. Les autres communautés l’apprennent en janvier.",
-    "source": "Univers (PDF 17, 88)"
+    "source": "Univers (PDF 17, 88)",
+    "id": "pa0193"
   },
   {
     "when": "23 décembre 567",
@@ -1595,7 +1803,8 @@
     },
     "title": "Racken recherché dans les ports",
     "summary": "La Ligue mobilise ses ports tandis que l’activité s’intensifie à l’amirauté et dans le palais du Premier Citoyen.",
-    "source": "Ligue Rouge (PDF 28) · Univers (PDF 88)"
+    "source": "Ligue Rouge (PDF 28) · Univers (PDF 88)",
+    "id": "pa0194"
   },
   {
     "when": "27 décembre 567",
@@ -1606,63 +1815,72 @@
     },
     "title": "Émeute à Parasema",
     "summary": "Une rixe entre indépendantistes et unionistes dégénère en affrontement collectif.",
-    "source": "Ligue Rouge (PDF 28)"
+    "source": "Ligue Rouge (PDF 28)",
+    "id": "pa0195"
   },
   {
     "when": "568",
     "date": null,
     "title": "Purges en Hégémonie",
     "summary": "Après avoir évité la guerre ouverte, Viramis tente de reprendre le contrôle de ses propres services.",
-    "source": "LDB1, p. 22"
+    "source": "LDB1, p. 22",
+    "id": "pa0196"
   },
   {
     "when": "568",
     "date": null,
     "title": "L’affaire Palia",
     "summary": "Après l’abordage d’un navire affrété par Palia, les autorités coralliennes recherchent Meslar Main Rouge. Le bâtiment a été détruit.",
-    "source": "LDB1, p. 39"
+    "source": "LDB1, p. 39",
+    "id": "pa0197"
   },
   {
     "when": "568",
     "date": null,
     "title": "Perte de la Foudre",
     "summary": "La destruction du navire décime l’équipage. Les survivants dispersés ignorent ce qu’il est advenu de leurs camarades.",
-    "source": "Guide technique (PDF 26)"
+    "source": "Guide technique (PDF 26)",
+    "id": "pa0198"
   },
   {
     "when": "Janvier 568",
     "date": null,
     "title": "Bataille du Sillon Lau-Havre",
     "summary": "Les confréries pirates détruisent une flotte du Primarque à Lau-Havre. L’échec de l’offensive contre le Corail envenime les relations avec l’Hégémonie.",
-    "source": "LDB1, p. 34 · Alliance Polaire (PDF 19)"
+    "source": "LDB1, p. 34 · Alliance Polaire (PDF 19)",
+    "id": "pa0199"
   },
   {
     "when": "Janvier 568",
     "date": null,
     "title": "Offensive souterraine des Foreurs",
     "summary": "Après plusieurs mois d’accalmie, les Foreurs attaquent massivement les installations hégémoniennes.",
-    "source": "Hégémonie (PDF 30)"
+    "source": "Hégémonie (PDF 30)",
+    "id": "pa0200"
   },
   {
     "when": "Janvier 568",
     "date": null,
     "title": "Bases communes de l’Union et de l’Hégémonie",
     "summary": "Un accord militaire officialise deux implantations terrestres, dans le nord de l’Espagne et en Afrique.",
-    "source": "Union Méditerranéenne (PDF 28)"
+    "source": "Union Méditerranéenne (PDF 28)",
+    "id": "pa0201"
   },
   {
     "when": "Fin janvier 568",
     "date": null,
     "title": "Accord pharmaceutique avec Amazonia",
     "summary": "Les deux nations négocient des livraisons de médicaments et la sécurisation d’une route commerciale terrestre sur l’île.",
-    "source": "Hégémonie (PDF 30) · Amazonia (PDF 21)"
+    "source": "Hégémonie (PDF 30) · Amazonia (PDF 21)",
+    "id": "pa0202"
   },
   {
     "when": "Août 568 – janvier 569",
     "date": null,
     "title": "Drech en quarantaine",
     "summary": "Le blocus isole la ville pendant plusieurs mois avant sa levée en janvier.",
-    "source": "République du Corail (PDF 87)"
+    "source": "République du Corail (PDF 87)",
+    "id": "pa0203"
   },
   {
     "when": "3 janvier 568",
@@ -1673,7 +1891,8 @@
     },
     "title": "Alerte générale en Ligue Rouge",
     "summary": "Les troupes de surface se préparent à intervenir. Le niveau d’alerte de l’armée atteint son maximum.",
-    "source": "Ligue Rouge (PDF 27, 28)"
+    "source": "Ligue Rouge (PDF 27, 28)",
+    "id": "pa0204"
   },
   {
     "when": "6 janvier 568",
@@ -1684,7 +1903,8 @@
     },
     "title": "Reconnaissance officielle d’Amazonia",
     "summary": "L’O.E.S.M. reconnaît Amazonia comme nation. Le supplément fournit ce jour précis, antérieur au récit général du Livre de base.",
-    "source": "Amazonia (PDF 21, 22)"
+    "source": "Amazonia (PDF 21, 22)",
+    "id": "pa0205"
   },
   {
     "when": "8 janvier 568",
@@ -1695,7 +1915,8 @@
     },
     "title": "Échec du putsch et abandon d’Exeter",
     "summary": "Le coup d’État du Prisme échoue. La directive Exeter prend officiellement fin et le pays est bouclé pendant trois semaines.",
-    "source": "LDB1, p. 21–22, 34 · Hégémonie (PDF 30)"
+    "source": "LDB1, p. 21–22, 34 · Hégémonie (PDF 30)",
+    "id": "pa0206"
   },
   {
     "when": "12 janvier 568",
@@ -1706,7 +1927,8 @@
     },
     "title": "Le Premier Citoyen dément la guerre",
     "summary": "Le dirigeant de la Ligue rejette publiquement les informations concernant Minos et un conflit avec l’Hégémonie.",
-    "source": "Ligue Rouge (PDF 28)"
+    "source": "Ligue Rouge (PDF 28)",
+    "id": "pa0207"
   },
   {
     "when": "12 janvier 568",
@@ -1717,7 +1939,8 @@
     },
     "title": "La rumeur sur Viramis provoque des troubles",
     "summary": "Des incidents éclatent après une fausse annonce de la mort de Viramis. La répression rétablit l’ordre.",
-    "source": "Hégémonie (PDF 30)"
+    "source": "Hégémonie (PDF 30)",
+    "id": "pa0208"
   },
   {
     "when": "29 janvier 568",
@@ -1728,21 +1951,24 @@
     },
     "title": "Démenti des Patriarches",
     "summary": "Viramis et les Patriarches interviennent ensemble pour démentir l’entrée en guerre de l’Hégémonie.",
-    "source": "Hégémonie (PDF 30)"
+    "source": "Hégémonie (PDF 30)",
+    "id": "pa0209"
   },
   {
     "when": "Février 568",
     "date": null,
     "title": "Vilma Terrastet en Méditerranée",
     "summary": "La baronne dirige la délégation hégémonienne reçue par le Conseil et rencontre la Maison Elztrin.",
-    "source": "Hégémonie (PDF 30) · Union Méditerranéenne (PDF 28)"
+    "source": "Hégémonie (PDF 30) · Union Méditerranéenne (PDF 28)",
+    "id": "pa0210"
   },
   {
     "when": "Février 568",
     "date": null,
     "title": "Manœuvres aux frontières de la Ligue",
     "summary": "Plusieurs flottes se déploient. Des témoins évoquent la recherche d’épaves, sans confirmation officielle.",
-    "source": "Ligue Rouge (PDF 28)"
+    "source": "Ligue Rouge (PDF 28)",
+    "id": "pa0211"
   },
   {
     "when": "2 février 568",
@@ -1753,7 +1979,8 @@
     },
     "title": "Catastrophe de Warton",
     "summary": "Un glissement de terrain consécutif à un séisme endommage gravement la ville.",
-    "source": "Hégémonie (PDF 30, 181)"
+    "source": "Hégémonie (PDF 30, 181)",
+    "id": "pa0212"
   },
   {
     "when": "25 février 568",
@@ -1764,35 +1991,40 @@
     },
     "title": "Explosion au laboratoire de Cruz",
     "summary": "Un complexe industriel subit de lourds dommages. On dénombre des dizaines de morts et des centaines de blessés.",
-    "source": "Ligue Rouge (PDF 28)"
+    "source": "Ligue Rouge (PDF 28)",
+    "id": "pa0213"
   },
   {
     "when": "Mars 568",
     "date": null,
     "title": "L’opposition s’organise à Ultar",
     "summary": "L’échec de la directive Exeter fait naître des mouvements de contestation dans la région.",
-    "source": "Hégémonie (PDF 31)"
+    "source": "Hégémonie (PDF 31)",
+    "id": "pa0214"
   },
   {
     "when": "Mars 568",
     "date": null,
     "title": "Satellite indépendant de l’Alliance Polaire",
     "summary": "Le lancement suscite une protestation officielle de l’Alliance Orbitale.",
-    "source": "Alliance Polaire (PDF 19)"
+    "source": "Alliance Polaire (PDF 19)",
+    "id": "pa0215"
   },
   {
     "when": "Mars 568",
     "date": null,
     "title": "Interception au sud de Bélem",
     "summary": "Les forces amazoniennes récupèrent des animaux rares et des pierres précieuses abandonnés par les contrebandiers.",
-    "source": "Amazonia (PDF 21)"
+    "source": "Amazonia (PDF 21)",
+    "id": "pa0216"
   },
   {
     "when": "Mars 568",
     "date": null,
     "title": "Accrochage dans le désert africain",
     "summary": "Des explorateurs de l’Union affrontent des commandos attribués au Culte d’Osiris.",
-    "source": "Union Méditerranéenne (PDF 28)"
+    "source": "Union Méditerranéenne (PDF 28)",
+    "id": "pa0217"
   },
   {
     "when": "5 mars 568",
@@ -1803,7 +2035,8 @@
     },
     "title": "Explosion à Chiloe",
     "summary": "Une mine sous-marine de bore est frappée. Les autorités envisagent un attentat.",
-    "source": "Ligue Rouge (PDF 28)"
+    "source": "Ligue Rouge (PDF 28)",
+    "id": "pa0218"
   },
   {
     "when": "6 mars 568",
@@ -1814,7 +2047,8 @@
     },
     "title": "Rapport au Secnet sur Amazonia",
     "summary": "Le rédacteur du rapport sur les tentatives d’infiltration annonce sa démission et son départ du territoire.",
-    "source": "Amazonia (PDF 8)"
+    "source": "Amazonia (PDF 8)",
+    "id": "pa0219"
   },
   {
     "when": "18 mars 568",
@@ -1825,14 +2059,16 @@
     },
     "title": "Pillage d’une mine de Léis",
     "summary": "Des assaillants emportent le minerai après un combat qui coûte la vie à plus de quarante mineurs.",
-    "source": "Ligue Rouge (PDF 28)"
+    "source": "Ligue Rouge (PDF 28)",
+    "id": "pa0220"
   },
   {
     "when": "Avril 568",
     "date": null,
     "title": "La Maison Elztrin défie le Conseil",
     "summary": "Une majorité des Princes Marchands soutient la remise en question du pouvoir fédéral.",
-    "source": "Union Méditerranéenne (PDF 28)"
+    "source": "Union Méditerranéenne (PDF 28)",
+    "id": "pa0221"
   },
   {
     "when": "8 avril 568",
@@ -1843,7 +2079,8 @@
     },
     "title": "Attentats dans Parasema",
     "summary": "Sodéval revendique plusieurs explosions dans le secteur commercial.",
-    "source": "Ligue Rouge (PDF 28)"
+    "source": "Ligue Rouge (PDF 28)",
+    "id": "pa0222"
   },
   {
     "when": "27 avril 568",
@@ -1854,21 +2091,24 @@
     },
     "title": "Adoption de la loi Mobinberg",
     "summary": "Les communautés de la Ligue obtiennent le droit de créer une milice pour défendre leurs installations.",
-    "source": "Ligue Rouge (PDF 28)"
+    "source": "Ligue Rouge (PDF 28)",
+    "id": "pa0223"
   },
   {
     "when": "Mai 568",
     "date": null,
     "title": "Les militaires se divisent",
     "summary": "Des purges dans les services et l’armée accentuent la rivalité entre les fidèles de Viramis et les partisans d’Ulyr.",
-    "source": "Hégémonie (PDF 31)"
+    "source": "Hégémonie (PDF 31)",
+    "id": "pa0224"
   },
   {
     "when": "Mai 568",
     "date": null,
     "title": "Les passeurs de Gibraltar",
     "summary": "L’Union démantèle un réseau qui faisait franchir la Mâchoire à de petits submersibles dissimulés sous d’autres navires.",
-    "source": "Union Méditerranéenne (PDF 28)"
+    "source": "Union Méditerranéenne (PDF 28)",
+    "id": "pa0225"
   },
   {
     "when": "3 mai 568",
@@ -1879,7 +2119,13 @@
     },
     "title": "Les tunnels de Léis sont coupés",
     "summary": "Un séisme interrompt les communications souterraines avec Nazca jusqu’à la fin du mois.",
-    "source": "Ligue Rouge (PDF 28)"
+    "source": "Ligue Rouge (PDF 28)",
+    "id": "pa0226",
+    "endDate": {
+      "year": 568,
+      "month": 5,
+      "day": 31
+    }
   },
   {
     "when": "18 mai 568",
@@ -1890,28 +2136,32 @@
     },
     "title": "Sécession de Zengara",
     "summary": "La flotte impose un blocus à la communauté de Parasema. Quinze jours de négociations permettent de régler la crise.",
-    "source": "Ligue Rouge (PDF 28)"
+    "source": "Ligue Rouge (PDF 28)",
+    "id": "pa0227"
   },
   {
     "when": "Juin 568",
     "date": null,
     "title": "Les tunnels de la mer d’Europe",
     "summary": "Deux chantiers commencent pour relier la mer d’Europe à l’Adriatique et à la baie de Bucarest.",
-    "source": "Union Méditerranéenne (PDF 28)"
+    "source": "Union Méditerranéenne (PDF 28)",
+    "id": "pa0228"
   },
   {
     "when": "Juin 568",
     "date": null,
     "title": "Saisie d’un navire à Bélem",
     "summary": "Un incident dans un bar conduit à l’arrestation de pirates dont le sort reste inconnu.",
-    "source": "Amazonia (PDF 21)"
+    "source": "Amazonia (PDF 21)",
+    "id": "pa0229"
   },
   {
     "when": "Juin–août 568",
     "date": null,
     "title": "Vague de contestation en Hégémonie",
     "summary": "L’armée rétablit l’ordre dans plusieurs villes. Les courants indépendantistes continuent de progresser.",
-    "source": "Hégémonie (PDF 31)"
+    "source": "Hégémonie (PDF 31)",
+    "id": "pa0230"
   },
   {
     "when": "13 juin 568",
@@ -1922,7 +2172,8 @@
     },
     "title": "Dépressurisation à Enéca",
     "summary": "Une perte de pression dans plusieurs modules fait 72 morts. Le sabotage reste une hypothèse.",
-    "source": "Ligue Rouge (PDF 28)"
+    "source": "Ligue Rouge (PDF 28)",
+    "id": "pa0231"
   },
   {
     "when": "24 juin 568",
@@ -1933,21 +2184,24 @@
     },
     "title": "Exil d’Yvon Cardannac",
     "summary": "La Ligue envoie le dirigeant terroriste à la surface.",
-    "source": "Ligue Rouge (PDF 28)"
+    "source": "Ligue Rouge (PDF 28)",
+    "id": "pa0232"
   },
   {
     "when": "Juillet 568",
     "date": null,
     "title": "Attentat à Iagna",
     "summary": "Le Directoire renforce sa présence après une attaque attribuée aux séditieux.",
-    "source": "Alliance Polaire (PDF 19)"
+    "source": "Alliance Polaire (PDF 19)",
+    "id": "pa0233"
   },
   {
     "when": "Juillet 568",
     "date": null,
     "title": "L’Enclave de fer en Amérique du Sud",
     "summary": "Les troupes amazoniennes repèrent des éléments de l’organisation dans les montagnes sud-américaines.",
-    "source": "Amazonia (PDF 21)"
+    "source": "Amazonia (PDF 21)",
+    "id": "pa0234"
   },
   {
     "when": "3 juillet 568",
@@ -1958,7 +2212,8 @@
     },
     "title": "Vote de la loi Verend",
     "summary": "Les mineurs de la Ligue obtiennent davantage de droits sur les filons qu’ils découvrent.",
-    "source": "Ligue Rouge (PDF 28)"
+    "source": "Ligue Rouge (PDF 28)",
+    "id": "pa0235"
   },
   {
     "when": "18 juillet 568",
@@ -1969,49 +2224,56 @@
     },
     "title": "Un amiral de la Ligue limogé",
     "summary": "Des versements effectués par plusieurs pirates coûtent son commandement à un amiral.",
-    "source": "Ligue Rouge (PDF 28)"
+    "source": "Ligue Rouge (PDF 28)",
+    "id": "pa0236"
   },
   {
     "when": "Août 568",
     "date": null,
     "title": "La baleine de Vrama",
     "summary": "La onzième escadre détourne une baleine Léviathan. La créature percute ensuite Quentis et détruit les niveaux supérieurs du bâtiment principal.",
-    "source": "Ligue Rouge (PDF 29)"
+    "source": "Ligue Rouge (PDF 29)",
+    "id": "pa0237"
   },
   {
     "when": "Août 568",
     "date": null,
     "title": "Combat au pic Orne",
     "summary": "Des pirates s’affrontent près de Cape avant l’arrivée des autorités coralliennes.",
-    "source": "République du Corail (PDF 19)"
+    "source": "République du Corail (PDF 19)",
+    "id": "pa0238"
   },
   {
     "when": "Septembre 568",
     "date": null,
     "title": "Crise dans le fossé des Tonga",
     "summary": "Après les affrontements pirates, le Corail proteste contre la présence de la flotte hégémonienne. L’Hégémonie invoque la lutte contre la piraterie.",
-    "source": "Hégémonie (PDF 31) · République du Corail (PDF 19)"
+    "source": "Hégémonie (PDF 31) · République du Corail (PDF 19)",
+    "id": "pa0239"
   },
   {
     "when": "Septembre 568",
     "date": null,
     "title": "Révolte d’Oursa",
     "summary": "Le Primarque isole la ville. La répression fait plus de 1 200 morts avant la réouverture d’octobre.",
-    "source": "Alliance Polaire (PDF 19)"
+    "source": "Alliance Polaire (PDF 19)",
+    "id": "pa0240"
   },
   {
     "when": "Septembre 568",
     "date": null,
     "title": "Trévos anéantie",
     "summary": "Des créatures insectoïdes et végétales détruisent la colonie amazonienne au nord du Mato Grosso.",
-    "source": "Amazonia (PDF 21)"
+    "source": "Amazonia (PDF 21)",
+    "id": "pa0241"
   },
   {
     "when": "Septembre 568",
     "date": null,
     "title": "Troubles à Syrte",
     "summary": "Des habitants affrontent des fidèles du Culte du Prophète.",
-    "source": "Union Méditerranéenne (PDF 28)"
+    "source": "Union Méditerranéenne (PDF 28)",
+    "id": "pa0242"
   },
   {
     "when": "14 septembre 568",
@@ -2022,7 +2284,8 @@
     },
     "title": "Découverte dans les mines de Pacifia",
     "summary": "Une équipe pense avoir atteint un dépôt des Généticiens. L’identification demeure incertaine.",
-    "source": "Ligue Rouge (PDF 29)"
+    "source": "Ligue Rouge (PDF 29)",
+    "id": "pa0243"
   },
   {
     "when": "29 septembre 568",
@@ -2033,35 +2296,40 @@
     },
     "title": "Émeutes de la faim à Calatille",
     "summary": "Une pénurie de nourriture provoque des affrontements meurtriers.",
-    "source": "Ligue Rouge (PDF 29)"
+    "source": "Ligue Rouge (PDF 29)",
+    "id": "pa0244"
   },
   {
     "when": "Octobre 568",
     "date": null,
     "title": "Perte d’une frégate corallienne",
     "summary": "Le navire sombre au nord d’Erchey. La première explication avancée évoque un accident pendant un exercice.",
-    "source": "République du Corail (PDF 19)"
+    "source": "République du Corail (PDF 19)",
+    "id": "pa0245"
   },
   {
     "when": "Octobre 568",
     "date": null,
     "title": "Les Patriarches fragilisent Viramis",
     "summary": "Un communiqué fait douter du soutien des Patriarches à l’autorité du Haut-Amiral.",
-    "source": "Hégémonie (PDF 31)"
+    "source": "Hégémonie (PDF 31)",
+    "id": "pa0246"
   },
   {
     "when": "Octobre 568",
     "date": null,
     "title": "Pacte de défense entre Amazonia et la Ligue",
     "summary": "Les attaques contre leurs installations terrestres poussent les deux nations à s’accorder une aide militaire.",
-    "source": "Amazonia (PDF 21)"
+    "source": "Amazonia (PDF 21)",
+    "id": "pa0247"
   },
   {
     "when": "Octobre 568",
     "date": null,
     "title": "L’Union affronte l’Enclave de fer",
     "summary": "Un combat majeur oppose les forces de surface méditerranéennes à l’Enclave dans les ruines émergées.",
-    "source": "Union Méditerranéenne (PDF 28)"
+    "source": "Union Méditerranéenne (PDF 28)",
+    "id": "pa0248"
   },
   {
     "when": "12 octobre 568",
@@ -2072,7 +2340,8 @@
     },
     "title": "Inondation à Oneral",
     "summary": "Des défauts d’étanchéité laissent l’eau envahir une partie de la ville.",
-    "source": "Ligue Rouge (PDF 29)"
+    "source": "Ligue Rouge (PDF 29)",
+    "id": "pa0249"
   },
   {
     "when": "23 octobre 568",
@@ -2083,28 +2352,32 @@
     },
     "title": "Échouage du Lésinki",
     "summary": "Le transport civil de Deep Star s’échoue près de Pacifia. Les secours ne peuvent empêcher la mort de 180 personnes.",
-    "source": "Ligue Rouge (PDF 29)"
+    "source": "Ligue Rouge (PDF 29)",
+    "id": "pa0250"
   },
   {
     "when": "Novembre 568",
     "date": null,
     "title": "Le Léviathan détruit une flotte polaire",
     "summary": "L’Alliance perd une seconde flotte après une incursion chez le Léviathan. Six amiraux sont exécutés et Ember Krystchef doit réorganiser la marine.",
-    "source": "LDB1, p. 34 · Alliance Polaire (PDF 19, 24)"
+    "source": "LDB1, p. 34 · Alliance Polaire (PDF 19, 24)",
+    "id": "pa0251"
   },
   {
     "when": "Novembre 568",
     "date": null,
     "title": "Le Parlement interroge les comptes publics",
     "summary": "Des élus de la République dénoncent de possibles détournements de crédits.",
-    "source": "République du Corail (PDF 19, 48)"
+    "source": "République du Corail (PDF 19, 48)",
+    "id": "pa0252"
   },
   {
     "when": "Novembre 568",
     "date": null,
     "title": "Xénia ouvre ses portes",
     "summary": "Des représentants de grandes entreprises sous-marines accèdent pour la première fois aux installations réservées.",
-    "source": "Amazonia (PDF 21)"
+    "source": "Amazonia (PDF 21)",
+    "id": "pa0253"
   },
   {
     "when": "22 novembre 568",
@@ -2115,7 +2388,8 @@
     },
     "title": "Secousses à Cruz",
     "summary": "Les séismes inquiètent les habitants qui craignent un réveil des volcans.",
-    "source": "Ligue Rouge (PDF 29)"
+    "source": "Ligue Rouge (PDF 29)",
+    "id": "pa0254"
   },
   {
     "when": "29 novembre 568",
@@ -2126,49 +2400,56 @@
     },
     "title": "Attaque de Sodéval à Cruz",
     "summary": "La défense abat les chasseurs du groupe, mais des torpilles atteignent des installations industrielles.",
-    "source": "Ligue Rouge (PDF 29)"
+    "source": "Ligue Rouge (PDF 29)",
+    "id": "pa0255"
   },
   {
     "when": "Décembre 568",
     "date": null,
     "title": "Explosion à Azuria",
     "summary": "Un laboratoire de recherche génétique est détruit. Les autorités privilégient la piste accidentelle.",
-    "source": "République du Corail (PDF 19)"
+    "source": "République du Corail (PDF 19)",
+    "id": "pa0256"
   },
   {
     "when": "Décembre 568",
     "date": null,
     "title": "Destitution de l’amiral Ognar",
     "summary": "L’éviction de cet officier populaire entame le moral de la population corallienne.",
-    "source": "République du Corail (PDF 26)"
+    "source": "République du Corail (PDF 26)",
+    "id": "pa0257"
   },
   {
     "when": "Décembre 568",
     "date": null,
     "title": "L’Union dialogue avec les Foreurs",
     "summary": "Des soldats déployés sous terre établissent une communication avec les Foreurs.",
-    "source": "Union Méditerranéenne (PDF 29, 81)"
+    "source": "Union Méditerranéenne (PDF 29, 81)",
+    "id": "pa0258"
   },
   {
     "when": "Décembre 568",
     "date": null,
     "title": "La maladie de Pietrich Van Dyn",
     "summary": "L’annonce de l’état du président nourrit les soupçons envers la Maison Elztrin.",
-    "source": "Union Méditerranéenne (PDF 29)"
+    "source": "Union Méditerranéenne (PDF 29)",
+    "id": "pa0259"
   },
   {
     "when": "Décembre 568",
     "date": null,
     "title": "Les cristaux volés de l’Amazone",
     "summary": "La mort d’un contrebandier sur Équinoxe suscite des soupçons contre des agents amazoniens.",
-    "source": "Amazonia (PDF 21)"
+    "source": "Amazonia (PDF 21)",
+    "id": "pa0260"
   },
   {
     "when": "Décembre 568",
     "date": null,
     "title": "Les bases de surface sous pression",
     "summary": "Les attaques de créatures végétales et insectoïdes se multiplient. Des témoins évoquent les ternasets.",
-    "source": "Hégémonie (PDF 31)"
+    "source": "Hégémonie (PDF 31)",
+    "id": "pa0261"
   },
   {
     "when": "15 décembre 568",
@@ -2179,7 +2460,8 @@
     },
     "title": "Raid sur Gardena",
     "summary": "Des dizaines de Félorms attaquent cette communauté frontalière de Vrama puis se retirent.",
-    "source": "Ligue Rouge (PDF 29)"
+    "source": "Ligue Rouge (PDF 29)",
+    "id": "pa0262"
   },
   {
     "when": "30 décembre 568",
@@ -2190,63 +2472,72 @@
     },
     "title": "Séismes à l’ouest de Vrama",
     "summary": "Les géologues peinent à localiser l’origine des fortes secousses qui parcourent la frontière.",
-    "source": "Ligue Rouge (PDF 29, 179)"
+    "source": "Ligue Rouge (PDF 29, 179)",
+    "id": "pa0263"
   },
   {
     "when": "Fin 568",
     "date": null,
     "title": "Une maladie dans les ports coralliens",
     "summary": "Des victimes sont retrouvées desséchées. Les symptômes évoquent un vieillissement brutal et inquiètent les autorités.",
-    "source": "LDB1, p. 18, 39"
+    "source": "LDB1, p. 18, 39",
+    "id": "pa0264"
   },
   {
     "when": "569",
     "date": null,
     "title": "Rodhia et Amazonia dans le récit général",
     "summary": "Le récit général situe les deux nations en 569. Elles figurent déjà sur la carte de 568 et Amazonia est reconnue en janvier 568. La date de fondation de Rodhia reste incertaine.",
-    "source": "LDB1, p. 18 et carte des zones d’influence, PDF p. 287 · Amazonia (PDF 22)"
+    "source": "LDB1, p. 18 et carte des zones d’influence, PDF p. 287 · Amazonia (PDF 22)",
+    "id": "pa0265"
   },
   {
     "when": "569",
     "date": null,
     "title": "L’Union Méditerranéenne s’affirme",
     "summary": "L’Union accède au rang de grande puissance. Sa supériorité technologique sur l’Hégémonie reste discutée.",
-    "source": "LDB1, p. 18"
+    "source": "LDB1, p. 18",
+    "id": "pa0266"
   },
   {
     "when": "Janvier 569",
     "date": null,
     "title": "Conscience active les implants",
     "summary": "Conscience utilise son lien avec les porteurs de corail pour gagner des fidèles. C’est l’origine secrète de la Peste du Corail, détectée publiquement plus tard.",
-    "source": "République du Corail (PDF 106)"
+    "source": "République du Corail (PDF 106)",
+    "id": "pa0267"
   },
   {
     "when": "Janvier 569",
     "date": null,
     "title": "Sonde spatiale polarienne",
     "summary": "L’Alliance lance une sonde et annonce une prochaine mission avec une navette.",
-    "source": "Alliance Polaire (PDF 19)"
+    "source": "Alliance Polaire (PDF 19)",
+    "id": "pa0268"
   },
   {
     "when": "Janvier 569",
     "date": null,
     "title": "Les orques de Vrangel",
     "summary": "Un orque empereur mène une attaque qui détruit deux navires polariens.",
-    "source": "Alliance Polaire (PDF 19)"
+    "source": "Alliance Polaire (PDF 19)",
+    "id": "pa0269"
   },
   {
     "when": "Janvier 569",
     "date": null,
     "title": "La barrière volcanique se réveille",
     "summary": "Une activité exceptionnelle interrompt les échanges maritimes entre la mer Égée et la mer de Crète.",
-    "source": "Union Méditerranéenne (PDF 29)"
+    "source": "Union Méditerranéenne (PDF 29)",
+    "id": "pa0270"
   },
   {
     "when": "Janvier 569",
     "date": null,
     "title": "Les colonies amazoniennes résistent",
     "summary": "Les forces de Basanf repoussent les attaques attribuées aux ternasets pendant que l’Enclave de fer vise la Ligue.",
-    "source": "Amazonia (PDF 21, 25)"
+    "source": "Amazonia (PDF 21, 25)",
+    "id": "pa0271"
   },
   {
     "when": "6 janvier 569",
@@ -2257,49 +2548,56 @@
     },
     "title": "Manifestations à Nazca",
     "summary": "Les protestataires perturbent les commémorations de la Grande Alliance et s’en prennent à l’ambassade hégémonienne.",
-    "source": "Ligue Rouge (PDF 29)"
+    "source": "Ligue Rouge (PDF 29)",
+    "id": "pa0272"
   },
   {
     "when": "Février 569",
     "date": null,
     "title": "Silence en terre de Palmer",
     "summary": "Une expédition de la Ligue cesse de répondre après son débarquement au-delà de l’anneau d’Amundsen.",
-    "source": "Ligue Rouge (PDF 29)"
+    "source": "Ligue Rouge (PDF 29)",
+    "id": "pa0273"
   },
   {
     "when": "Février 569",
     "date": null,
     "title": "Nouvelle crise entre Maul et Udson",
     "summary": "Le retour de bâtiments polariens dans la région aggrave la rivalité entre les deux cités.",
-    "source": "Alliance Polaire (PDF 19) · Hégémonie (PDF 31)"
+    "source": "Alliance Polaire (PDF 19) · Hégémonie (PDF 31)",
+    "id": "pa0274"
   },
   {
     "when": "Février 569",
     "date": null,
     "title": "Iagna se ferme",
     "summary": "La progression du mouvement séditieux pousse la ville à se replier sur elle-même.",
-    "source": "Alliance Polaire (PDF 19)"
+    "source": "Alliance Polaire (PDF 19)",
+    "id": "pa0275"
   },
   {
     "when": "Février 569",
     "date": null,
     "title": "Cas de peste à Ka",
     "summary": "La maladie touche les installations industrielles et mobilise les autorités méditerranéennes.",
-    "source": "Union Méditerranéenne (PDF 29, 70)"
+    "source": "Union Méditerranéenne (PDF 29, 70)",
+    "id": "pa0276"
   },
   {
     "when": "Février 569",
     "date": null,
     "title": "Contre-espionnage dans l’Union",
     "summary": "Les forces de sécurité interpellent plus de soixante agents étrangers au cours d’une opération coordonnée.",
-    "source": "Union Méditerranéenne (PDF 29)"
+    "source": "Union Méditerranéenne (PDF 29)",
+    "id": "pa0277"
   },
   {
     "when": "Février 569",
     "date": null,
     "title": "Basanf rencontre le Trident à Ranéat",
     "summary": "Le roi décide de confier au généticien Amazat Lecastur l’étude de la maladie du président méditerranéen.",
-    "source": "Amazonia (PDF 21, 25)"
+    "source": "Amazonia (PDF 21, 25)",
+    "id": "pa0278"
   },
   {
     "when": "18 février 569",
@@ -2310,77 +2608,88 @@
     },
     "title": "L’O.E.S.M. repère l’expansion du corail",
     "summary": "Les champs s’étendent à un rythme inhabituel. Les mammifères marins réagissent aux perturbations du Flux.",
-    "source": "Hégémonie (PDF 213)"
+    "source": "Hégémonie (PDF 213)",
+    "id": "pa0279"
   },
   {
     "when": "Mars 569",
     "date": null,
     "title": "L’Argonaute échappe à la flotte du Corail",
     "summary": "Les bâtiments républicains interceptent Telkran Raljik près de Numénor sans parvenir à le capturer.",
-    "source": "République du Corail (PDF 19)"
+    "source": "République du Corail (PDF 19)",
+    "id": "pa0280"
   },
   {
     "when": "Mars 569",
     "date": null,
     "title": "Combat dans les hautes terres kazakhes",
     "summary": "Des troupes polariennes affrontent les soldats de l’Union Méditerranéenne à la surface.",
-    "source": "Alliance Polaire (PDF 19) · Union Méditerranéenne (PDF 29)"
+    "source": "Alliance Polaire (PDF 19) · Union Méditerranéenne (PDF 29)",
+    "id": "pa0281"
   },
   {
     "when": "Mars 569",
     "date": null,
     "title": "Incidents en Sibérie",
     "summary": "Les forces du Primarque affrontent les Exilés. Une explosion nucléaire est aussi détectée sur le plateau central.",
-    "source": "Alliance Polaire (PDF 19)"
+    "source": "Alliance Polaire (PDF 19)",
+    "id": "pa0282"
   },
   {
     "when": "Mars 569",
     "date": null,
     "title": "Tempête au pôle Nord",
     "summary": "Une tornade de plusieurs dizaines de kilomètres de diamètre entoure brièvement les installations généticiennes.",
-    "source": "Alliance Polaire (PDF 19)"
+    "source": "Alliance Polaire (PDF 19)",
+    "id": "pa0283"
   },
   {
     "when": "Mars 569",
     "date": null,
     "title": "Incursion en Amérique du Nord",
     "summary": "Des éclaireurs de l’Hégémonie repèrent les forces polariennes qui se replient rapidement.",
-    "source": "Alliance Polaire (PDF 19) · Hégémonie (PDF 31)"
+    "source": "Alliance Polaire (PDF 19) · Hégémonie (PDF 31)",
+    "id": "pa0284"
   },
   {
     "when": "Mars 569",
     "date": null,
     "title": "La succession de Van Dyn inquiète l’Union",
     "summary": "Nez Dorir se dit prêt à remplacer le président. L’Union sollicite officiellement l’aide médicale d’Amazonia.",
-    "source": "Union Méditerranéenne (PDF 29, 34) · Amazonia (PDF 21)"
+    "source": "Union Méditerranéenne (PDF 29, 34) · Amazonia (PDF 21)",
+    "id": "pa0285"
   },
   {
     "when": "Mars 569",
     "date": null,
     "title": "Intervention dans une grotte d’Afrique du Nord",
     "summary": "Des commandos méditerranéens investissent un ancien site archéologique sans révéler le motif de l’opération.",
-    "source": "Union Méditerranéenne (PDF 29, 58)"
+    "source": "Union Méditerranéenne (PDF 29, 58)",
+    "id": "pa0286"
   },
   {
     "when": "Mars 569",
     "date": null,
     "title": "Ulyr défie le Haut-Amiral",
     "summary": "L’amiral fait rejeter une proposition de Viramis à la Chambre des Amiraux sur fond de manifestations indépendantistes.",
-    "source": "Hégémonie (PDF 31)"
+    "source": "Hégémonie (PDF 31)",
+    "id": "pa0287"
   },
   {
     "when": "Mars 569",
     "date": null,
     "title": "L’Enclave de fer sur les deux continents",
     "summary": "Des éléments de l’organisation sont signalés sur plusieurs sites émergés des Amériques.",
-    "source": "Hégémonie (PDF 31) · Ligue Rouge (PDF 29)"
+    "source": "Hégémonie (PDF 31) · Ligue Rouge (PDF 29)",
+    "id": "pa0288"
   },
   {
     "when": "Mars 569",
     "date": null,
     "title": "Le Dragon liguien sur le drapeau",
     "summary": "La Ligue adopte un emblème commun aux provinces pour remplacer un drapeau jugé trop étroitement associé à Nazca.",
-    "source": "Ligue Rouge (PDF 29)"
+    "source": "Ligue Rouge (PDF 29)",
+    "id": "pa0289"
   },
   {
     "when": "10 mars 569",
@@ -2391,7 +2700,8 @@
     },
     "title": "La peste corallienne atteint Keryss",
     "summary": "La sixième flotte d’Ulyr croise au large. Les services de santé recensent des troubles chez 5 % des porteurs d’implants coralliens.",
-    "source": "Hégémonie (PDF 213)"
+    "source": "Hégémonie (PDF 213)",
+    "id": "pa0290"
   },
   {
     "when": "22 mars 569",
@@ -2402,7 +2712,8 @@
     },
     "title": "Mort apparente de Viramis",
     "summary": "L’annonce de l’assassinat du Haut-Amiral entraîne la loi martiale et la guerre civile. Viramis reparaîtra le 28 mars.",
-    "source": "Hégémonie (PDF 213)"
+    "source": "Hégémonie (PDF 213)",
+    "id": "pa0291"
   },
   {
     "when": "22 mars 569",
@@ -2413,7 +2724,8 @@
     },
     "title": "Les dauphins refusent Équinoxe",
     "summary": "Les prêtres du Trident ne parviennent plus à communiquer avec les dauphins. Des rafles frappent les quartiers pauvres.",
-    "source": "Hégémonie (PDF 213)"
+    "source": "Hégémonie (PDF 213)",
+    "id": "pa0292"
   },
   {
     "when": "24 mars 569",
@@ -2424,7 +2736,8 @@
     },
     "title": "Disparition du corps de Viramis",
     "summary": "Le funérarium est vide. Loyalistes et partisans d’Ulyr s’affrontent dans le Dôme de Keryss.",
-    "source": "Hégémonie (PDF 213)"
+    "source": "Hégémonie (PDF 213)",
+    "id": "pa0293"
   },
   {
     "when": "25 mars 569",
@@ -2435,7 +2748,8 @@
     },
     "title": "Ulyr prend les pleins pouvoirs",
     "summary": "Les purges commencent dans les heures qui suivent. Les délégations de la Ligue et de l’Union sont confinées dans leurs ambassades.",
-    "source": "Hégémonie (PDF 213–214)"
+    "source": "Hégémonie (PDF 213–214)",
+    "id": "pa0294"
   },
   {
     "when": "28 mars 569",
@@ -2446,7 +2760,8 @@
     },
     "title": "Destruction de Wulad",
     "summary": "L’Atlantis affronte l’Artémis après l’évacuation de la cité. Viramis réapparaît et les attaques nucléaires imposent une trêve.",
-    "source": "Hégémonie (PDF 214)"
+    "source": "Hégémonie (PDF 214)",
+    "id": "pa0295"
   },
   {
     "when": "28 mars 569",
@@ -2457,7 +2772,8 @@
     },
     "title": "Frappes nucléaires à la surface",
     "summary": "Les bases de la Ligue et de l’Hégémonie sont visées. Deux installations liguiennes des Andes proches d’Amazonia sont détruites.",
-    "source": "Amazonia (PDF 87) · Hégémonie (PDF 214) · Ligue Rouge (PDF 192, 196)"
+    "source": "Amazonia (PDF 87) · Hégémonie (PDF 214) · Ligue Rouge (PDF 192, 196)",
+    "id": "pa0296"
   },
   {
     "when": "28 mars 569",
@@ -2468,7 +2784,8 @@
     },
     "title": "Arrestation des porteurs d’implants",
     "summary": "Le Trident fait arrêter les porteurs de corail sans épargner les diplomates de la République.",
-    "source": "Hégémonie (PDF 214)"
+    "source": "Hégémonie (PDF 214)",
+    "id": "pa0297"
   },
   {
     "when": "29 mars 569",
@@ -2479,7 +2796,8 @@
     },
     "title": "Attentat contre l’O.E.S.M.",
     "summary": "Une émeute éclate au niveau −6 d’Équinoxe. L’attentat du niveau 14 tue une grande partie des délégués réunis en session extraordinaire.",
-    "source": "Hégémonie (PDF 214)"
+    "source": "Hégémonie (PDF 214)",
+    "id": "pa0298"
   },
   {
     "when": "29 mars 569",
@@ -2490,28 +2808,32 @@
     },
     "title": "Équinoxe commence à sombrer",
     "summary": "Des attentats endommagent les stabilisateurs. Ariane est évacuée et le tunnel vers l’Hégémonie est fermé.",
-    "source": "Hégémonie (PDF 214)"
+    "source": "Hégémonie (PDF 214)",
+    "id": "pa0299"
   },
   {
     "when": "Avril 569",
     "date": null,
     "title": "Naissance de l’Empire du Corail",
     "summary": "Les autorités arrêtent les opposants et les représentants étrangers dans les villes de l’ancienne République.",
-    "source": "République du Corail (PDF 107)"
+    "source": "République du Corail (PDF 107)",
+    "id": "pa0300"
   },
   {
     "when": "Début avril 569",
     "date": null,
     "title": "Le Conseil du Trident frappé",
     "summary": "Une attaque tue plusieurs membres et plonge les autres dans le coma. Une armada corallienne approche d’Équinoxe.",
-    "source": "Hégémonie (PDF 214)"
+    "source": "Hégémonie (PDF 214)",
+    "id": "pa0301"
   },
   {
     "when": "Début avril 569",
     "date": null,
     "title": "Sabotages dans la Ligue",
     "summary": "Les défenses urbaines sont neutralisées avant l’assaut des légions de proteus.",
-    "source": "Hégémonie (PDF 214) · Ligue Rouge (PDF 201)"
+    "source": "Hégémonie (PDF 214) · Ligue Rouge (PDF 201)",
+    "id": "pa0302"
   },
   {
     "when": "6 avril 569",
@@ -2522,7 +2844,8 @@
     },
     "title": "Siège des niveaux supérieurs",
     "summary": "Le Fragment et les proteus tiennent le siège depuis six jours. Les seigneurs du crime d’Équinoxe s’unissent pour aider les défenseurs.",
-    "source": "Hégémonie (PDF 214)"
+    "source": "Hégémonie (PDF 214)",
+    "id": "pa0303"
   },
   {
     "when": "8 avril 569",
@@ -2533,7 +2856,8 @@
     },
     "title": "Le sacrifice du colonel Ozman",
     "summary": "Le commandant meurt sur l’Achille après avoir tenu jusqu’à l’arrivée des renforts méditerranéens et pirates. Équinoxe est sauvée.",
-    "source": "Hégémonie (PDF 214)"
+    "source": "Hégémonie (PDF 214)",
+    "id": "pa0304"
   },
   {
     "when": "8 avril 569",
@@ -2544,7 +2868,8 @@
     },
     "title": "La flotte impériale attaque la Ligue",
     "summary": "Les premiers assauts navals de l’Empire du Corail succèdent aux sabotages et aux attaques de proteus.",
-    "source": "Hégémonie (PDF 214) · Ligue Rouge (PDF 201)"
+    "source": "Hégémonie (PDF 214) · Ligue Rouge (PDF 201)",
+    "id": "pa0305"
   },
   {
     "when": "24 avril 569",
@@ -2555,7 +2880,8 @@
     },
     "title": "Défaite hégémonienne au large de l’Angola",
     "summary": "La troisième et la huitième flotte sont détruites. L’Empire contrôle plusieurs puissances de l’océan Indien, dont Rodhia et les États du Rift.",
-    "source": "Hégémonie (PDF 214)"
+    "source": "Hégémonie (PDF 214)",
+    "id": "pa0306"
   },
   {
     "when": "24 avril 569",
@@ -2566,7 +2892,8 @@
     },
     "title": "L’Union tient sa frontière sud",
     "summary": "Les navires méditerranéens repoussent l’offensive corallienne appuyée par les États du Rift et le Royaume de l’Indus.",
-    "source": "Hégémonie (PDF 214)"
+    "source": "Hégémonie (PDF 214)",
+    "id": "pa0307"
   },
   {
     "when": "24 avril 569",
@@ -2577,7 +2904,8 @@
     },
     "title": "Débarquement en Amérique du Sud",
     "summary": "Les forces de l’Empire du Corail prennent pied sur les terres émergées sud-américaines.",
-    "source": "Hégémonie (PDF 214)"
+    "source": "Hégémonie (PDF 214)",
+    "id": "pa0308"
   },
   {
     "when": "25 avril 569",
@@ -2588,7 +2916,8 @@
     },
     "title": "Coalition contre Oracle",
     "summary": "La Ligue Rouge, l’Hégémonie et l’Alliance Orbitale unissent leurs moyens contre le dépôt azuréen au cœur de la puissance impériale.",
-    "source": "Hégémonie (PDF 214) · Ligue Rouge (PDF 202)"
+    "source": "Hégémonie (PDF 214) · Ligue Rouge (PDF 202)",
+    "id": "pa0309"
   },
   {
     "when": "25 avril 569",
@@ -2599,7 +2928,8 @@
     },
     "title": "Chute de Parasema et désastre d’Oneral",
     "summary": "Les Coralliens conquièrent Parasema mais perdent leur flotte dans une catastrophe qui dévaste une partie de la province d’Oneral.",
-    "source": "Hégémonie (PDF 214) · Ligue Rouge (PDF 202)"
+    "source": "Hégémonie (PDF 214) · Ligue Rouge (PDF 202)",
+    "id": "pa0310"
   },
   {
     "when": "25 avril 569",
@@ -2610,14 +2940,21 @@
     },
     "title": "Début des attaques sur Bermude",
     "summary": "Des chasseurs coralliens frappent les installations de la cité jusqu’au 2 mai.",
-    "source": "Hégémonie (PDF 250)"
+    "source": "Hégémonie (PDF 250)",
+    "id": "pa0311",
+    "endDate": {
+      "year": 569,
+      "month": 5,
+      "day": 2
+    }
   },
   {
     "when": "Après mai 569",
     "date": null,
     "title": "Viramis et Vilma Terrastet",
     "summary": "Le mariage du Haut-Amiral et de la baronne permet de préserver l’unité de l’Hégémonie. Viramis amnistie les insurgés et réorganise le Prisme.",
-    "source": "Hégémonie (PDF 215)"
+    "source": "Hégémonie (PDF 215)",
+    "id": "pa0312"
   },
   {
     "when": "3 mai 569",
@@ -2628,21 +2965,24 @@
     },
     "title": "Bataille des Canaries et destruction d’Oracle",
     "summary": "L’Hégémonie défait la flotte amirale du Corail. La destruction du dépôt met fin à l’invasion mais l’Empire subsiste.",
-    "source": "Hégémonie (PDF 214) · Ligue Rouge (PDF 202)"
+    "source": "Hégémonie (PDF 214) · Ligue Rouge (PDF 202)",
+    "id": "pa0313"
   },
   {
     "when": "Juillet 569",
     "date": null,
     "title": "Recrudescence des raids à Manag",
     "summary": "La zone tampon subit une nouvelle vague de raids après la campagne corallienne.",
-    "source": "Ligue Rouge (PDF 264)"
+    "source": "Ligue Rouge (PDF 264)",
+    "id": "pa0314"
   },
   {
     "when": "Septembre 569",
     "date": null,
     "title": "Nisalia rétablit le Parlement",
     "summary": "La dirigeante libère notamment Laelia Trenton et accorde son pardon aux rebelles après la suspension des opérations militaires.",
-    "source": "République du Corail (PDF 108)"
+    "source": "République du Corail (PDF 108)",
+    "id": "pa0315"
   },
   {
     "when": "6 septembre 569",
@@ -2653,7 +2993,8 @@
     },
     "title": "Fermeture de la montagne d’Arlis",
     "summary": "Alpha manque la réunion extraordinaire préparée par les conjurés. Les accès se verrouillent et les occupants restent enfermés.",
-    "source": "Alliance Polaire (PDF 88)"
+    "source": "Alliance Polaire (PDF 88)",
+    "id": "pa0316"
   },
   {
     "when": "6 novembre 569",
@@ -2664,56 +3005,64 @@
     },
     "title": "Directive SH635-J du Prisme",
     "summary": "La directive est datée de ce jour. La fiche du TH Bêta 453 évoque un premier spécimen conçu sans dispositif de servilité.",
-    "source": "Créatures (PDF 217)"
+    "source": "Créatures (PDF 217)",
+    "id": "pa0317"
   },
   {
     "when": "Début 570",
     "date": null,
     "title": "Ashaana coalise les pirates",
     "summary": "Ashaana de Salomon fédère des confréries pour harceler la frontière occidentale de l’Hégémonie.",
-    "source": "République du Corail (PDF 110) · Hégémonie (PDF 335)"
+    "source": "République du Corail (PDF 110) · Hégémonie (PDF 335)",
+    "id": "pa0318"
   },
   {
     "when": "Début 570",
     "date": null,
     "title": "Coïba devient une zone tampon",
     "summary": "La cité partage son territoire entre la Ligue et l’Hégémonie selon le précédent de Manag.",
-    "source": "Hégémonie (PDF 280) · Ligue Rouge (PDF 263)"
+    "source": "Hégémonie (PDF 280) · Ligue Rouge (PDF 263)",
+    "id": "pa0319"
   },
   {
     "when": "Début 570",
     "date": null,
     "title": "Fuego Liberdad s’agrandit",
     "summary": "La fédération de vingt-six nouvelles communautés porte sa population au-delà de cinquante mille habitants.",
-    "source": "Hégémonie (PDF 280)"
+    "source": "Hégémonie (PDF 280)",
+    "id": "pa0320"
   },
   {
     "when": "Début 570",
     "date": null,
     "title": "Leical et Varacha s’unissent",
     "summary": "Leur accord débouche sur la reconnaissance de la nation de Leical dans l’année.",
-    "source": "Alliance Polaire (PDF 108) · Hégémonie (PDF 280)"
+    "source": "Alliance Polaire (PDF 108) · Hégémonie (PDF 280)",
+    "id": "pa0321"
   },
   {
     "when": "Début 570",
     "date": null,
     "title": "Négociations sur Katal",
     "summary": "Le Trident, la Ligue, le Corail et les dirigeants locaux discutent du retour à l’indépendance sous condition de neutralité.",
-    "source": "Ligue Rouge (PDF 264)"
+    "source": "Ligue Rouge (PDF 264)",
+    "id": "pa0322"
   },
   {
     "when": "570",
     "date": null,
     "title": "Lana fonde la Fondation",
     "summary": "Sous le nom de Masénya, Lana diffuse la Discipline depuis Équinoxe et cherche à protéger les jeunes Généticiens.",
-    "source": "Livre noir (PDF 27)"
+    "source": "Livre noir (PDF 27)",
+    "id": "pa0323"
   },
   {
     "when": "570",
     "date": null,
     "title": "Naissance de la communauté de Kyushu",
     "summary": "Des confréries pirates regroupent leurs ressources pour se tourner vers des activités commerciales légales.",
-    "source": "Livre noir (PDF 28–29)"
+    "source": "Livre noir (PDF 28–29)",
+    "id": "pa0324"
   },
   {
     "when": "26 août 570",
@@ -2724,63 +3073,72 @@
     },
     "title": "Mort de Viramis",
     "summary": "Le Haut-Amiral succombe à une crise cardiaque dans son bureau. Vilma Terrastet exerce ses prérogatives sans porter son titre.",
-    "source": "Hégémonie (PDF 217) · Livre noir (PDF 28)"
+    "source": "Hégémonie (PDF 217) · Livre noir (PDF 28)",
+    "id": "pa0325"
   },
   {
     "when": "Fin 570",
     "date": null,
     "title": "Neutralité de l’Alliance Orbitale",
     "summary": "Les dirigeants orbitaux affirment leur indépendance après le détournement des moyens nucléaires et la guerre contre le Corail.",
-    "source": "Livre noir (PDF 28)"
+    "source": "Livre noir (PDF 28)",
+    "id": "pa0326"
   },
   {
     "when": "571",
     "date": null,
     "title": "Trois forteresses généticiennes",
     "summary": "Outre celle de Mul, deux installations apparaissent près de la terre de Palmer et à l’est de l’Amérique du Sud.",
-    "source": "Ligue Rouge (PDF 204)"
+    "source": "Ligue Rouge (PDF 204)",
+    "id": "pa0327"
   },
   {
     "when": "571",
     "date": null,
     "title": "Découverte de la station Crépuscule",
     "summary": "Des récupérateurs localisent une base azuréenne au large de la terre de Palmer. Son exploitation accélère les expéditions antarctiques.",
-    "source": "Ligue Rouge (PDF 203, 262)"
+    "source": "Ligue Rouge (PDF 203, 262)",
+    "id": "pa0328"
   },
   {
     "when": "571",
     "date": null,
     "title": "Annonce d’une alliance dynastique",
     "summary": "Le mariage du prince Hugh Elztrin et de la fille de Viramis et Vilma est annoncé pour 586. Il s’agit d’un projet politique.",
-    "source": "Livre noir (PDF 27)"
+    "source": "Livre noir (PDF 27)",
+    "id": "pa0329"
   },
   {
     "when": "Janvier 571",
     "date": null,
     "title": "Fin de l’Ordonnance de Troie",
     "summary": "La campagne contre les pirates s’achève sur un échec global. La marine hégémonienne en sort encore affaiblie.",
-    "source": "Livre noir (PDF 28)"
+    "source": "Livre noir (PDF 28)",
+    "id": "pa0330"
   },
   {
     "when": "Janvier 571",
     "date": null,
     "title": "Ouvergor émerge près de Mul",
     "summary": "La forteresse généticienne se dresse au-dessus de l’océan et inquiète les habitants de la région.",
-    "source": "Ligue Rouge (PDF 196, 239)"
+    "source": "Ligue Rouge (PDF 196, 239)",
+    "id": "pa0331"
   },
   {
     "when": "Décembre 571",
     "date": null,
     "title": "Inauguration du tunnel Columbia–Carnégie",
     "summary": "Le Premier Citoyen assiste à la cérémonie d’ouverture du tunnel.",
-    "source": "Ligue Rouge (PDF 205)"
+    "source": "Ligue Rouge (PDF 205)",
+    "id": "pa0332"
   },
   {
     "when": "Sans date précise",
     "date": null,
     "title": "Rodhe devient Rodhia",
     "summary": "La découverte de machines de l’Alliance Azure transforme Rodhe. Victorius succède à Paul Gan après la mort accidentelle de ce dernier et des représentants du Trident rejoignent le Conseil.",
-    "source": "LDB1, p. 51"
+    "source": "LDB1, p. 51",
+    "id": "pa0333"
   },
   {
     "title": "République du Corail — Jour des mutants",
@@ -2792,7 +3150,8 @@
       "day": 6
     },
     "nation": "République du Corail",
-    "source": "République du Corail (PDF 19)"
+    "source": "République du Corail (PDF 19)",
+    "id": "pa0334"
   },
   {
     "title": "République du Corail — Jour de l’Éveil",
@@ -2804,7 +3163,8 @@
       "day": 12
     },
     "nation": "République du Corail",
-    "source": "République du Corail (PDF 19)"
+    "source": "République du Corail (PDF 19)",
+    "id": "pa0335"
   },
   {
     "title": "République du Corail — Jour de la Mère",
@@ -2816,7 +3176,8 @@
       "day": 1
     },
     "nation": "République du Corail",
-    "source": "République du Corail (PDF 19)"
+    "source": "République du Corail (PDF 19)",
+    "id": "pa0336"
   },
   {
     "title": "République du Corail — Fondation de la République",
@@ -2828,7 +3189,8 @@
       "day": 12
     },
     "nation": "République du Corail",
-    "source": "République du Corail (PDF 20)"
+    "source": "République du Corail (PDF 20)",
+    "id": "pa0337"
   },
   {
     "title": "République du Corail — Journée de la fécondité",
@@ -2840,7 +3202,8 @@
       "day": 8
     },
     "nation": "République du Corail",
-    "source": "République du Corail (PDF 20)"
+    "source": "République du Corail (PDF 20)",
+    "id": "pa0338"
   },
   {
     "title": "République du Corail — Fête des récoltes",
@@ -2852,7 +3215,8 @@
       "day": 1
     },
     "nation": "République du Corail",
-    "source": "République du Corail (PDF 20)"
+    "source": "République du Corail (PDF 20)",
+    "id": "pa0339"
   },
   {
     "title": "République du Corail — Jour du soleil",
@@ -2864,7 +3228,8 @@
       "day": 21
     },
     "nation": "République du Corail",
-    "source": "République du Corail (PDF 20)"
+    "source": "République du Corail (PDF 20)",
+    "id": "pa0340"
   },
   {
     "title": "République du Corail — Fête du Parlement",
@@ -2876,7 +3241,8 @@
       "day": 12
     },
     "nation": "République du Corail",
-    "source": "République du Corail (PDF 20)"
+    "source": "République du Corail (PDF 20)",
+    "id": "pa0341"
   },
   {
     "title": "République du Corail — Jour des empathes",
@@ -2888,7 +3254,8 @@
       "day": 10
     },
     "nation": "République du Corail",
-    "source": "République du Corail (PDF 20)"
+    "source": "République du Corail (PDF 20)",
+    "id": "pa0342"
   },
   {
     "title": "République du Corail — Jour des enfants",
@@ -2900,7 +3267,8 @@
       "day": 29
     },
     "nation": "République du Corail",
-    "source": "République du Corail (PDF 20)"
+    "source": "République du Corail (PDF 20)",
+    "id": "pa0343"
   },
   {
     "title": "République du Corail — Jour de l’élévation",
@@ -2912,7 +3280,8 @@
       "day": 11
     },
     "nation": "République du Corail",
-    "source": "République du Corail (PDF 20)"
+    "source": "République du Corail (PDF 20)",
+    "id": "pa0344"
   },
   {
     "title": "République du Corail — Hommage à Guillaume Gallasteno",
@@ -2924,7 +3293,8 @@
       "day": 17
     },
     "nation": "République du Corail",
-    "source": "République du Corail (PDF 20)"
+    "source": "République du Corail (PDF 20)",
+    "id": "pa0345"
   },
   {
     "title": "République du Corail — Fête de la reproduction",
@@ -2936,7 +3306,8 @@
       "day": 15
     },
     "nation": "République du Corail",
-    "source": "République du Corail (PDF 20)"
+    "source": "République du Corail (PDF 20)",
+    "id": "pa0346"
   },
   {
     "title": "République du Corail — Souvenir d’Azuria",
@@ -2948,7 +3319,8 @@
       "day": 21
     },
     "nation": "République du Corail",
-    "source": "République du Corail (PDF 20)"
+    "source": "République du Corail (PDF 20)",
+    "id": "pa0347"
   },
   {
     "title": "Alliance Polaire — Fondation de l’Alliance Polaire",
@@ -2960,7 +3332,8 @@
       "day": 26
     },
     "nation": "Alliance Polaire",
-    "source": "Alliance Polaire (PDF 19)"
+    "source": "Alliance Polaire (PDF 19)",
+    "id": "pa0348"
   },
   {
     "title": "Alliance Polaire — Jour de l’Unité",
@@ -2972,7 +3345,8 @@
       "day": 30
     },
     "nation": "Alliance Polaire",
-    "source": "Alliance Polaire (PDF 19)"
+    "source": "Alliance Polaire (PDF 19)",
+    "id": "pa0349"
   },
   {
     "title": "Alliance Polaire — Deuil de Paul Quercy",
@@ -2984,7 +3358,8 @@
       "day": 6
     },
     "nation": "Alliance Polaire",
-    "source": "Alliance Polaire (PDF 19)"
+    "source": "Alliance Polaire (PDF 19)",
+    "id": "pa0350"
   },
   {
     "title": "Alliance Polaire — Jour du Primarque",
@@ -2996,7 +3371,8 @@
       "day": 12
     },
     "nation": "Alliance Polaire",
-    "source": "Alliance Polaire (PDF 19)"
+    "source": "Alliance Polaire (PDF 19)",
+    "id": "pa0351"
   },
   {
     "title": "Alliance Polaire — Repos du Primarque",
@@ -3008,7 +3384,8 @@
       "day": 22
     },
     "nation": "Alliance Polaire",
-    "source": "Alliance Polaire (PDF 20)"
+    "source": "Alliance Polaire (PDF 20)",
+    "id": "pa0352"
   },
   {
     "title": "Alliance Polaire — Jour des élus",
@@ -3020,7 +3397,8 @@
       "day": 24
     },
     "nation": "Alliance Polaire",
-    "source": "Alliance Polaire (PDF 20)"
+    "source": "Alliance Polaire (PDF 20)",
+    "id": "pa0353"
   },
   {
     "title": "Union Méditerranéenne — Fête des mines",
@@ -3032,7 +3410,8 @@
       "day": 15
     },
     "nation": "Union Méditerranéenne",
-    "source": "Union Méditerranéenne (PDF 29)"
+    "source": "Union Méditerranéenne (PDF 29)",
+    "id": "pa0354"
   },
   {
     "title": "Union Méditerranéenne — Mémoire de la Nuit Hérétique",
@@ -3044,7 +3423,8 @@
       "day": 26
     },
     "nation": "Union Méditerranéenne",
-    "source": "Union Méditerranéenne (PDF 29)"
+    "source": "Union Méditerranéenne (PDF 29)",
+    "id": "pa0355"
   },
   {
     "title": "Union Méditerranéenne — Fête du labeur",
@@ -3056,7 +3436,8 @@
       "day": 15
     },
     "nation": "Union Méditerranéenne",
-    "source": "Union Méditerranéenne (PDF 29)"
+    "source": "Union Méditerranéenne (PDF 29)",
+    "id": "pa0356"
   },
   {
     "title": "Union Méditerranéenne — Fondation de l’Union",
@@ -3068,7 +3449,8 @@
       "day": 12
     },
     "nation": "Union Méditerranéenne",
-    "source": "Union Méditerranéenne (PDF 29)"
+    "source": "Union Méditerranéenne (PDF 29)",
+    "id": "pa0357"
   },
   {
     "title": "Union Méditerranéenne — Fêtes des Maisons Marchandes",
@@ -3080,7 +3462,8 @@
       "day": 18
     },
     "nation": "Union Méditerranéenne",
-    "source": "Union Méditerranéenne (PDF 29)"
+    "source": "Union Méditerranéenne (PDF 29)",
+    "id": "pa0358"
   },
   {
     "title": "Amazonia — Jour du Roi et des Tzohels",
@@ -3092,7 +3475,8 @@
       "day": 6
     },
     "nation": "Amazonia",
-    "source": "Amazonia (PDF 73)"
+    "source": "Amazonia (PDF 73)",
+    "id": "pa0359"
   },
   {
     "title": "Amazonia — Jour du Recueillement",
@@ -3104,7 +3488,8 @@
       "day": 15
     },
     "nation": "Amazonia",
-    "source": "Amazonia (PDF 73)"
+    "source": "Amazonia (PDF 73)",
+    "id": "pa0360"
   },
   {
     "title": "Amazonia — Jour de la Masse",
@@ -3116,7 +3501,8 @@
       "day": 12
     },
     "nation": "Amazonia",
-    "source": "Amazonia (PDF 73)"
+    "source": "Amazonia (PDF 73)",
+    "id": "pa0361"
   },
   {
     "title": "Amazonia — Jour de Celui Qui Veille",
@@ -3128,7 +3514,8 @@
       "day": 5
     },
     "nation": "Amazonia",
-    "source": "Amazonia (PDF 73)"
+    "source": "Amazonia (PDF 73)",
+    "id": "pa0362"
   },
   {
     "title": "Hégémonie — Fondation de Keryss",
@@ -3140,7 +3527,8 @@
       "day": 7
     },
     "nation": "Hégémonie",
-    "source": "Hégémonie (PDF 32)"
+    "source": "Hégémonie (PDF 32)",
+    "id": "pa0363"
   },
   {
     "title": "Hégémonie — Célébration des Patriarches",
@@ -3152,7 +3540,8 @@
       "day": 12
     },
     "nation": "Hégémonie",
-    "source": "Hégémonie (PDF 32)"
+    "source": "Hégémonie (PDF 32)",
+    "id": "pa0364"
   },
   {
     "title": "Hégémonie — Bal de la noblesse",
@@ -3164,7 +3553,8 @@
       "day": 15
     },
     "nation": "Hégémonie",
-    "source": "Hégémonie (PDF 32)"
+    "source": "Hégémonie (PDF 32)",
+    "id": "pa0365"
   },
   {
     "title": "Hégémonie — Fondation de l’Hégémonie",
@@ -3176,7 +3566,8 @@
       "day": 22
     },
     "nation": "Hégémonie",
-    "source": "Hégémonie (PDF 32)"
+    "source": "Hégémonie (PDF 32)",
+    "id": "pa0366"
   },
   {
     "title": "Hégémonie — Anniversaire du prince Vaughn Ebraer",
@@ -3188,7 +3579,8 @@
       "day": 18
     },
     "nation": "Hégémonie",
-    "source": "Hégémonie (PDF 32)"
+    "source": "Hégémonie (PDF 32)",
+    "id": "pa0367"
   },
   {
     "title": "Hégémonie — Fondation d’Hatteras",
@@ -3200,7 +3592,8 @@
       "day": 13
     },
     "nation": "Hégémonie",
-    "source": "Hégémonie (PDF 32)"
+    "source": "Hégémonie (PDF 32)",
+    "id": "pa0368"
   },
   {
     "title": "Hégémonie — Cérémonie des officiers",
@@ -3212,7 +3605,8 @@
       "day": 19
     },
     "nation": "Hégémonie",
-    "source": "Hégémonie (PDF 32)"
+    "source": "Hégémonie (PDF 32)",
+    "id": "pa0369"
   },
   {
     "title": "Hégémonie — Bal des officiers",
@@ -3224,7 +3618,8 @@
       "day": 21
     },
     "nation": "Hégémonie",
-    "source": "Hégémonie (PDF 32)"
+    "source": "Hégémonie (PDF 32)",
+    "id": "pa0370"
   },
   {
     "title": "Hégémonie — Anniversaire de Viramis",
@@ -3236,7 +3631,8 @@
       "day": 11
     },
     "nation": "Hégémonie",
-    "source": "Hégémonie (PDF 32)"
+    "source": "Hégémonie (PDF 32)",
+    "id": "pa0371"
   },
   {
     "title": "Hégémonie — Jeunesse et fécondité",
@@ -3248,7 +3644,8 @@
       "day": 15
     },
     "nation": "Hégémonie",
-    "source": "Hégémonie (PDF 32)"
+    "source": "Hégémonie (PDF 32)",
+    "id": "pa0372"
   },
   {
     "title": "Hégémonie — Campagne de recrutement",
@@ -3260,7 +3657,8 @@
       "day": 10
     },
     "nation": "Hégémonie",
-    "source": "Hégémonie (PDF 32)"
+    "source": "Hégémonie (PDF 32)",
+    "id": "pa0373"
   },
   {
     "title": "Hégémonie — Anniversaire de Vilma Terrastet",
@@ -3272,7 +3670,8 @@
       "day": 15
     },
     "nation": "Hégémonie",
-    "source": "Hégémonie (PDF 32)"
+    "source": "Hégémonie (PDF 32)",
+    "id": "pa0374"
   },
   {
     "title": "Hégémonie — Coup d’État des amiraux",
@@ -3284,7 +3683,8 @@
       "day": 27
     },
     "nation": "Hégémonie",
-    "source": "Hégémonie (PDF 32)"
+    "source": "Hégémonie (PDF 32)",
+    "id": "pa0375"
   },
   {
     "title": "Hégémonie — Victoire de décembre",
@@ -3296,7 +3696,8 @@
       "day": 12
     },
     "nation": "Hégémonie",
-    "source": "Hégémonie (PDF 32)"
+    "source": "Hégémonie (PDF 32)",
+    "id": "pa0376"
   },
   {
     "title": "Hégémonie — Ascension",
@@ -3308,7 +3709,8 @@
       "day": 24
     },
     "nation": "Hégémonie",
-    "source": "Hégémonie (PDF 32)"
+    "source": "Hégémonie (PDF 32)",
+    "id": "pa0377"
   },
   {
     "title": "Ligue Rouge — Grande Alliance",
@@ -3320,7 +3722,8 @@
       "day": 6
     },
     "nation": "Ligue Rouge",
-    "source": "Ligue Rouge (PDF 31)"
+    "source": "Ligue Rouge (PDF 31)",
+    "id": "pa0378"
   },
   {
     "title": "Ligue Rouge — Anniversaire de Khan Urik",
@@ -3332,7 +3735,8 @@
       "day": 17
     },
     "nation": "Ligue Rouge",
-    "source": "Ligue Rouge (PDF 31)"
+    "source": "Ligue Rouge (PDF 31)",
+    "id": "pa0379"
   },
   {
     "title": "Ligue Rouge — Fondation de la Ligue",
@@ -3344,7 +3748,8 @@
       "day": 12
     },
     "nation": "Ligue Rouge",
-    "source": "Ligue Rouge (PDF 31)"
+    "source": "Ligue Rouge (PDF 31)",
+    "id": "pa0380"
   },
   {
     "title": "Ligue Rouge — Hommage à Paul Devraverit",
@@ -3356,7 +3761,8 @@
       "day": 9
     },
     "nation": "Ligue Rouge",
-    "source": "Ligue Rouge (PDF 31)"
+    "source": "Ligue Rouge (PDF 31)",
+    "id": "pa0381"
   },
   {
     "title": "Ligue Rouge — Armistice de 339",
@@ -3368,7 +3774,8 @@
       "day": 23
     },
     "nation": "Ligue Rouge",
-    "source": "Ligue Rouge (PDF 31)"
+    "source": "Ligue Rouge (PDF 31)",
+    "id": "pa0382"
   },
   {
     "title": "Ligue Rouge — Fête de la fécondité",
@@ -3380,7 +3787,8 @@
       "day": 29
     },
     "nation": "Ligue Rouge",
-    "source": "Ligue Rouge (PDF 31)"
+    "source": "Ligue Rouge (PDF 31)",
+    "id": "pa0383"
   },
   {
     "title": "Ligue Rouge — Armistice de 376",
@@ -3392,7 +3800,8 @@
       "day": 2
     },
     "nation": "Ligue Rouge",
-    "source": "Ligue Rouge (PDF 31)"
+    "source": "Ligue Rouge (PDF 31)",
+    "id": "pa0384"
   },
   {
     "title": "Ligue Rouge — Grand Conseil de Nazca",
@@ -3404,7 +3813,8 @@
       "day": 7
     },
     "nation": "Ligue Rouge",
-    "source": "Ligue Rouge (PDF 31)"
+    "source": "Ligue Rouge (PDF 31)",
+    "id": "pa0385"
   },
   {
     "title": "Ligue Rouge — Fête de la natalité",
@@ -3416,7 +3826,8 @@
       "day": 17
     },
     "nation": "Ligue Rouge",
-    "source": "Ligue Rouge (PDF 31)"
+    "source": "Ligue Rouge (PDF 31)",
+    "id": "pa0386"
   },
   {
     "title": "Ligue Rouge — Journée nationale de l’enfance",
@@ -3428,7 +3839,8 @@
       "day": 21
     },
     "nation": "Ligue Rouge",
-    "source": "Ligue Rouge (PDF 31)"
+    "source": "Ligue Rouge (PDF 31)",
+    "id": "pa0387"
   },
   {
     "title": "Ligue Rouge — Fondation des Falklands",
@@ -3440,7 +3852,8 @@
       "day": 27
     },
     "nation": "Ligue Rouge",
-    "source": "Ligue Rouge (PDF 31)"
+    "source": "Ligue Rouge (PDF 31)",
+    "id": "pa0388"
   },
   {
     "title": "Ligue Rouge — Bataille de Ferguson",
@@ -3452,7 +3865,8 @@
       "day": 6
     },
     "nation": "Ligue Rouge",
-    "source": "Ligue Rouge (PDF 31)"
+    "source": "Ligue Rouge (PDF 31)",
+    "id": "pa0389"
   },
   {
     "title": "Ligue Rouge — Mémoire du massacre de Nazca",
@@ -3464,7 +3878,8 @@
       "day": 13
     },
     "nation": "Ligue Rouge",
-    "source": "Ligue Rouge (PDF 31)"
+    "source": "Ligue Rouge (PDF 31)",
+    "id": "pa0390"
   },
   {
     "title": "Ligue Rouge — Journée du Souvenir",
@@ -3476,6 +3891,7 @@
       "day": 26
     },
     "nation": "Ligue Rouge",
-    "source": "Ligue Rouge (PDF 31)"
+    "source": "Ligue Rouge (PDF 31)",
+    "id": "pa0391"
   }
 ]

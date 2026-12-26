@@ -33,3 +33,7 @@ Les deux versions de la fiche de Kristina Archfellow et la présentation de la F
 - Les fêtes traduisent les usages décrits par les ouvrages. Leur reconduction en campagne relève du MJ, en particulier après les changements de régime. Un événement annoncé pour une année future est présenté comme un projet lorsqu’aucune réalisation n’est attestée.
 
 Les sources privées ne sont pas incluses. Les résumés sont rédigés pour jouer et les numéros de page permettent de consulter les ouvrages.
+
+## Intervalles documentés
+
+Les bornes sont inclusives. Hégémonie (PDF 30) couvre la séquence de Fuego Liberdad du 23 au 30 juin 567 et la trêve du 23 juin au 24 août 567. La fin de la trêve reste aussi un jalon distinct. Ligue Rouge (PDF 28) situe la fermeture au sud de Horn du 6 au 22 octobre 567 et la coupure de Léis du 3 à la fin de mai 568. Hégémonie (PDF 250) situe les attaques sur Bermude du 25 avril au 2 mai 569. Les dates partielles restent en consultation. Les filtres de zone indexent les noms, lieux et ouvrages associés, sans déduire une nationalité pour les personnages.
