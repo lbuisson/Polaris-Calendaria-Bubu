@@ -21,7 +21,9 @@ Préparez vos campagnes de Polaris 3.1 avec une chronologie documentée, des fê
 | Vous utilisez déjà la 2.0.0 ou la 1.0.x | [Mise à jour](#mise-à-jour) |
 | Une commande manque ou le calendrier reste inactif | [Dépannage](#dépannage) |
 
-**Nouveau en 2.0.1** — Dans le monde, le MJ peut ouvrir **Roue dentée → Paramètres de la partie → Polaris-Calendaria-Bubu → Première installation** ou **Mise à jour**. Ces guides affichent les versions installées, indiquent si le calendrier est actif et donnent accès à la chronologie et aux paramètres Calendaria. Depuis la 2.0.0, aucune migration de notes n’est nécessaire.
+Le MJ retrouve les deux guides dans **Roue dentée → Paramètres de la partie → Polaris-Calendaria-Bubu → Première installation** ou **Mise à jour**.
+
+[Journal des modifications](#journal-des-modifications) · [Notes accessibles depuis le manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v2.0.1)
 
 ## Première installation
 
@@ -168,11 +170,67 @@ Les autres durées proviennent du MJ. Le module ne change ni stocks, ni santé, 
 - **Depuis la 0.2.0** — Gardez le calendrier existant. Les six notes d’origine conservent leurs titres et leurs dates. Si elles sont intactes, un import historique complet ajoute 106 notes. Les notes déjà présentes ne sont pas réécrites.
 - **Depuis la 0.1.1** — L’ancien ZIP contenait une définition JSON avec six événements dans les fêtes. Le nouveau calendrier utilise l’identifiant `custom-polaris` et crée les événements comme notes ponctuelles. Conservez une copie de votre calendrier. Si vous avez déjà importé les anciennes fêtes dans le calendrier cible, vérifiez-les avant l’import des six dates. Les anciennes fêtes ne sont ni supprimées ni converties automatiquement.
 
+## Journal des modifications
+
+Les dates correspondent aux versions du code dans Git. Les étapes intermédiaires sont incluses pour que les MJ qui sautent plusieurs versions puissent retrouver les changements qui concernent leur campagne.
+
+### 2.0.1 · 26 décembre 2026
+
+**Nouveautés** — Deux guides sont disponibles pour le MJ dans **Roue dentée → Paramètres de la partie → Polaris-Calendaria-Bubu**. Ils affichent les versions installées, l’état du calendrier et la date lorsqu’il est actif.
+
+**Pour le MJ** — Choisissez **Première installation** ou **Mise à jour**. Depuis le guide, accédez directement à la chronologie ou aux paramètres de Calendaria. Le bouton **Vérifier à nouveau** actualise le diagnostic sans modifier vos notes.
+
+**Migration** — Depuis la 2.0.0, gardez le calendrier, les notes et les échéances. Aucun nouvel import n’est nécessaire. Depuis la 1.0.x, prévisualisez **Compléter les périodes 1.0.x** pour ajouter les dates de fin aux cinq périodes concernées.
+
+**Compatibilité** — Foundry VTT 14, Calendaria 1.4.13 minimum et sa dépendance 3DS:ATLAS. Les identifiants du module et du calendrier restent inchangés.
+
+### 2.0.0 · 26 décembre 2026
+
+- Le MJ peut associer les échéances aux fiches des personnages, aux véhicules et aux ponts de station.
+- Les périodes historiques couvrent les jours de début et de fin. La chronologie distingue 107 journées et 5 périodes parmi les 112 entrées datées.
+
+### 1.5.0 · 26 décembre 2026
+
+- Préparation d’une gazette avec les rubriques choisies par le MJ et ajout d’une horloge synchronisée avec Calendaria.
+
+### 1.4.0 · 26 décembre 2026
+
+- Planification des échéances et des anniversaires dans Calendaria.
+
+### 1.3.0 · 26 décembre 2026
+
+- Consultation des fêtes de six nations et des conditions marines documentées dans les ouvrages de Polaris.
+
+### 1.2.0 · 26 décembre 2026
+
+- Les dépêches distinguent la date du fait, sa diffusion et les destinataires choisis par le MJ.
+
+### 1.1.0 · 26 décembre 2026
+
+- Prise en charge des périodes historiques et des imports sélectifs. Les notes modifiées sont protégées.
+
+### 1.0.1 · 26 décembre 2026
+
+- Le module prend le nom **Polaris-Calendaria-Bubu**. Les archives installables sont distribuées avec les publications GitHub.
+
+### 1.0.0 · 22 décembre 2026
+
+- Première version stable. Le MJ peut rechercher parmi 391 entrées et importer séparément les dates historiques et les fêtes annuelles.
+
+### 0.3.0 · 20 décembre 2026
+
+- Extension de la chronologie aux suppléments avec 112 dates précises et 58 fêtes nationales.
+
+### 0.2.0 · 20 décembre 2026
+
+- Le calendrier propose 102 repères chronologiques et six notes historiques.
+
 ## Vérifications
 
 Les scripts de tests se trouvent dans le dépôt. Lancez les tests avec Node.js depuis la racine. Le test d’interface utilise jsdom 26. Le contrôle du moteur nécessite le chemin d’une installation locale de confiance de Calendaria contenant sa carte de sources.
 
 ```sh
+python3 -B .github/journal.py
 node tests/controle.mjs
 node tests/imports.mjs
 node tests/reseau.mjs

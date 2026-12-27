@@ -1,0 +1,45 @@
+import json
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+import journal
+
+
+class Journal(unittest.TestCase):
+    def setUp(self):
+        self.md = Path("README.md").read_text(encoding="utf-8")
+        self.raw = Path("module.json").read_bytes()
+        self.m = json.loads(self.raw)
+        self.entry = journal.notes(self.md, self.m)
+
+    def test_conservation(self):
+        instructions = "## Installation\n\nConserver ces instructions.\n\n## Crédits\n"
+        once = journal.merge(instructions, self.entry)
+        self.assertTrue(once.endswith(instructions))
+        self.assertEqual(journal.merge(once, self.entry), once)
+        changed = journal.merge(once, "Autre texte")
+        self.assertTrue(changed.endswith(instructions))
+        self.assertNotIn(self.entry, changed)
+        with self.assertRaises(ValueError):
+            journal.merge(journal.START, self.entry)
+
+    def test_version(self):
+        for key in ["download", "changelog", "manifest"]:
+            with self.assertRaises(ValueError):
+                journal.notes(self.md, {**self.m, key: "https://example.com"})
+        with self.assertRaises(ValueError):
+            journal.notes(self.md.replace("**Migration**", ""), self.m)
+
+    @patch.dict("os.environ", GITHUB_REPOSITORY=journal.REPO, GITHUB_EVENT_NAME="workflow_dispatch")
+    def test_aucune_ecriture_sur_manifeste_incorrect(self):
+        release = dict(id=1, tag_name="v"+self.m["version"], html_url=self.m["changelog"],
+                       draft=False, prerelease=False, body="Notes",
+                       assets=[dict(name="module.json", state="uploaded", digest="incorrect")])
+        with patch.object(journal, "api", return_value=release) as request:
+            with self.assertRaises(ValueError):
+                journal.sync(self.m, self.entry, self.raw)
+            request.assert_called_once_with("latest")
+
+
+if __name__ == "__main__":
+    unittest.main()

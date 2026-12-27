@@ -1,0 +1,31 @@
+name: Journal des modifications Foundry
+on:
+  push:
+    branches: [main]
+    paths: ['README.md', 'module.json', '.github/journal.py', '.github/workflows/journal.yml']
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+concurrency:
+  group: journal-foundry
+  cancel-in-progress: false
+
+jobs:
+  journal:
+    if: github.repository == 'lbuisson/Polaris-Calendaria-Bubu' && (github.ref == 'refs/heads/main' || (github.event_name == 'release' && !github.event.release.prerelease))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Tester la synchronisation
+        run: python3 -B .github/test_journal.py
+      - name: Vérifier le manifeste et synchroniser les notes de version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B .github/journal.py --sync
