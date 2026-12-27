@@ -18,12 +18,23 @@ globalThis.JournalEntry={create:async opts=>{
  const doc={...opts,getFlag(m,k){return this.flags[m]?.[k]},async setFlag(m,k,v){this.flags[m][k]=v;return this;}};
  game.journal.push(doc);return doc;
 }};
-globalThis.Hooks={once:(k,f)=>k==="init"?f():null,on:(k,f)=>listeners[k]=f};
+const startup={};
+globalThis.Hooks={once:(k,f)=>k==="init"?f():(startup[k]??=[]).push(f),on:(k,f)=>listeners[k]=f};
 globalThis.ChatMessage={create:async r=>{sent.push(r);return r;}};
 globalThis.ui={notifications:{error:t=>{throw Error(t);}}};
-globalThis.foundry={applications:{api:{DialogV2:class{
- constructor(o){this.element=document.createElement("form");this.element.innerHTML=o.content.innerHTML;document.body.append(this.element);}
- async _onRender(){} static async confirm(opts){confirm.push(opts);return true;}
+const detached=new JSDOM("<!DOCTYPE html><body></body>");
+class ApplicationMock{
+ constructor(options){
+   this.options=options;this.window={};this.element=document.createElement("section");document.body.append(this.element);
+ }
+ async render(){this._replaceHTML(await this._renderHTML(),this.element);await this._onRender();}
+ async _onRender(){} _onDetach(){} _onAttach(){} _onClose(){}
+ async detachWindow(){this.window.windowId=this.options.id;detached.window.document.body.append(this.element);this._onDetach();}
+ async attachWindow(){this.window.windowId=null;document.body.append(this.element);this._onAttach();}
+}
+let accept=true;
+globalThis.foundry={applications:{instances:new Map(),api:{ApplicationV2:ApplicationMock,DialogV2:class{
+ static async confirm(opts){confirm.push(opts);return accept;}
 }}}};
 const d={year:567,month:9,day:12,hour:15,minute:0};
 const a={getCurrentDateTime:()=>d,getActiveCalendar:()=>({metadata:{id:"custom-polaris"}}),
@@ -37,16 +48,29 @@ const a={getCurrentDateTime:()=>d,getActiveCalendar:()=>({metadata:{id:"custom-p
 };
 globalThis.CALENDARIA={api:a};
 const {Timeline}=await import("../polaris.mjs");
-const dialog=new Timeline();await dialog._onRender();
+const dialog=new Timeline();foundry.applications.instances.set(dialog.options.id,dialog);await dialog.render();
 const $=s=>dialog.element.querySelector(s),all=s=>[...dialog.element.querySelectorAll(s)];
 const go=async id=>$(`[data-pc="${id}"]`).onclick();
-const choose=(s,v)=>{const el=$(s);el.value=v;(el.onchange??el.oninput)();};
+const choose=(s,v)=>{const el=$(s);el.value=v;return (el.onchange??el.oninput)();};
 assert.equal(all("nav button").length,5);
-choose(".kind","range");await go("all");await go("preview");
+assert($(".pc-hero"));assert($(".pc-date").textContent.includes("12 septembre 567"));
+await go("move");assert.equal(dialog.element.ownerDocument,detached.window.document);
+assert.equal($('[data-pc="move"]').textContent,"Rattacher");
+accept=false;await go("day");accept=true;
+assert.equal(confirm.at(-1).renderOptions.window.windowId,dialog.options.id);
+assert(confirm.at(-1).content.includes("13 septembre 567"));
+await go("move");assert.equal(dialog.element.ownerDocument,document);
+await go("1");choose(".kind","range");await go("all");await go("preview");
 assert.equal(notes.length,5);assert(notes.every(n=>n.flagData.endDate));
-await go("1");choose(".wire","fil10");choose(".audience","region");await go("send");
+assert($(".pc-detail").textContent.includes("PDF"));
+choose(".kind","all");choose('input[type="search"]',"Oursa");
+assert($(".pc-detail").textContent.includes("Oursa"));
+await go("0");await go("1");
+assert.equal($('input[type="search"]').value,"Oursa");
+assert.equal($(".kind").value,"all");
+await go("2");choose(".wire","fil10");choose(".audience","region");await go("send");
 assert.deepEqual(sent[0].whisper,["gm","a"]);assert(!sent[0].content.includes("confirmées"));
-await go("2");choose(".kind","sea");choose(".zone","Amazonia");await go("draw");
+await go("4");choose(".kind","sea");choose(".zone","Amazonia");await go("draw");
 assert.equal(all(".pc-scroll input:checked").length,1);await go("share");assert.deepEqual(sent[1].whisper,["gm"]);
 await go("3");choose(".subject","Actor.ship");choose(".type","Voyage");$(".port").value=scene.uuid;
 $(".miles").value=30;$(".knots").value=12;await go("sail");
@@ -55,7 +79,7 @@ await go("save");assert.deepEqual(notes.at(-1).flagData.subjects,["Actor.ship","
 assert.equal(notes.at(-1).flagData.visibility,"secret");
 choose(".type","Anniversaire");choose(".subject",pj.uuid);$(".year").value=545;await go("save");
 assert($(".pc-scroll").textContent.includes("22 ans"));
-await go("4");$(".pc-scroll input").checked=true;await go("issue");
+await go("paper");$(".pc-scroll input").checked=true;await go("issue");
 assert.deepEqual(sent.at(-1).whisper,["gm"]);assert(!sent.at(-1).content.includes("PDF"));
 settings.set("alerts",true);
 const t=a.dateToTimestamp(d);
@@ -71,16 +95,36 @@ await new Promise(r=>setImmediate(r));
 assert.equal(sent.length,oldCount+1);
 assert.equal(game.journal.length,1);assert.equal(game.journal[0].ownership.default,0);
 Object.assign(d,{year:568,month:10,day:25});
-await go("1");
+await go("2");
 $(".place").value="Groupe A · Nazca";$(".basin").value="Ligue Rouge";
 $(".members input").checked=true;await go("saveGroup");choose(".wire","seyar");
 assert($('[data-pc="send"]').disabled);
+assert.equal($(".pc-port").value,"g:Groupe A · Nazca");
+const original=$("textarea").value;
+$("textarea").value="Seyar · essai <b> & @UUID[test]";$("textarea").oninput();
+await go("1");await go("2");
+assert($("textarea").value.includes("essai"));
+await go("move");await go("paper");await go("wireTab");
+assert($("textarea").value.includes("essai"));await go("move");
+await choose(".pc-port","z:Ligue Rouge");choose(".wire","seyar");
+assert.equal($("textarea").value,original);assert.equal($(".audience").value,"secret");
+await choose(".pc-port","g:Groupe A · Nazca");choose(".wire","seyar");
+assert($("textarea").value.includes("essai"));
 $(".unlock").checked=true;$(".unlock").onchange();choose(".audience","group");
+accept=false;const total=sent.length;await go("send");accept=true;
+assert.equal(total,sent.length);assert(!confirm.at(-1).content.includes("septembre"));
+assert(!confirm.at(-1).content.includes("@UUID"));assert(confirm.at(-1).content.includes("&lt;b&gt;"));
 await go("send");assert.deepEqual(sent.at(-1).whisper,["gm","a"]);
 assert(!sent.at(-1).content.includes("septembre"));
-await go("4");assert($(".history").textContent.includes("Seyar"));
+assert(confirm.at(-1).content.includes(sent.at(-1).content));
+assert.equal($(".audience").value,"secret");
+assert(!$(".targets input:checked"));
+await go("paper");assert($(".history").textContent.includes("Seyar"));
 assert($(".history").textContent.includes("Nazca"));
-await go("2");
+await go("0");
+choose(".pc-received select","a");assert($(".pc-sent").textContent.includes("essai"));assert(!$(".pc-sent").textContent.includes("septembre"));
+choose(".pc-received select","b");assert(!$(".pc-sent").textContent.includes("essai"));
+await go("4");
 assert($(".briefing").textContent.includes("Seyar"));
 choose(".zone","Amazonia");choose(".kind","days");
 assert.equal(all(".pc-scroll input").length,0);
@@ -115,8 +159,24 @@ assert.equal(sent.length,initial+2);
 assert(sent.at(-1).content.includes("Cerbère"));
 assert.equal(game.journal[0].getFlag("polaris-calendaria","cycles")[1].state,"done");
 const {clock}=await import("../vigie.mjs");
-settings.set("clock",true);clock();assert(document.getElementById("pc-clock").textContent.includes("Navire"));
+settings.set("clock",true);
+const calendar=globalThis.CALENDARIA;
+globalThis.CALENDARIA=undefined;
+for(const f of startup.ready)await f();
+assert(!document.getElementById("pc-clock"));
+globalThis.CALENDARIA=calendar;
+for(const f of startup["calendaria.ready"])await f();
+assert.equal(document.querySelectorAll("#pc-clock").length,1);
+assert(document.getElementById("pc-clock").textContent.includes("Navire"));
+clock();assert.equal(document.querySelectorAll("#pc-clock").length,1);
+settings.set("compact",true);clock();
+assert(!document.querySelector("#pc-clock [data-pc=board]"));
+assert(document.querySelector("#pc-clock .pc-grip").textContent.includes("567"));
+settings.set("compact",false);
+settings.set("clockFrame",{left:100,top:50,width:260});clock();
+assert.equal(document.getElementById("pc-clock").style.width,"260px");
+assert.equal(document.getElementById("pc-clock").style.left,"100px");
 game.user=users[1];clock();assert(!document.getElementById("pc-clock").textContent.includes("Navire"));
 assert(!document.querySelector("#pc-clock [data-pc=h]"));
 console.log("OK · 5 onglets, voyage, station, anniversaire, gazette, horloge MJ/joueur et messages ciblés");
-dom.window.close();
+detached.window.close();dom.window.close();

@@ -19,7 +19,7 @@ export async function readJSON(path) {
 }
 export const options = (pairs,sel) => pairs.map(([v,t])=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(t)}</option>`).join("");
 export const btn = (id,name,cls="") => `<button type="button" class="${cls}" data-pc="${id}">${esc(name)}</button>`;
-export const confirm = (title,msg) => foundry.applications.api.DialogV2.confirm({window:{title},content:`<div style="max-height:46vh;overflow:auto"><p>${esc(msg)}</p></div>`,yes:{label:"Confirmer"},no:{label:"Annuler",default:true},rejectClose:false});
+export const confirm = (title,msg) => foundry.applications.api.DialogV2.confirm({renderOptions:dialogOptions(),window:{title},content:`<div style="max-height:46vh;overflow:auto;white-space:pre-line"><p>${esc(msg)}</p></div>`,yes:{label:"Confirmer"},no:{label:"Annuler",default:true},rejectClose:false});
 export function interval(e) {
   if(e.annual)return [e.since??0,Infinity];
   if(e.date)return [e.date.year,(e.endDate??e.date).year];
@@ -162,3 +162,9 @@ export async function manage(events,status,stopped=()=>false,mode="add") {
   return `${done} opération(s) réalisée(s) · ${skip} ignorée(s) · ${events.length-done-skip} restante(s).`;
 }
 export const addNotes=(events,status,stopped)=>manage(events,status,stopped,"add");
+
+export function dialogOptions(){
+  const app=globalThis.foundry?.applications?.instances?.get("polaris-calendaria-tableau");
+  const windowId=app?.window?.windowId;
+  return windowId?{window:{windowId}}:{};
+}

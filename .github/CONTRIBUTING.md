@@ -23,4 +23,10 @@
 
 Avant de retirer une ancienne publication, appliquer la [procédure de statistiques](https://github.com/lbuisson/Github-Stats-Bubu/blob/main/MAINTENANCE.md).
 
-Pour 2.1.0, 2.2.0, 2.3.0 et 2.3.1, le workflow Livraison Calendaria exécute la recette sur main, impose la version précédente, relit les fichiers du brouillon puis publie. Attendre la fin de chaque exécution avant d’avancer. Contrôler le journal et les deux fichiers. En cas de brouillon incomplet, le vérifier manuellement avant toute reprise. Pour une construction locale, utiliser `python3 -B .github/paquet.py ../livraison`.
+Pour 2.1.0, 2.2.0, 2.3.0, 2.3.1 et 3.0.0, le workflow Livraison Calendaria exécute la recette sur main, impose la version précédente, relit les fichiers du brouillon puis publie. Attendre la fin de chaque exécution avant d’avancer. Contrôler le journal et les deux fichiers. En cas de brouillon incomplet, le vérifier manuellement avant toute reprise. Pour une construction locale, utiliser `python3 -B .github/paquet.py ../livraison`.
+
+## Versions de test locales
+
+La série technique 2.99.x précède la 3.0.0 pour le comparateur de Foundry. Ces manifestes gardent l’URL stable, sans lien de livraison ni de publication fictive. Leur journal est embarqué et la synchronisation GitHub est bloquée. Ne pas publier ces ZIP sur le canal stable.
+
+Avant la version publique, rétablir les liens de livraison et de journal versionnés, consolider les notes de développement dans le README et réexporter le journal. Refaire les contrôles du paquet et la recette en jeu avec deux comptes. Ajouter la correspondance avec la stable précédente dans livraison.yml pour chaque nouvelle version.

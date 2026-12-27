@@ -1,6 +1,18 @@
 // Généré depuis le README par .github/journal.py --export.
 export const versions = [
   {
+    "version": "3.0.0",
+    "date": "27 décembre 2026",
+    "paragraphs": [
+      "**Nouveautés** — Le tableau de bord réunit Séance, Chronologie, Dépêches, Échéances et Atlas. Consultez les sources à côté des événements, prévisualisez les envois et vérifiez les rappels concernés avant de faire avancer le temps.",
+      "**Pour le MJ** — Dans les paramètres du module, ouvrez le tableau de bord. Cliquez sur Détacher pour le déplacer sur un deuxième écran, puis sur Rattacher pour revenir dans Foundry. Autorisez les fenêtres contextuelles du site si nécessaire. Dans Séance, la vue joueur récapitule les transmissions enregistrées pour le compte choisi.",
+      "**Pour les joueurs** — Activez l’horloge flottante dans vos paramètres. Déplacez-la ou réduisez-la selon la place disponible. Le module mémorise vos réglages.",
+      "**Corrections** — L’horloge réapparaît dès que Calendaria est prêt. Après chaque transmission, le canal redevient privé et la sélection des destinataires individuels est effacée. Les journaux du calendrier et des dés Polaris 1.2.2 s’affichent à tour de rôle.",
+      "**Migration** — Sauvegardez le monde puis utilisez les flèches de mise à jour dans Modules. Depuis la 2.3.1 ou la RC.1 (2.99.5), gardez le calendrier, les notes et les échéances sans réimportation.",
+      "**Compatibilité** — Foundry VTT 14, Calendaria 1.4.13 minimum et 3DS:ATLAS requis. Interface testée avec Foundry 14.371, Calendaria 1.5.0 et 3DS:ATLAS 1.8.1."
+    ]
+  },
+  {
     "version": "2.3.1",
     "date": "27 décembre 2026",
     "paragraphs": [

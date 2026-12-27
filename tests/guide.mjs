@@ -16,7 +16,7 @@ globalThis.game={modules,user:{isGM:true},settings:{menus,register:()=>{},
   registerMenu:(namespace,key,def)=>menus.set(namespace+"."+key,def)}};
 globalThis.Hooks={on:()=>{},once:(name,f)=>{if(name==="init")f();}};
 globalThis.foundry={utils:{isNewerVersion:(left,right)=>left.localeCompare(right,"en",{numeric:true})>0},
-  applications:{api:{DialogV2:class {
+  applications:{api:{ApplicationV2:class{async render(){opened.push(this.constructor.name);}},DialogV2:class {
     constructor(opts){
       assert.equal(opts.content.tagName,"DIV");assert.equal(opts.content.attributes.length,0);
       this.element=document.createElement("form");
@@ -30,7 +30,8 @@ const {manifestURL}=await import("../guide.mjs");
 assert.equal(manifestURL,manifest.manifest);
 assert(md.includes(manifestURL)&&md.startsWith("# "+manifest.title+" "+manifest.version));
 assert.equal(md.split("https://github.com/sponsors/lbuisson").length-1,2);
-assert.equal(manifest.changelog,manifest.url+"/releases/tag/v"+manifest.version);
+if(manifest.version.startsWith("2.99."))assert(!("changelog" in manifest));
+else assert.equal(manifest.changelog,manifest.url+"/releases/tag/v"+manifest.version);
 const launch=async key=>{
   const menu=menus.get(manifest.id+"."+key);
   assert(menu.restricted&&md.includes(menu.label));

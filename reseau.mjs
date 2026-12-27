@@ -1,5 +1,5 @@
 import {readLedger,record,places,groupAt,bindPlaces,history} from "./registre.mjs";
-import {check,active,api,esc,fmt,months,key,options,confirm,btn,norm,MODULE} from "./core.mjs";
+import {dialogOptions,check,active,api,esc,fmt,months,key,options,confirm,btn,norm,MODULE} from "./core.mjs";
 // La date de diffusion et la date du fait sont deux informations distinctes.
 // Un mois seul ne déclenche jamais une publication automatique.
 const U="Univers · PDF 17", L="Univers · PDF 88", H="Hégémonie · PDF 29";
@@ -130,42 +130,63 @@ export function delivery(panel,run) {
     const prior=readLedger("deliveries");
     const repeated=rows.filter(x=>prior.some(r=>!r.voided&&r.id===x.id&&r.ids.some(id=>x.ids.includes(id)&&!game.users.find(u=>u.id===id)?.isGM)));
     if(repeated.length&&!await confirm("Nouvel envoi volontaire",repeated.length+" sujet(s) déjà transmis à au moins un de ces joueurs. Répéter ?"))return "Annulé.";
-    if(!await confirm("Diffuser · "+to.names,items.map(x=>x.label+" — "+x.text).join(" / ")))return "Envoi annulé.";
+    const preview=await foundry.applications.api.DialogV2.confirm({
+      renderOptions:dialogOptions(),window:{title:mode.value==="secret"?"Aperçu privé du MJ":"Aperçu joueur"},
+      content:`<div style="max-height:52vh;overflow:auto">${card(title,items)}</div><p>Destinataires · <strong>${esc(to.names)}</strong></p>`,
+      yes:{label:"Transmettre"},no:{label:"Annuler",default:true},rejectClose:false
+    });
+    if(!preview)return "Envoi annulé.";
     if(items.some(x=>x.restricted)&&mode.value!=="secret"&&!await confirm("Secret d’Amazonia","Ces fêtes sont réservées au MJ. Confirmer leur révélation ?"))return "Envoi annulé.";
     if(key(date)!==key(check().getCurrentDateTime()))throw Error("Date modifiée. Relisez la sélection.");
+    const verified=mode.value==="group"?audience("private",groupAt(panel)?.ids??[]):audience(mode.value,Array.from(panel.querySelectorAll(".targets :checked"),x=>x.value),$(".country").value);
+    if(JSON.stringify(verified)!==JSON.stringify(to))throw Error("Destinataires modifiés. Vérifiez le nouvel aperçu.");
     if(!await transmit(title,items,to))throw Error("Envoi non confirmé.");
     if(rows.length){
       try{await record("deliveries",all=>all.concat(rows));paint?.();}
       catch(e){throw Error("Message envoyé mais registre non actualisé. "+e.message);}
     }
+    mode.value="secret";mode.onchange();
+    for(const input of panel.querySelectorAll(".targets :checked"))input.checked=false;
     return "Message envoyé · "+to.names;
   };
 }
-export function news({panel,events,run}){
+export function news({panel,events,run,place,zone,changed,drafts=new Map()}){
   const $=s=>panel.querySelector(s);
   panel.innerHTML=`${places()}<div class="pc-row"><select class="wire pc-grow" aria-label="Dépêche"></select>
   <label><input type="checkbox" class="archives"> Inclure le futur pour préparer</label></div>
-  ${permissions()}<div class="pc-card"></div><label>Texte à transmettre<textarea rows="3"></textarea></label>
+  ${permissions()}<div class="pc-card"></div><label>Texte à transmettre<textarea rows="4"></textarea></label>
+  <div class="pc-row"><small class="pc-draft pc-grow"></small>${btn("original","Rétablir le texte")}</div>
   ${destinations(true)}${btn("send","Prévisualiser et transmettre","pc-main")}
   <small>La date indiquée est celle de circulation. Si seul le mois est connu, le MJ choisit le moment. La fiche de contrôle reste privée. Seuls les circuits documentés sont affichés par escale.</small>
   <details class="history"></details><details><summary>Repères MJ sans diffusion automatique</summary>${editorial.map(t=>"<p>"+esc(t)+"</p>").join("")}</details>`;
   const wire=$(".wire"), edit=$("textarea"), send=delivery(panel,run);
-  const local=()=>regional(groupAt(panel)?.zone);
+  const local=()=>regional(panel.dataset.zone);
+  const draftKey=()=>JSON.stringify([panel.dataset.zone,groupAt(panel)?.name,wire.value]);
+  const hint=()=>$(".pc-draft").textContent=drafts.has(draftKey())?"Brouillon privé · conservé jusqu’à la fermeture du tableau":"Texte d’origine";
+  edit.oninput=()=>{drafts.set(draftKey(),edit.value);hint();};
+  $('[data-pc="original"]').onclick=()=>{drafts.delete(draftKey());display();};
   const current=()=>local().find(w=>w.id===wire.value);
   const eligible=w=>active()&&available(w,api().getCurrentDateTime(),$(".unlock").checked);
   function display(){
     const w=current(),e=events.find(e=>e.id===w?.fact);
     $(".pc-card").innerHTML=w?`<header>MJ · ${esc(w.source)}</header>${esc(w.truth)}${e?`<small>Fait · ${esc(e.when)} · ${esc(e.title)}</small>`:""}${eligible(w)?"":"<small>Préparation uniquement · vérifiez la période et confirmez la circulation.</small>"}`:"Aucune dépêche documentée pour cette sélection.";
-    edit.value=w?.text??"";$('[data-pc="send"]').disabled=!w||!eligible(w);
+    edit.disabled=!w;
+    edit.value=w?(drafts.get(draftKey())??w.text):"";
+    hint();$('[data-pc="send"]').disabled=!w||!eligible(w);
   }
   function refresh(){
     const now=active()&&api().getCurrentDateTime();
     wire.innerHTML=options(local().filter(w=>$(".archives").checked||eligible(w)||now&&!w.day&&w.year===now.year&&w.month===now.month).reverse().map(w=>[w.id,period(w)+" · "+w.text.slice(0,55)+"…"]),wire.value);
     display();
   }
-  wire.onchange=display;$(".archives").onchange=refresh;
+  const reset=()=>{
+    $(".unlock").checked=false;
+    $(".audience").value="secret";$(".audience").onchange();
+    for(const x of panel.querySelectorAll(".targets :checked"))x.checked=false;
+  };
+  wire.onchange=()=>{reset();display();};$(".archives").onchange=()=>{reset();refresh();};
   $(".unlock").onchange=display;
-  bindPlaces(panel,run,refresh);
+  bindPlaces(panel,run,refresh,{place,zone,changed});
   $('[data-pc="send"]').onclick=()=>run(()=>{
     const w=current();if(!w||!eligible(w))throw Error("Cette nouvelle ne circule pas encore.");
     return send("Dépêche d’Équinoxe",[{id:w.id,label:period(w),text:edit.value}]);

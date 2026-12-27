@@ -1,0 +1,86 @@
+import {active,api,btn,esc,fmt,key,matchesArea,restrictedFeast,check,confirm,options} from "./core.mjs";
+import {time,remaining,upcoming} from "./agenda.mjs";
+import {crossings,upcomingCycles} from "./cycles.mjs";
+import {readLedger} from "./registre.mjs";
+import {regional,period,card} from "./reseau.mjs";
+import {waters,holiday} from "./milieu.mjs";
+const stamp=d=>`${fmt(d)} · ${time(d)}`;
+function local(events,d,zone){
+  return events.filter(e=>{
+    if(e.optional||restrictedFeast(e)||!matchesArea(e,zone))return false;
+    if(e.annual)return key(holiday(e,d.year)??{})===key(d);
+    return e.date&&key(e.date)<=key(d)&&key(d)<=key(e.endDate??e.date);
+  });
+}
+function changes(events,zone,t,delta,a){
+  const before=a.timestampToDate(t),after=a.timestampToDate(t+delta);
+  const old=local(events,before,zone),next=local(events,after,zone);
+  const lines=[
+    ...old.filter(x=>!next.includes(x)).map(e=>"Fin de période · "+e.title),
+    ...next.filter(x=>!old.includes(x)).map(e=>"Début · "+e.title),
+    ...regional(zone).filter(w=>w.day&&key(before)<key(w)&&key(w)<=key(after)).map(w=>"Dépêche à relire · "+w.text),
+    ...upcoming(a).filter(x=>x.at>t&&x.at<=t+delta).map(x=>stamp(x.target)+" · "+x.title)
+  ];
+  for(const c of readLedger("cycles")){
+    const hit=crossings(c,t,t+delta,a);
+    if(hit)lines.push(`${stamp(hit.when)} · ${c.name}${hit.count>1?" · "+hit.count+" occurrences":""}`);
+  }
+  return {after,lines};
+}
+let advancing=false;
+async function advance(events,zone,delta){
+  if(advancing||![3600,86400].includes(delta))return "Avance déjà en cours ou durée invalide.";
+  advancing=true;
+  try{
+    const a=check(),now=()=>game.time?.worldTime??a.dateToTimestamp(a.getCurrentDateTime()),t=now();
+    const {after,lines}=changes(events,zone,t,delta,a);
+    const message=[`Toute la table passera au ${stamp(after)}.`, `Événements · ${zone||"Toutes les zones"}. Rappels du monde entier.`,
+      ...(lines.length?lines:["Aucun changement daté ni rappel identifié."]),"Les nouvelles du mois restent à l’appréciation du MJ."].join("\n");
+    if(!await confirm("Avancer de "+delta/3600+" h ?",message))return "Avance annulée.";
+    if(check()!==a||now()!==t)throw Error("L’heure a changé. Vérifiez à nouveau les échéances.");
+    const result=await a.advanceTime(delta);
+    if(result===t&&now()===t)throw Error("Temps inchangé. Vérifiez les permissions de Calendaria.");
+    return "Avance transmise à Calendaria.";
+  }finally{advancing=false;}
+}
+function dashboard({panel,events,zone,place,open}){
+  if(!active()){
+    panel.innerHTML=`<div class="pc-tile"><h2>Configurer l’Alliance Azure</h2>Ouvrez Chronologie pour ajouter le calendrier, puis activez-le dans Calendaria. ${btn("setup","Chronologie","pc-main")}</div>`;
+    panel.querySelector("button").onclick=()=>open(1);
+    return;
+  }
+  const d=api().getCurrentDateTime(),current=local(events,d,zone);
+  const news=regional(zone).filter(w=>w.year===d.year&&w.month===d.month&&(!w.day||w.day<=d.day));
+  const pending=[...upcoming(),...upcomingCycles()].filter(e=>e.delta>=0).sort((a,b)=>a.at-b.at);
+  const nav=waters.filter(w=>w.nation===zone);
+  const e=current[0];
+  const more=(list,render,empty)=>list.length?list.slice(0,3).map(render).join(""):`<p>${empty}</p>`;
+  panel.innerHTML=`<div class="pc-grid">
+    <article class="pc-tile pc-hero"><small>${esc(zone||"Toutes les zones")} · ${fmt(d)}</small>
+      <h2>${esc(e?.title||"Aucun événement daté en cours")}</h2>
+      ${e?`<p>${esc(e.summary)}</p><small>${esc(e.source)}${e.endDate?" · Jusqu’au "+fmt(e.endDate):""}</small>`:"<p>Consultez les repères du mois et les usages locaux dans l’Atlas.</p>"}
+      ${current.slice(1).map(x=>`<details><summary>${esc(x.title)}</summary>${esc(x.summary)}<small>${esc(x.source)}</small></details>`).join("")}
+      ${btn("facts","Consulter la chronologie","pc-main")}</article>
+    <article class="pc-tile"><h3>Prochains rappels · MJ</h3>${more(pending,x=>`<p><b>${esc(x.title)}</b><small>${stamp(x.target)} · ${remaining(x.delta)}</small></p>`,"Aucun rappel à venir.")}
+      ${btn("plans","Gérer les échéances")}</article>
+    <article class="pc-tile"><h3>Dépêches du mois · ${news.length}</h3>
+      ${more(news,w=>`<button type="button" class="pc-brief" data-wire="${esc(w.id)}">${esc(w.text)}<small>${esc(period(w))}${w.day?"":" · Diffusion à confirmer"}</small></button>`,"Aucune nouvelle documentée pour cette sélection.")}
+      ${btn("wires","Toutes les dépêches")}</article>
+    <article class="pc-tile"><h3>Navigation</h3>
+      ${more(nav,w=>`<details><summary>${esc(w.title)}</summary>${esc(w.text)}<small>Conseil MJ · ${esc(w.mj)} · ${esc(w.source)}</small></details>`,zone?"Aucune fiche pour cette zone.":"Sélectionnez une zone pour consulter ses courants.")}
+      ${btn("atlas","Ouvrir l’Atlas")}</article></div>
+    <details class="pc-received"><summary>Vue joueur · textes transmis</summary>
+      <select aria-label="Compte joueur">${options([["","Choisir un joueur"],...Array.from(game.users).filter(u=>!u.isGM).map(u=>[u.id,u.name])])}</select>
+      <small>Reconstitution à partir des envois enregistrés${place?" pour cette escale":""}. Le registre ne reflète pas les suppressions dans le chat.</small>
+      <div class="pc-sent"></div></details>`;
+  const viewer=panel.querySelector(".pc-received select");
+  viewer.onchange=()=>{
+    const rows=readLedger("deliveries").filter(r=>!r.voided&&r.ids.includes(viewer.value)&&(!place||r.place===place));
+    panel.querySelector(".pc-sent").innerHTML=viewer.value?(rows.map(r=>card(fmt(r.date),[r])).join("")||"Aucun texte transmis à ce joueur."):"";
+  };
+  for(const [id,index] of [["facts",1],["wires",2],["plans",3],["atlas",4]]){
+    panel.querySelector(`[data-pc="${id}"]`).onclick=()=>open(index);
+  }
+  for(const el of panel.querySelectorAll("[data-wire]"))el.onclick=()=>open(2,el.dataset.wire);
+}
+export {changes,advance,dashboard};

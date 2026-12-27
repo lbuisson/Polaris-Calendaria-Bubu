@@ -90,15 +90,16 @@ function briefing(zone,d){
     (deadlines?"<strong>Prochaines échéances du monde</strong><ul>"+deadlines+"</ul>":"")+
     "<small>Ce résumé privé ne fait pas partie des fiches transmises.</small>";
 }
-export function localEvents({panel,events,run}){
-  const $=s=>panel.querySelector(s), nations=[...new Set(waters.map(w=>w.nation))];
-  panel.innerHTML=`<div class="pc-row"><select class="zone" aria-label="Nation">${options([["","Six nations"],...nations.map(n=>[n,n])])}</select>
+export function localEvents({panel,events,run,zone:area=""}){
+  const $=s=>panel.querySelector(s), nations=[...new Set([...waters.map(w=>w.nation),...(area?[area]:[])])];
+  panel.innerHTML=`<div class="pc-row"><select class="zone" aria-label="Nation">${options([["","Toutes les zones"],...nations.map(n=>[n,n])])}</select>
    <select class="kind" aria-label="Thème">${options([["today","En cours dans la partie"],["days","Fêtes et usages"],["sea","Navigation"]])}</select>
    <input type="number" min="0" placeholder="Prof. m" title="Profondeur en mètres, 0 pour la surface" hidden>
    ${btn("draw","Tirer une fiche")}${reveal()}</div>
    <small>Le tirage propose une fiche au MJ. Il ne déclenche aucun incident et ne représente aucune probabilité du jeu.</small>
    <details class="briefing"></details><div class="pc-scroll"></div>${destinations()}${btn("share","Prévisualiser la fiche choisie","pc-main")}`;
   const list=$(".pc-scroll"),share=delivery(panel),depth=$("input[type=number]"),kind=$(".kind");
+  $(".zone").value=area;
   let items=[];
   function render(){
     list.innerHTML=items.map((e,i)=>`<label class="pc-line"><input type="radio" name="fiche" value="${i}"><span><small>${esc(e.source)} · ${esc(e.when||e.nation)}</small><strong>${esc(e.title)}</strong>${esc(e.text)}<small>${esc(e.mj||"")}</small></span></label>`).join("")||"Aucune fiche pour cette sélection.";

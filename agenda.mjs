@@ -68,7 +68,8 @@ export function agenda({panel,run}){
   }
   function draw(){
     const items=upcoming().filter(e=>!$(".filter").checked||[e.subject,e.port].includes($(".subject").value)),list=$(".pc-scroll");
-    list.innerHTML=items.map((e,i)=>`<div class="pc-line"><span class="pc-grow"><small>${fmt(e.target)} · ${time(e.target)} · ${remaining(e.delta)}</small>
+    items.sort((x,y)=>Number(x.delta<0)-Number(y.delta<0)||(x.delta<0?y.at-x.at:x.at-y.at));
+    list.innerHTML=items.map((e,i)=>`<div class="pc-line ${e.delta<0?"pc-past":e.delta<3600?"pc-soon":""}"><span class="pc-grow"><small>${fmt(e.target)} · ${time(e.target)} · ${remaining(e.delta)}</small>
       <strong>${esc(e.title)}</strong>${e.age==null?"":"Âge actuel · "+e.age+" ans"} </span>${btn("open"+i,"Note")}</div>`).join("")||"Aucune échéance enregistrée par le module.";
     items.forEach((e,i)=>{list.querySelector(`[data-pc="open${i}"]`).onclick=()=>run(()=>check().openNote(e.id).then(()=>"Note ouverte."));});
   }
@@ -114,6 +115,7 @@ export function agenda({panel,run}){
     await page.setFlag(MODULE,"plan",{subject:subjectId,port:port?.[0]??"",kind:kind(),annual:annual(),birth:kind()==="Anniversaire"?d:null});
     draw();return "Note créée. Les modifications se font dans Calendaria.";
   });
-  bindCycles({panel,run,read,valid,subject});
+  const cycles=bindCycles({panel,run,read,valid,subject});
   refresh();
+  return ()=>{draw();cycles();};
 }

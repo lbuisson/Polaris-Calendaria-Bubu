@@ -24,10 +24,14 @@ def notes(md, module):
     tag = "v" + v
     check(module["id"] == "polaris-calendaria", "Identifiant du module modifié")
     check(module["manifest"] == URL + "/releases/latest/download/module.json", "Manifeste instable")
-    check(module["changelog"] == URL + "/releases/tag/" + tag, "Lien changelog incorrect")
-    check(module["download"] == f"{URL}/releases/download/{tag}/polaris-calendaria-{v}.zip",
+    if v.startswith("2.99."):
+        check("download" not in module and "changelog" not in module, "Préversion locale uniquement")
+        check(md.startswith(f"# {module['title']} {v}\n"), "Version de test incohérente")
+    else:
+        check(module["changelog"] == URL + "/releases/tag/" + tag, "Lien changelog incorrect")
+        check(module["download"] == f"{URL}/releases/download/{tag}/polaris-calendaria-{v}.zip",
           "Adresse du ZIP incorrecte")
-    check(md.startswith(f"# {module['title']} {v}\n") and module["changelog"] in md,
+        check(md.startswith(f"# {module['title']} {v}\n") and module["changelog"] in md,
           "Mettre à jour la version et le lien des notes dans le README")
     journal = md.split("\n## Journal des modifications\n", 1)[1].split("\n## ", 1)[0]
     entries = re.split(r"(?m)^### ", journal)[1:]
@@ -82,6 +86,7 @@ def api(path, body=None):
 
 
 def sync(module, entry, raw):
+    check(not module["version"].startswith("2.99."), "Préversion locale, synchronisation interdite")
     tag = "v" + module["version"]
     check(os.environ["GITHUB_REPOSITORY"] == REPO, "Dépôt inattendu")
     event = os.environ["GITHUB_EVENT_NAME"]

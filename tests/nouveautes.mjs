@@ -9,8 +9,10 @@ globalThis.document=dom.window.document;
 const m=JSON.parse(readFileSync("module.json","utf8")),installed={...m,active:true};
 const handlers=new Map(),menus=new Map(),settings=new Map(),values=new Map(),windows=[];
 let fail=false;
-class DialogMock {
+const queue=Symbol.for("polaris.bubu.journaux.v1");
+class DialogMock extends EventTarget {
   constructor(opts){
+    super();
     assert.equal(opts.content.tagName,"DIV");
     assert.equal(opts.content.attributes.length,0);
     this.options=opts;
@@ -20,9 +22,10 @@ class DialogMock {
     if(fail)return;
     this.rendered=true;
     windows.push(this.options.content);
+    queueMicrotask(()=>this.dispatchEvent(new Event("close")));
   }
 }
-globalThis.foundry={applications:{api:{DialogV2:DialogMock}},utils:{
+globalThis.foundry={applications:{api:{ApplicationV2:class{},DialogV2:DialogMock}},utils:{
   isNewerVersion:(a,b)=>a.localeCompare(b,"en",{numeric:true})>0
 }};
 globalThis.game={user:{id:"mj1",isGM:true},modules:new Map([[m.id,installed]]),settings:{
@@ -32,9 +35,10 @@ globalThis.game={user:{id:"mj1",isGM:true},modules:new Map([[m.id,installed]]),s
   set:async(ns,k,v)=>values.set(game.user.id+"."+k,v)
 }};
 globalThis.Hooks={on:()=>{},once:(name,cb)=>handlers.set(name,[...(handlers.get(name)??[]),cb])};
-globalThis.ui={notifications:{warn:message=>assert.fail(message)}};
+const warnings=[];
+globalThis.ui={notifications:{warn:message=>warnings.push(message)}};
 await import("../polaris.mjs");
-const fire=async key=>{for(const cb of handlers.get(key))await cb()};
+const fire=async key=>{for(const cb of handlers.get(key))await cb();await globalThis[queue]};
 await fire("init");
 assert.equal(windows.length,0);
 assert.equal(settings.get("journalVu").scope,"user");
@@ -45,8 +49,9 @@ await fire("ready");
 assert.equal(windows.length,1);
 const page=windows[0];
 assert(page.querySelector("details[open]").textContent.includes(m.version));
-assert([...page.querySelectorAll("details[open]")].some(d=>d.textContent.includes("Douze modèles")));
-assert.equal(page.querySelector("a").href,m.changelog);
+assert.equal(page.querySelectorAll("details[open]").length,1);
+assert(page.textContent.includes("Douze modèles"));
+assert.equal(page.querySelector("a")?.href,m.changelog);
 assert.equal(values.get("mj1.journalVu"),m.version);
 await fire("ready");
 assert.equal(windows.length,1);
@@ -65,6 +70,33 @@ values.set("mj2.journalVu","99.0.0");await fire("ready");
 assert.equal(windows.length,4);
 installed.active=false;values.clear();await fire("ready");assert.equal(windows.length,4);
 installed.active=true;
+assert.equal(warnings.length,1);
+const {checkHistory,showNews}=await import("../nouveautes.mjs");
+for(const invalid of [[],[versions[0],versions[0]],versions.slice(1)])assert.throws(()=>checkHistory(m.version,invalid));
+assert.throws(()=>checkHistory("0.0.0"));
+for(const previous of ["2.3.1","2.99.5"]){
+  const before=windows.length;
+  values.set("mj2.journalVu",previous);
+  await fire("ready");await fire("ready");
+  assert.equal(windows.length,before+1);
+  assert.equal(values.get("mj2.journalVu"),m.version);
+  assert.equal(windows.at(-1).querySelectorAll("details[open]").length,1);
+  assert.equal(windows.at(-1).querySelector("a").href,m.changelog);
+}
+let release;
+globalThis[queue]=new Promise(resolve=>{release=resolve});
+const other=Object.assign(new EventTarget(),{rendered:true,title:"Polaris · Journal des modifications"});
+foundry.applications.instances=new Map([["legacy",other]]);
+values.set("mj2.journalVu","2.3.1");
+const before=windows.length;
+showNews();
+await new Promise(r=>setImmediate(r));assert.equal(windows.length,before);
+release();await new Promise(r=>setImmediate(r));assert.equal(windows.length,before);
+other.dispatchEvent(new Event("close"));
+await globalThis[queue];
+assert.equal(windows.length,before+1);
+assert.equal(warnings.length,1);
+console.log("OK · passage depuis la stable et la RC, historique, file partagée et ancien journal");
 // Facultatif. Exécuter le rendu réel de DialogV2 avec les primitives de fenêtre simulées.
 if(process.env.FOUNDRY){
   const source=readFileSync(process.env.FOUNDRY+"/client/applications/api/dialog.mjs","utf8")

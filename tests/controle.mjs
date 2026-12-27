@@ -11,7 +11,8 @@ assert.equal(manifest.url, "https://github.com/lbuisson/Polaris-Calendaria-Bubu"
 assert.equal(cal.id, "custom-polaris");
 assert.equal(cal.metadata.id, cal.id);
 assert.equal(manifest.manifest, manifest.url + "/releases/latest/download/module.json");
-assert.equal(manifest.download, manifest.url + "/releases/download/v" + manifest.version + "/" + manifest.id + "-" + manifest.version + ".zip");
+if(manifest.version.startsWith("2.99."))assert(!("download" in manifest));
+else assert.equal(manifest.download, manifest.url + "/releases/download/v" + manifest.version + "/" + manifest.id + "-" + manifest.version + ".zip");
 assert.equal(cal.years.yearZero, 0);
 assert.equal(Object.keys(cal.days.values).length, 7);
 const months = Object.values(cal.months.values);
@@ -51,7 +52,7 @@ const mock={
 // Run only in a dedicated Node process. The Foundry globals below are test doubles.
 const saved = Object.getOwnPropertyDescriptors(globalThis);
 const mocks = {
- foundry:{applications:{api:{DialogV2:class{}}}},
+ foundry:{applications:{api:{ApplicationV2:class{},DialogV2:class{}}}},
  Hooks:{once:(name,cb)=>{if(name==="init")cb();},on:()=>{}},
  game:{user:{isGM:true},settings:{register:()=>{},registerMenu:(id,k,opts)=>{assert.equal(id,manifest.id); menu=opts;}}},
  CALENDARIA:mock,

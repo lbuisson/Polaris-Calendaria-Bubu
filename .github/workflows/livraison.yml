@@ -59,6 +59,7 @@ jobs:
             2.2.0) previous=v2.1.0 ;;
             2.3.0) previous=v2.2.0 ;;
             2.3.1) previous=v2.3.0 ;;
+            3.0.0) previous=v2.3.1 ;;
             *) echo "Version hors du lot de publications"; exit 0 ;;
           esac
           latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
@@ -72,6 +73,15 @@ jobs:
           gh release download "v$v" -D "$out/controle"
           cmp module.json "$out/controle/module.json"
           cmp "$out/$zip" "$out/controle/$zip"
+          for file in module.json "$zip"; do
+            expected="sha256:$(sha256sum "$out/$file" | cut -d ' ' -f1)"
+            actual=$(gh release view "v$v" --json assets | jq -er --arg name "$file" '.assets[] | select(.name==$name) | .digest')
+            test "$expected" = "$actual"
+            echo "$file $actual"
+          done
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
           gh release edit "v$v" --draft=false --latest
           python3 -B .github/journal.py --sync
+          python3 -B .github/journal.py --sync
+          gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '{tag_name,html_url,assets:[.assets[]|{name,digest,browser_download_url,download_count}]}'
 

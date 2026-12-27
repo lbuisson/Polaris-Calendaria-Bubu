@@ -2,6 +2,17 @@ import {MODULE,esc} from "./core.mjs";
 import {versions} from "./historique.mjs";
 
 const seenKey="journalVu";
+const appId="polaris-calendaria-journal";
+const queue=Symbol.for("polaris.bubu.journaux.v1");
+const eligible=()=>game.user?.isGM&&game.modules?.get(MODULE)?.active;
+const newer=(a,b)=>foundry.utils.isNewerVersion(a,b);
+
+export function checkHistory(version,history=versions){
+  if(!history?.length||history[0].version!==version||
+     history.some((entry,i)=>!entry.paragraphs?.length||!entry.paragraphs.every(t=>t.trim())||
+       (i>0&&!newer(history[i-1].version,entry.version))))
+    throw Error("Rechargez la page pour actualiser les notes de version.");
+}
 const {DialogV2}=foundry.applications.api;
 
 function paragraph(text) {
@@ -12,12 +23,14 @@ function paragraph(text) {
 
 export class ReleaseNotes extends DialogV2 {
   constructor() {
+    if(!eligible())throw Error("Journal réservé au MJ.");
     const installed=game.modules.get(MODULE);
+    checkHistory(installed.version);
+    const link="https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v"+installed.version;
     const content=document.createElement("div");
     const previous=game.settings.get(MODULE,seenKey);
     const entries=versions.map((entry,i)=>{
-      const open=i===0||(!previous&&entry.version==="2.3.0")||
-        (previous&&foundry.utils.isNewerVersion(entry.version,previous));
+      const open=i===0||(previous&&newer(entry.version,previous));
       return `<details${open?" open":""}>
         <summary><strong>Version ${esc(entry.version)}</strong> · ${esc(entry.date)}</summary>
         ${entry.paragraphs.map(paragraph).join("")}</details>`;
@@ -25,9 +38,9 @@ export class ReleaseNotes extends DialogV2 {
     content.innerHTML=`<section class="pc-app pc-notes">
       <header>Polaris-Calendaria-Bubu <strong>${esc(installed.version)}</strong></header>
       <div class="pc-panel" tabindex="0" aria-label="Historique des versions">${entries.join("")}</div>
-      <a href="${esc(installed.changelog)}" target="_blank" rel="noopener noreferrer">Notes de version sur GitHub ↗</a>
+      ${installed.changelog===link?`<a href="${esc(installed.changelog)}" target="_blank" rel="noopener noreferrer">Notes de version sur GitHub ↗</a>`:"<small>Version de développement · journal local</small>"}
     </section>`;
-    super({window:{title:"Polaris-Calendaria-Bubu · Journal des modifications",resizable:true},
+    super({id:appId,window:{title:"Polaris-Calendaria-Bubu · Journal des modifications",resizable:true},
       position:{width:670},content,modal:false,buttons:[{action:"dismiss",label:"Fermer",default:true}]});
   }
 }
@@ -40,18 +53,38 @@ export function registerNews(){
   });
 }
 
-export async function showNews(){
-  const installed=game.modules?.get(MODULE);
-  if(!game.user?.isGM||!installed?.active)return;
-  try {
-    const previous=game.settings.get(MODULE,seenKey);
-    if(previous&&!foundry.utils.isNewerVersion(installed.version,previous))return;
-    if(installed.version!==versions[0].version)throw Error("Rechargez la page pour actualiser les notes de version.");
-    const app=new ReleaseNotes();
-    await app.render({force:true});
-    if(app.rendered)await game.settings.set(MODULE,seenKey,installed.version);
-  }catch(error){
-    console.warn(MODULE,"Journal des modifications",error);
-    ui.notifications.warn("Polaris-Calendaria-Bubu · Vérifiez le journal dans les paramètres du module. Il sera proposé à nouveau au prochain lancement.");
+function report(error){
+  console.warn(MODULE,"Journal des modifications",error);
+  ui.notifications.warn("Polaris-Calendaria-Bubu · Vérifiez le journal dans les paramètres du module. Il sera proposé à nouveau au prochain lancement.");
+}
+
+const closed=app=>new Promise(resolve=>app.addEventListener("close",()=>resolve(),{once:true}));
+const seen=()=>game.settings.get(MODULE,seenKey);
+async function display(){
+  const version=game.modules.get(MODULE)?.version;
+  const pending=()=>eligible()&&(!seen()||newer(version,seen()));
+  if(!pending())return;
+  const instances=foundry.applications.instances;
+  // Une ancienne version peut avoir ouvert son journal sans utiliser la file.
+  for(const other of instances?.values()??[]){
+    if(other.rendered&&other.id!==appId&&/Polaris.*Journal des modifications/i.test(other.title))
+      await closed(other);
   }
+  if(!pending())return;
+  checkHistory(version);
+  const existing=instances?.get(appId);
+  const app=existing??new ReleaseNotes();
+  const end=closed(app);
+  if(!existing)await app.render({force:true});
+  if(!app.rendered)throw Error("Fenêtre non affichée.");
+  try {
+    if(pending())await game.settings.set(MODULE,seenKey,version);
+  }catch(error){report(error);}
+  await end;
+}
+
+// Les autres fonctions de la partie démarrent sans attendre la fermeture du journal.
+export function showNews(){
+  if(!eligible())return;
+  globalThis[queue]=Promise.resolve(globalThis[queue]).catch(report).then(display).catch(report);
 }

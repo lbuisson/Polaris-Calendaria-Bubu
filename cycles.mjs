@@ -131,5 +131,5 @@ export function bindCycles({panel,run,read,valid,subject}){
     });
     draw();return "Rappel MJ activé.";
   });
-  info();draw();
+  info();draw();return draw;
 }

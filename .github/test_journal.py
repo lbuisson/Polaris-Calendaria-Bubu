@@ -18,6 +18,13 @@ class Journal(unittest.TestCase):
         self.assertIn("Douze modèles", packaged)
         self.assertNotIn("Github-Stats-Bubu/main/badges", packaged)
 
+    def test_historique(self):
+        heading = "### " + self.m["version"] + " · "
+        for invalid in [self.md.replace(heading, "### 0.0.0 · ", 1),
+                        self.md.replace(heading, heading+"27 décembre 2026\n\nDoublon\n\n"+heading, 1)]:
+            with self.assertRaises(ValueError):
+                journal.notes(invalid, self.m)
+
     def test_conservation(self):
         instructions = "## Installation\n\nConserver ces instructions.\n\n## Crédits\n"
         once = journal.merge(instructions, self.entry)
@@ -38,6 +45,12 @@ class Journal(unittest.TestCase):
 
     @patch.dict("os.environ", GITHUB_REPOSITORY=journal.REPO, GITHUB_EVENT_NAME="workflow_dispatch")
     def test_aucune_ecriture_sur_manifeste_incorrect(self):
+        if self.m["version"].startswith("2.99."):
+            with patch.object(journal,"api") as request:
+                with self.assertRaises(ValueError):
+                    journal.sync(self.m,self.entry,self.raw)
+                request.assert_not_called()
+            self.m.update(version="3.0.0",changelog=journal.URL+"/releases/tag/v3.0.0",download=journal.URL+"/releases/download/v3.0.0/polaris-calendaria-3.0.0.zip")
         release = dict(id=1, tag_name="v"+self.m["version"], html_url=self.m["changelog"],
                        draft=False, prerelease=False, body="Notes",
                        assets=[dict(name="module.json", state="uploaded", digest="incorrect")])
