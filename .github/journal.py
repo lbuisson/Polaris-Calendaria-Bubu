@@ -44,6 +44,20 @@ def notes(md, module):
     return f"## {heading}\n\n{text.strip()}\n\n[Historique complet]({URL}#journal-des-modifications)"
 
 
+def embedded(md, module):
+    """Le texte affiché en jeu et le journal GitHub ont la même source."""
+    notes(md, module)
+    section = md.split("\n## Journal des modifications\n", 1)[1].split("\n## ", 1)[0]
+    entries = []
+    for block in re.split(r"(?m)^### ", section)[1:]:
+        heading, body = block.strip().split("\n", 1)
+        version, date = heading.split(" · ", 1)
+        check(re.fullmatch(r"\d+\.\d+\.\d+", version) and body.strip(), "Entrée du journal invalide")
+        entries.append(dict(version=version, date=date, paragraphs=body.strip().split("\n\n")))
+    return ("// Généré depuis le README par .github/journal.py --export.\n"
+            "export const versions = " + json.dumps(entries, ensure_ascii=False, indent=2) + ";\n")
+
+
 def merge(existing, entry):
     old = (existing or "").replace("\r\n", "\n")
     block = f"{START}\n{entry}\n{END}"
@@ -100,6 +114,8 @@ if __name__ == "__main__":
     raw = Path("module.json").read_bytes()
     module = json.loads(raw)
     entry = notes(Path("README.md").read_text(encoding="utf-8"), module)
+    if sys.argv[1:] == ["--export"]:
+        Path("historique.mjs").write_text(embedded(Path("README.md").read_text(encoding="utf-8"), module), encoding="utf-8")
     print(entry)
     if sys.argv[1:] == ["--sync"]:
         sync(module, entry, raw)

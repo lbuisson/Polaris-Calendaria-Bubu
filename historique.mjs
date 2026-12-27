@@ -1,0 +1,125 @@
+// Généré depuis le README par .github/journal.py --export.
+export const versions = [
+  {
+    "version": "2.3.1",
+    "date": "27 décembre 2026",
+    "paragraphs": [
+      "**Corrections** — Le journal s’ouvre au lancement du monde pour chaque MJ, une fois par version. La première ouverture présente aussi les nouveautés de la 2.3.0.",
+      "**Pour le MJ** — Retrouvez la fenêtre dans **Paramètres de la partie → Polaris-Calendaria-Bubu → Journal des modifications**. Les notes sont incluses dans le module et restent lisibles hors ligne.",
+      "**Migration** — Depuis la 2.3.0, aucune réimportation. Vos notes, vos rappels et votre registre sont conservés.",
+      "**Compatibilité** — Foundry VTT 14, Calendaria 1.4.13 minimum et 3DS:ATLAS. Manifeste de mise à jour inchangé."
+    ]
+  },
+  {
+    "version": "2.3.0",
+    "date": "27 décembre 2026",
+    "paragraphs": [
+      "**Nouveautés** — Douze modèles de rappels privés couvrent les relèves, les accès, les soins, les équipements, les échéances administratives et deux situations de scénario. Les sauts de temps regroupent les occurrences. Les rappels peuvent être terminés et les cycles mis en pause.",
+      "**Améliorations** — 31 fêtes gagnent un usage documenté. La préparation MJ réunit nouvelles du mois et prochaines échéances. La vue locale distingue la réouverture d’Oursa de la révolte. Les deux guides Foundry donnent accès au journal de la version installée.",
+      "**Pour le MJ** — Dans Échéances, ouvrez Modèles des ouvrages, choisissez le sujet et le départ, puis confirmez. Les alertes utilisent le temps du monde et restent réservées aux MJ.",
+      "**Migration** — Depuis la 2.0.0 ou une version 2.x ultérieure, conservez vos notes et vos échéances. Aucun nouvel import requis. Les rappels sont facultatifs. Gardez le registre créé en 2.2.0.",
+      "**Compatibilité** — Foundry VTT 14, Calendaria 1.4.13 minimum et 3DS:ATLAS. Moteur de Calendaria 1.5.0 contrôlé. Manifeste stable inchangé."
+    ]
+  },
+  {
+    "version": "2.2.0",
+    "date": "27 décembre 2026",
+    "paragraphs": [
+      "**Nouveautés** — 45 dépêches au total. Treize sujets du circuit de la Ligue, une rumeur polarienne et deux versions de l’explosion d’Azuria rejoignent le catalogue. Groupes, escales, circulation régionale et historique des envois sont disponibles dans Dépêches et Gazette.",
+      "**Pour le MJ** — Enregistrez le nom, la zone et les membres d’une escale. Vérifiez le canal et les destinataires dans l’aperçu. Le choix Origine reste indépendant de l’escale.",
+      "**Migration** — Depuis la 2.0.0 ou une version 2.x ultérieure, conservez vos notes et vos échéances. Aucun nouvel import requis. Le registre privé est créé à la première utilisation.",
+      "**Compatibilité** — Foundry VTT 14, Calendaria 1.4.13 minimum et 3DS:ATLAS. Moteur de Calendaria 1.5.0 contrôlé. Manifeste stable inchangé."
+    ]
+  },
+  {
+    "version": "2.1.0",
+    "date": "27 décembre 2026",
+    "paragraphs": [
+      "**Corrections** — Les filtres appliquent les bornes des fêtes et distinguent mieux le lieu de la source. Les nouvelles mensuelles attendent le choix du MJ. Les fêtes secrètes d’Amazonia sont masquées dans les sélections partageables.",
+      "**Nouveautés** — Klan et Béring rejoignent la chronologie. La vue locale présente le contexte du mois, dont la réouverture d’Oursa.",
+      "**Pour le MJ** — Dans Fêtes et navigation, choisissez En cours dans la partie. Utilisez les cases de confirmation pour autoriser une révélation.",
+      "**Migration** — Depuis la 2.0.0 ou une version 2.x ultérieure, conservez vos notes et vos échéances. Aucun nouvel import requis.",
+      "**Compatibilité** — Foundry VTT 14, Calendaria 1.4.13 minimum et 3DS:ATLAS. Moteur de Calendaria 1.5.0 contrôlé. Manifeste stable inchangé."
+    ]
+  },
+  {
+    "version": "2.0.1",
+    "date": "26 décembre 2026",
+    "paragraphs": [
+      "**Nouveautés** — Deux guides sont disponibles pour le MJ dans **Roue dentée → Paramètres de la partie → Polaris-Calendaria-Bubu**. Ils affichent les versions installées, l’état du calendrier et la date lorsqu’il est actif.",
+      "**Pour le MJ** — Choisissez **Première installation** ou **Mise à jour**. Depuis le guide, accédez directement à la chronologie ou aux paramètres de Calendaria. Le bouton **Vérifier à nouveau** actualise le diagnostic sans modifier vos notes.",
+      "**Migration** — Depuis la 2.0.0, gardez le calendrier, les notes et les échéances. Aucun nouvel import n’est nécessaire. Depuis la 1.0.x, prévisualisez **Compléter les périodes 1.0.x** pour ajouter les dates de fin aux cinq périodes concernées.",
+      "**Compatibilité** — Foundry VTT 14, Calendaria 1.4.13 minimum et sa dépendance 3DS:ATLAS. Les identifiants du module et du calendrier restent inchangés."
+    ]
+  },
+  {
+    "version": "2.0.0",
+    "date": "26 décembre 2026",
+    "paragraphs": [
+      "- Le MJ peut associer les échéances aux fiches des personnages, aux véhicules et aux ponts de station.\n- Les périodes historiques couvrent les jours de début et de fin. La chronologie distingue 107 journées et 5 périodes parmi les 112 entrées datées."
+    ]
+  },
+  {
+    "version": "1.5.0",
+    "date": "26 décembre 2026",
+    "paragraphs": [
+      "- Préparation d’une gazette avec les rubriques choisies par le MJ et ajout d’une horloge synchronisée avec Calendaria."
+    ]
+  },
+  {
+    "version": "1.4.0",
+    "date": "26 décembre 2026",
+    "paragraphs": [
+      "- Planification des échéances et des anniversaires dans Calendaria."
+    ]
+  },
+  {
+    "version": "1.3.0",
+    "date": "26 décembre 2026",
+    "paragraphs": [
+      "- Consultation des fêtes de six nations et des conditions marines documentées dans les ouvrages de Polaris."
+    ]
+  },
+  {
+    "version": "1.2.0",
+    "date": "26 décembre 2026",
+    "paragraphs": [
+      "- Les dépêches distinguent la date du fait, sa diffusion et les destinataires choisis par le MJ."
+    ]
+  },
+  {
+    "version": "1.1.0",
+    "date": "26 décembre 2026",
+    "paragraphs": [
+      "- Prise en charge des périodes historiques et des imports sélectifs. Les notes modifiées sont protégées."
+    ]
+  },
+  {
+    "version": "1.0.1",
+    "date": "26 décembre 2026",
+    "paragraphs": [
+      "- Le module prend le nom **Polaris-Calendaria-Bubu**. Les archives installables sont distribuées avec les publications GitHub."
+    ]
+  },
+  {
+    "version": "1.0.0",
+    "date": "22 décembre 2026",
+    "paragraphs": [
+      "- Première version stable. Le MJ peut rechercher parmi 391 entrées et importer séparément les dates historiques et les fêtes annuelles."
+    ]
+  },
+  {
+    "version": "0.3.0",
+    "date": "20 décembre 2026",
+    "paragraphs": [
+      "- Extension de la chronologie aux suppléments avec 112 dates précises et 58 fêtes nationales."
+    ]
+  },
+  {
+    "version": "0.2.0",
+    "date": "20 décembre 2026",
+    "paragraphs": [
+      "- Le calendrier propose 102 repères chronologiques et six notes historiques."
+    ]
+  }
+];

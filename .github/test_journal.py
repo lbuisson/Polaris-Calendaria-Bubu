@@ -12,6 +12,12 @@ class Journal(unittest.TestCase):
         self.m = json.loads(self.raw)
         self.entry = journal.notes(self.md, self.m)
 
+    def test_embedded(self):
+        packaged = Path("historique.mjs").read_text(encoding="utf-8")
+        self.assertEqual(journal.embedded(self.md, self.m), packaged)
+        self.assertIn("Douze modèles", packaged)
+        self.assertNotIn("Github-Stats-Bubu/main/badges", packaged)
+
     def test_conservation(self):
         instructions = "## Installation\n\nConserver ces instructions.\n\n## Crédits\n"
         once = journal.merge(instructions, self.entry)

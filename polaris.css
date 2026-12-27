@@ -49,3 +49,11 @@
 .pc-app summary{cursor:pointer;color:var(--ice)}
 .pc-app .members label{display:inline-block;margin:4px 10px 4px 0}
 .pc-app .history .pc-scroll{max-height:24vh}
+.pc-notes header{display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:bold;margin:0 2px 8px}
+.pc-notes header strong{color:var(--ice);font-size:15px}
+.pc-notes .pc-panel{max-height:min(53vh,510px);scrollbar-color:#578d9a var(--deep);padding-right:5px}
+.pc-notes details[open]{background:#102e41;border-color:#487283}
+.pc-notes summary{padding:4px 0;color:var(--salt);font-size:13px}
+.pc-notes summary strong{color:var(--ice);font-size:15px}
+.pc-notes p{font-size:13px;line-height:1.55;margin:9px 0;overflow-wrap:anywhere}
+.pc-notes a{display:inline-block;margin:8px 2px 0;color:var(--ice);text-decoration:underline}

@@ -1,3 +1,4 @@
+import { registerNews, showNews } from "./nouveautes.mjs";
 import { registerGuides } from "./guide.mjs";
 import { gazette,initWatch,hooks } from "./vigie.mjs";
 import { agenda } from "./agenda.mjs";
@@ -111,8 +112,10 @@ export class Timeline extends DialogV2 {
 Hooks.once("init",()=>{
   initWatch();
   registerGuides();
+  registerNews();
   game.settings.registerMenu(MODULE,"timeline",{name:"Calendrier et chronologie de Polaris",label:"Ouvrir la chronologie",
     hint:"Après activation du calendrier, importez les dates précises et les fêtes annuelles séparément. Vérifiez la sélection avant de confirmer.",icon:"fas fa-anchor",type:Timeline,restricted:true});
 });
+Hooks.once("ready",showNews);
 hooks();
 export { installCalendar,addNotes,selectEvents };

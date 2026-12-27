@@ -1,4 +1,4 @@
-# Polaris-Calendaria-Bubu 2.3.0
+# Polaris-Calendaria-Bubu 2.3.1
 
 <!-- Github-Stats-Bubu · Conserver ce bloc lors des mises à jour. Avant toute suppression de publication, suivre https://github.com/lbuisson/Github-Stats-Bubu/blob/main/MAINTENANCE.md -->
 [![Téléchargements ZIP cumulés](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-total.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Téléchargements ZIP de la version actuelle](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-version.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Nouveaux téléchargements ZIP sur 30 jours](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-30j.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules)
@@ -23,7 +23,7 @@ Préparez vos campagnes de Polaris 3.1 avec une chronologie documentée, des fê
 
 Le MJ retrouve les deux guides dans **Roue dentée → Paramètres de la partie → Polaris-Calendaria-Bubu → Première installation** ou **Mise à jour**.
 
-[Journal des modifications](#journal-des-modifications) · [Notes accessibles depuis le manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v2.3.0)
+[Journal des modifications](#journal-des-modifications) · [Notes accessibles depuis le manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v2.3.1)
 
 ## Première installation
 
@@ -80,19 +80,25 @@ Les notes sont secrètes par défaut. La vue **Tout consulter** permet uniquemen
 
 ## Mise à jour
 
+### Affichage du journal en jeu
+
+Dès la 2.3.1, ouvrez le monde avec un compte MJ après la mise à jour. Une fenêtre présente les nouveautés de la version installée, y compris celles de la 2.3.0 au premier affichage. Elle s’ouvre une fois par version pour chaque MJ du monde, même si le calendrier Polaris n’est pas encore sélectionné. Les joueurs ne reçoivent aucune fenêtre.
+
+Pour la rouvrir, utilisez **Roue dentée → Paramètres de la partie → Polaris-Calendaria-Bubu → Journal des modifications**. Les textes proviennent du README inclus dans le module. La fenêtre fonctionne hors ligne. Les liens externes restent facultatifs. L’accueil d’administration de Foundry sert à installer la mise à jour. Le journal apparaît ensuite à l’entrée dans le monde.
+
 ### Actualiser le logiciel dans Foundry
 
 1. Notez la version actuelle et prévenez les joueurs avant de fermer le monde. Depuis la roue dentée, revenez à **Accueil de Foundry VTT** avec les droits d’administration.
 2. Dans **Mondes**, faites un clic droit sur le monde concerné → **Créer une sauvegarde**. Confirmez et attendez la fin de la sauvegarde. Répétez pour les autres mondes concernés.
 3. Ouvrez **Modules**, recherchez **Polaris-Calendaria-Bubu** et cliquez sur les **flèches circulaires** de sa fiche. L’infobulle indique **Effectuer la mise à jour si elle est disponible**. Cette commande cible uniquement le module sélectionné.
-4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette publication, vous devez voir **2.3.0**. Le manifeste stable reste identique.
+4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette publication, vous devez voir **2.3.1**. Le manifeste stable reste identique.
 5. Relancez le monde en MJ. Vérifiez les trois modules dans **Gestion des modules**. Dans **Paramètres de la partie → Polaris-Calendaria-Bubu → Mise à jour**, vérifiez la version, le calendrier actif et la date. Contrôlez une note ou une échéance déjà connue dans Calendaria.
 
 ### Que faire de mes notes existantes ?
 
 **Depuis la 2.0.0 ou une version 2.x antérieure** — La mise à jour est terminée. Gardez le calendrier, les notes et les échéances. Il n’y a rien à réimporter. L’identifiant du module reste `polaris-calendaria` et celui du calendrier reste `custom-polaris`.
 
-**Depuis la 1.0.0 ou la 1.0.1** — Passez directement à la 2.3.0. Si vous aviez déjà importé les événements, vous pouvez compléter les dates de fin de cinq périodes.
+**Depuis la 1.0.0 ou la 1.0.1** — Passez directement à la 2.3.1. Si vous aviez déjà importé les événements, vous pouvez compléter les dates de fin de cinq périodes.
 
 1. Ouvrez **Chronologie → Périodes datées**, videz les filtres et cliquez sur **Tout cocher**.
 2. Choisissez **Compléter les périodes 1.0.x → Prévisualiser**. Contrôlez les titres puis confirmez. Les notes anciennes reconnues conservent leur texte.
@@ -199,6 +205,16 @@ Les autres durées proviennent du MJ. Le module ne change ni stocks, ni santé, 
 
 Les dates correspondent aux versions du code dans Git. Les étapes intermédiaires sont incluses pour que les MJ qui sautent plusieurs versions puissent retrouver les changements qui concernent leur campagne.
 
+### 2.3.1 · 27 décembre 2026
+
+**Corrections** — Le journal s’ouvre au lancement du monde pour chaque MJ, une fois par version. La première ouverture présente aussi les nouveautés de la 2.3.0.
+
+**Pour le MJ** — Retrouvez la fenêtre dans **Paramètres de la partie → Polaris-Calendaria-Bubu → Journal des modifications**. Les notes sont incluses dans le module et restent lisibles hors ligne.
+
+**Migration** — Depuis la 2.3.0, aucune réimportation. Vos notes, vos rappels et votre registre sont conservés.
+
+**Compatibilité** — Foundry VTT 14, Calendaria 1.4.13 minimum et 3DS:ATLAS. Manifeste de mise à jour inchangé.
+
 ### 2.3.0 · 27 décembre 2026
 
 **Nouveautés** — Douze modèles de rappels privés couvrent les relèves, les accès, les soins, les équipements, les échéances administratives et deux situations de scénario. Les sauts de temps regroupent les occurrences. Les rappels peuvent être terminés et les cycles mis en pause.
@@ -300,6 +316,7 @@ node tests/agenda.mjs
 node tests/gazette.mjs
 node tests/interface.mjs
 node tests/guide.mjs
+node tests/nouveautes.mjs
 CALENDARIA_DIR="/chemin/vers/Data/modules/calendaria" node tests/calendaria.mjs
 ```
 
