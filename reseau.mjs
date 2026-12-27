@@ -61,16 +61,16 @@ for(const [id,year,month,text,truth,fact,phase,zone=LR,source] of supplement){
     source:source??U88+" · Ligue Rouge PDF "+(year===567?26:27)});
 }
 // Les contextes des deux chapitres sont des circuits de diffusion, pas des frontières physiques.
+const circuits=new Map([
+ [LR,new Set([0,1,2,4,5,6,7,8,9,13,15,21,22,23,24,25].map(i=>"fil"+i))],
+ [HE,new Set([3,9,10,11,12,13,14,15,16,17,18,19,20,21,24,26,27,28].map(i=>"fil"+i))]
+]);
 export function regional(zone=""){
   const list=[];
   for(const w of wires){
     const shift=zone===LR&&["fil9","fil13"].includes(w.id);
     if(w.zone&&zone&&w.zone!==zone)continue;
-    if(zone&&!w.zone){
-      const inLigue=w.source.includes("PDF 88")||w.source.includes("PDF 87")||["fil15","fil21"].includes(w.id);
-      if(zone===LR&&!inLigue||zone===HE&&!w.source.includes("PDF 17")&&!w.source.includes("Hégémonie"))continue;
-      if(zone!==HE&&zone!==LR)continue;
-    }
+    if(zone&&!w.zone&&!circuits.get(zone)?.has(w.id))continue;
     list.push(shift?{...w,month:w.month+1}:w);
   }
   return list.sort((a,b)=>key(a)-key(b));

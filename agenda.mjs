@@ -1,3 +1,4 @@
+import {cycleForm,bindCycles} from "./cycles.mjs";
 import {links,info,duration,routeForm} from "./liaisons.mjs";
 import {api,active,check,MODULE,fmt,key,esc,btn,options,months,config,confirm,pad,inventory} from "./core.mjs";
 export const kinds=["Anniversaire","Commémoration","Voyage","Réparation","Hospitalisation","Traitement","Formation","Construction","Contrat","Mission","Ressources","Quart de service","Autre"];
@@ -49,7 +50,7 @@ export function agenda({panel,run}){
     <select class="unit" aria-label="Unité">${options([[60,"min"],[3600,"heures"],[86400,"jours"]],3600)}</select>
     ${btn("compute","Calculer")}</span>
     <label><input class="remind" type="checkbox"> Rappel MJ</label>${btn("save","Ajouter à Calendaria","pc-main")}</div>
-   <small class="info"></small><div class="pc-row">${btn("sheet","Ouvrir la fiche")}<label><input type="checkbox" class="filter"> Échéances du sujet</label></div><div class="pc-scroll"></div>`;
+   ${cycleForm()}<small class="info"></small><div class="pc-row">${btn("sheet","Ouvrir la fiche")}<label><input type="checkbox" class="filter"> Échéances du sujet</label></div><div class="pc-scroll"></div>`;
   const kind=()=>$(".type").value,annual=()=>["Anniversaire","Commémoration"].includes(kind());
   const read=()=>{const [hour,minute]=$(".hour").value.split(":").map(Number);
     return {year:$(".year").valueAsNumber,month:Number($(".month").value),day:$(".day").valueAsNumber,hour,minute};};
@@ -113,5 +114,6 @@ export function agenda({panel,run}){
     await page.setFlag(MODULE,"plan",{subject:subjectId,port:port?.[0]??"",kind:kind(),annual:annual(),birth:kind()==="Anniversaire"?d:null});
     draw();return "Note créée. Les modifications se font dans Calendaria.";
   });
+  bindCycles({panel,run,read,valid,subject});
   refresh();
 }

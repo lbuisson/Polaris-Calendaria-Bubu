@@ -48,7 +48,7 @@ const update=`<ol>
   <li><b>Préparer.</b> Notez la version affichée ci-dessus. Terminez la session après avoir prévenu les joueurs. Revenez à l’accueil de Foundry avec les droits d’administration. Dans <b>Mondes</b>, faites un clic droit sur le monde → <b>Créer une sauvegarde</b>. Attendez la fin.</li>
   <li><b>Mettre à jour le module.</b> Dans <b>Modules</b>, recherchez <b>Polaris-Calendaria-Bubu</b> et cliquez sur les flèches circulaires de sa fiche. Attendez la fin du téléchargement et vérifiez le numéro de version. Si l’icône manque, recherchez un cadenas et déverrouillez le module par clic droit si nécessaire.</li>
   <li><b>Relancer.</b> Rouvrez le monde en MJ. Vérifiez les trois modules dans <b>Gestion des modules</b>. Revenez dans <b>Paramètres de la partie → Polaris-Calendaria-Bubu</b> et contrôlez le calendrier actif, la date et vos notes.</li>
-  <li><b>Depuis la 2.0.0.</b> Aucune migration à lancer pour la 2.2.0. Gardez le calendrier, les notes et les échéances. Vous n’avez rien à réimporter. Dans Dépêches, créez vos groupes et escales si vous souhaitez cibler les joueurs par lieu.</li>
+  <li><b>Depuis la 2.0.0.</b> Aucune migration à lancer pour la 2.3.0. Gardez le calendrier, les notes et les échéances. Vous n’avez rien à réimporter. Dans Dépêches, créez vos groupes et escales si vous souhaitez cibler les joueurs par lieu. Dans Échéances, les modèles des ouvrages permettent d’activer des rappels privés au choix du MJ.</li>
   <li><b>Depuis la 1.0.x.</b> Pour compléter les dates de fin, ouvrez la chronologie et choisissez <b>Périodes datées → Tout cocher → Compléter les périodes 1.0.x → Prévisualiser</b>. Vérifiez les titres puis confirmez. Jusqu’à cinq notes existantes sont concernées. Si aucune note n’est éligible, contrôlez les dates avant tout nouvel import.</li>
 </ol><p><b>Important.</b> « Actualiser les notes gérées » agit sur les notes du monde. La mise à jour du logiciel se fait à l’accueil de Foundry. Conservez le dossier <code>polaris-calendaria</code> et l’adresse du manifeste.</p>`;
 
@@ -63,7 +63,7 @@ export class Guide extends DialogV2 {
         <div class="pc-steps"></div>
         <label>URL du manifeste Foundry<input readonly class="pc-url" value="${manifestURL}"></label>
         <small>Copiez l’adresse complète, y compris module.json. Le ZIP et l’adresse de la page GitHub ne conviennent pas à ce champ.</small>
-        <p><a href="${project}#readme" target="_blank" rel="noopener noreferrer">Guide complet et versions anciennes</a></p>
+        <p><a href="${project}#readme" target="_blank" rel="noopener noreferrer">Guide complet et versions anciennes</a> · <a href="${project}/releases/tag/v${esc(game.modules.get(MODULE)?.version)}" target="_blank" rel="noopener noreferrer">Journal de cette version</a></p>
       </div>
       <div class="pc-row">${btn("timeline","Ouvrir la chronologie","pc-main")}${btn("calendar","Paramètres Calendaria")}${btn("refresh","Vérifier à nouveau")}</div>
     </section>`;

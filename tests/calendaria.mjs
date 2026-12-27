@@ -41,3 +41,23 @@ for(const e of D.filter(e=>e.annual||e.date)){
  }
 }
 console.log("Calendaria",JSON.parse(readFileSync(path+"module.json")).version,"·",checks,"dates contrôlées");
+
+// Les échéances emploient l’API publique de conversion de la version fournie.
+// L’adaptateur ci-dessous simule uniquement les primitives du calendrier Foundry.
+const calendar={
+  years:{yearZero:0},monthsArray:Array.from({length:12},()=>({})),
+  componentsToTime:d=>Date.UTC(d.year,d.month,d.dayOfMonth+1,d.hour,d.minute,d.second)/1000,
+  timeToComponents(t){
+    const d=new Date(t*1000);
+    return {year:d.getUTCFullYear(),month:d.getUTCMonth(),dayOfMonth:d.getUTCDate()-1,hour:d.getUTCHours(),minute:d.getUTCMinutes()};
+  }
+};
+const conversions=runInNewContext("({"+["dateToTimestamp(date)","timestampToDate(timestamp)"].map(fn=>extract(api,fn+" {","\n  },")).join("\n")+"})",
+ {CalendarManager:{getActiveCalendar:()=>calendar}},{timeout:2000});
+const {at,crossings}=await import("../cycles.mjs");
+const monthly={state:"active",model:"droits",anchor:{year:568,month:1,day:31,hour:15,minute:12},last:-1,offset:1};
+const first=at(monthly,0,conversions),next=at(monthly,1,conversions);
+assert.equal(key(conversions.timestampToDate(first)),5680229);
+assert.equal(key(conversions.timestampToDate(next)),5680331);
+assert.equal(crossings(monthly,first-1,next,conversions).count,2);
+console.log("OK · conversions Calendaria et échéances mensuelles");

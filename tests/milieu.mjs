@@ -5,6 +5,7 @@ import {config} from "../core.mjs";
 const events=JSON.parse(readFileSync(new URL("../chronologie.json",import.meta.url)));
 assert.equal(waters.length,12);assert.equal(new Set(waters.map(w=>w.nation)).size,6);
 assert(waters.every(w=>w.source&&w.text&&w.mj));
+assert.equal(Object.keys(usages).length,57);
 assert(Object.keys(usages).every(id=>events.find(e=>e.id===id)?.annual));
 const mother=events.find(e=>e.title.endsWith("Jour de la Mère"));
 assert(!holiday(mother,567));assert.equal(config(mother,567).startDate.year,568);

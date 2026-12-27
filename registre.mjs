@@ -19,7 +19,7 @@ export function record(field,modify){
     let doc=ledger();
     const next=modify(readLedger(field));
     if(!doc){
-      doc=await JournalEntry.create({name:"Polaris · Registre du MJ",ownership:{default:0},
+      doc=await (globalThis.foundry?.documents?.JournalEntry??globalThis.JournalEntry).create({name:"Polaris · Registre du MJ",ownership:{default:0},
         flags:{[MODULE]:{[marker]:true,[field]:next}}});
       if(!doc)throw Error("Création du registre refusée.");
     }else if(!await doc.setFlag(MODULE,field,next))throw Error("Enregistrement du registre refusé.");

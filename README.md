@@ -1,4 +1,4 @@
-# Polaris-Calendaria-Bubu 2.2.0
+# Polaris-Calendaria-Bubu 2.3.0
 
 <!-- Github-Stats-Bubu · Conserver ce bloc lors des mises à jour. Avant toute suppression de publication, suivre https://github.com/lbuisson/Github-Stats-Bubu/blob/main/MAINTENANCE.md -->
 [![Téléchargements ZIP cumulés](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-total.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Téléchargements ZIP de la version actuelle](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-version.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Nouveaux téléchargements ZIP sur 30 jours](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-30j.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules)
@@ -6,7 +6,7 @@
 [Statistiques et historique des téléchargements](https://github.com/lbuisson/Github-Stats-Bubu#readme) · Relevé quotidien des ZIP, mises à jour comprises.
 <!-- /Github-Stats-Bubu -->
 
-**Foundry VTT 14 · Calendaria 1.4.13 ou version compatible plus récente · Français · 27 décembre 2026**
+**Foundry VTT 14 · Calendaria 1.4.13 minimum · testé avec 1.5.0 · Français · 27 décembre 2026**
 
 [💗 Soutenir mon travail sur GitHub Sponsors](https://github.com/sponsors/lbuisson?utm_source=chatgpt.com)
 
@@ -23,7 +23,7 @@ Préparez vos campagnes de Polaris 3.1 avec une chronologie documentée, des fê
 
 Le MJ retrouve les deux guides dans **Roue dentée → Paramètres de la partie → Polaris-Calendaria-Bubu → Première installation** ou **Mise à jour**.
 
-[Journal des modifications](#journal-des-modifications) · [Notes accessibles depuis le manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v2.2.0)
+[Journal des modifications](#journal-des-modifications) · [Notes accessibles depuis le manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v2.3.0)
 
 ## Première installation
 
@@ -85,14 +85,14 @@ Les notes sont secrètes par défaut. La vue **Tout consulter** permet uniquemen
 1. Notez la version actuelle et prévenez les joueurs avant de fermer le monde. Depuis la roue dentée, revenez à **Accueil de Foundry VTT** avec les droits d’administration.
 2. Dans **Mondes**, faites un clic droit sur le monde concerné → **Créer une sauvegarde**. Confirmez et attendez la fin de la sauvegarde. Répétez pour les autres mondes concernés.
 3. Ouvrez **Modules**, recherchez **Polaris-Calendaria-Bubu** et cliquez sur les **flèches circulaires** de sa fiche. L’infobulle indique **Effectuer la mise à jour si elle est disponible**. Cette commande cible uniquement le module sélectionné.
-4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette publication, vous devez voir **2.2.0**. Le manifeste stable reste identique.
+4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette publication, vous devez voir **2.3.0**. Le manifeste stable reste identique.
 5. Relancez le monde en MJ. Vérifiez les trois modules dans **Gestion des modules**. Dans **Paramètres de la partie → Polaris-Calendaria-Bubu → Mise à jour**, vérifiez la version, le calendrier actif et la date. Contrôlez une note ou une échéance déjà connue dans Calendaria.
 
 ### Que faire de mes notes existantes ?
 
 **Depuis la 2.0.0 ou une version 2.x antérieure** — La mise à jour est terminée. Gardez le calendrier, les notes et les échéances. Il n’y a rien à réimporter. L’identifiant du module reste `polaris-calendaria` et celui du calendrier reste `custom-polaris`.
 
-**Depuis la 1.0.0 ou la 1.0.1** — Passez directement à la 2.2.0. Si vous aviez déjà importé les événements, vous pouvez compléter les dates de fin de cinq périodes.
+**Depuis la 1.0.0 ou la 1.0.1** — Passez directement à la 2.3.0. Si vous aviez déjà importé les événements, vous pouvez compléter les dates de fin de cinq périodes.
 
 1. Ouvrez **Chronologie → Périodes datées**, videz les filtres et cliquez sur **Tout cocher**.
 2. Choisissez **Compléter les périodes 1.0.x → Prévisualiser**. Contrôlez les titres puis confirmez. Les notes anciennes reconnues conservent leur texte.
@@ -154,6 +154,21 @@ Dans **Dépêches** ou **Gazette**, ouvrez **Groupes et escales**, saisissez par
 
 **Historique MJ** garde les textes transmis, le lieu, les destinataires et la date. Un avertissement précède un nouvel envoi aux mêmes joueurs. **Marquer comme erreur** rectifie le registre sans effacer le chat. Le journal privé **Polaris · Registre du MJ** appartient au monde. Gardez-le privé et conservez-le lors des mises à jour. Les anciens envois manuels ne peuvent pas être reconstruits.
 
+### Rappels tirés des ouvrages
+
+Dans **Échéances**, choisissez un sujet et un intitulé éventuels. Ouvrez **Modèles des ouvrages**. Vérifiez la référence, les conditions et le rythme avant de cliquer sur **Activer le rappel**. **Depuis maintenant** ajoute un intervalle au temps courant. **Première échéance à la date saisie** utilise le prochain rendez-vous indiqué par le MJ. Les suivis sont conservés dans le registre privé du monde et utilisent l’heure de Calendaria sans créer une série de notes. Le bouton **Ajouter à Calendaria** conserve sa fonction de création de note indépendante.
+
+| Modèle | Rythme |
+| --- | --- |
+| Caserne d’Équinoxe, accès protégés d’Ariane, mineurs de l’Union | 6 heures, 3 jours, 2 semaines |
+| Enchères de la Ligue, vote du Parlement corallien, permis spécial hégémonien | Mensuel, annuel, annuel |
+| Armure hydratante, blessures à risque par localisation, cyborg, tenue Véloce | 48 heures, 2 jours, 6 mois, 1 jour |
+| Cerbère, marché de Murmures | Compte à rebours unique de 10 minutes, ouverture habituelle à 10 h |
+
+Le MJ actif reçoit les alertes dans le canal privé des MJ lors de l’avancée du temps du monde. **Pause** suspend les rappels. **Reprendre** conserve le rythme et ignore le temps écoulé pendant la pause. **Terminer** arrête le suivi. En fin de mois, un quantième absent est ramené au dernier jour valide avant de retrouver son rang initial. Les sauts de temps regroupent les rappels. Un retour en arrière ne répète pas ceux déjà traités. Les personnages, leurs ressources et leurs jets ne sont jamais modifiés.
+
+Dans **Fêtes et navigation → En cours dans la partie**, ouvrez **Préparation MJ** pour comparer les nouvelles locales du mois et les prochaines échéances. Ce résumé privé est exclu du partage.
+
 ### Informations des joueurs
 
 Le canal initial est **Secret · MJ**. **Confidentiel** cible les comptes cochés. **Origine** utilise le pays d’origine du personnage affecté au compte, avec correspondance du libellé. Les MJ reçoivent aussi les envois ciblés. Sans destinataire valide, l’envoi est annulé. **Public** concerne toute la table. Relisez le message et les destinataires avant confirmation, notamment si vous partagez un événement historique.
@@ -183,6 +198,18 @@ Les autres durées proviennent du MJ. Le module ne change ni stocks, ni santé, 
 ## Journal des modifications
 
 Les dates correspondent aux versions du code dans Git. Les étapes intermédiaires sont incluses pour que les MJ qui sautent plusieurs versions puissent retrouver les changements qui concernent leur campagne.
+
+### 2.3.0 · 27 décembre 2026
+
+**Nouveautés** — Douze modèles de rappels privés couvrent les relèves, les accès, les soins, les équipements, les échéances administratives et deux situations de scénario. Les sauts de temps regroupent les occurrences. Les rappels peuvent être terminés et les cycles mis en pause.
+
+**Améliorations** — 31 fêtes gagnent un usage documenté. La préparation MJ réunit nouvelles du mois et prochaines échéances. La vue locale distingue la réouverture d’Oursa de la révolte. Les deux guides Foundry donnent accès au journal de la version installée.
+
+**Pour le MJ** — Dans Échéances, ouvrez Modèles des ouvrages, choisissez le sujet et le départ, puis confirmez. Les alertes utilisent le temps du monde et restent réservées aux MJ.
+
+**Migration** — Depuis la 2.0.0 ou une version 2.x ultérieure, conservez vos notes et vos échéances. Aucun nouvel import requis. Les rappels sont facultatifs. Gardez le registre créé en 2.2.0.
+
+**Compatibilité** — Foundry VTT 14, Calendaria 1.4.13 minimum et 3DS:ATLAS. Moteur de Calendaria 1.5.0 contrôlé. Manifeste stable inchangé.
 
 ### 2.2.0 · 27 décembre 2026
 
@@ -264,6 +291,8 @@ Les scripts de tests se trouvent dans le dépôt. Lancez les tests avec Node.js 
 ```sh
 python3 -B .github/journal.py
 node tests/controle.mjs
+node tests/fiabilite.mjs
+node tests/cycles.mjs
 node tests/imports.mjs
 node tests/reseau.mjs
 node tests/milieu.mjs
@@ -274,7 +303,7 @@ node tests/guide.mjs
 CALENDARIA_DIR="/chemin/vers/Data/modules/calendaria" node tests/calendaria.mjs
 ```
 
-Les tests isolés utilisent les fonctions de dates et de récurrence de Calendaria 1.5.0 et une simulation de l’interface Foundry. Pour la recette en jeu, vérifier sur une copie de monde la persistance après rechargement, les droits d’un compte joueur et la réception des messages ciblés. Contrôler Horn du 6 au 22 octobre 567, son absence le 23 et l’année suivante, puis la répétition d’une fête.
+Le workflow de livraison vérifie les moteurs de Calendaria 1.4.13 et 1.5.0. Les tests isolés utilisent les fonctions de dates et de récurrence de la version fournie et une simulation de l’interface Foundry. Pour la recette en jeu, vérifier sur une copie de monde la persistance après rechargement, les droits d’un compte joueur et la réception des messages ciblés. Contrôler Horn du 6 au 22 octobre 567, son absence le 23 et l’année suivante, puis la répétition d’une fête.
 
 ## Crédits
 

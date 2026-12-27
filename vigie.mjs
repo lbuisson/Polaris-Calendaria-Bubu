@@ -1,3 +1,4 @@
+import {alertCycles,upcomingCycles} from "./cycles.mjs";
 import {readLedger,record,places,groupAt,bindPlaces} from "./registre.mjs";
 import {active,api,check,btn,esc,fmt,key,options,confirm,MODULE,restrictedFeast} from "./core.mjs";
 import {wires,regional,period,available,permissions,reveal,delivery,destinations,transmit,audience} from "./reseau.mjs";
@@ -15,7 +16,7 @@ export function edition(events,d,mode,a=api(),release=false,secrets=false,zone="
   for(const e of events.filter(e=>e.annual&&(!zone||zone===e.nation)&&(secrets||!restrictedFeast(e)))){
     for(let year=start.year;year<=d.year;year++){
       const t=holiday(e,year);
-      if(t&&within(t))items.push({id:e.id+"-"+year,restricted:restrictedFeast(e),label:fmt(t)+" · "+e.title,text:[e.summary,usages[e.id]].filter(Boolean).join(" "),source:e.source,at:key(t)});
+      if(t&&within(t))items.push({id:e.id+"-"+year,restricted:restrictedFeast(e),label:fmt(t)+" · "+e.title,text:[e.summary,usages[e.id]].filter(Boolean).join(" "),source:e.source,note:e.id==="pa0371"&&year>=569?"Vérifier la situation de Viramis avant partage.":"",at:key(t)});
     }
   }
   return items.sort((x,y)=>x.at-y.at);
@@ -53,7 +54,7 @@ export function clock(){
   const cycle=ambience(d,get("profile"),get("day"),get("night"));
   if(cycle)hud.insertAdjacentHTML("beforeend",`<small>${esc(cycle)}</small>`);
   if(gm){
-    const future=upcoming().filter(e=>e.delta>=0);
+    const future=[...upcoming(),...upcomingCycles()].filter(e=>e.delta>=0).sort((a,b)=>a.at-b.at);
     const next=future[0],watch=future.find(e=>e.kind==="Quart de service");
     if(watch&&watch!==next)hud.insertAdjacentHTML("beforeend",`<small>Relève · ${esc(watch.title)} · ${time(watch.target)}</small>`);
     if(next)hud.insertAdjacentHTML("beforeend",`<small>MJ · ${esc(next.title)} · ${remaining(next.delta)}</small>`);
@@ -74,7 +75,9 @@ async function tick(t,delta){
   if(!active())return clock();
   const a=api(),now=a.timestampToDate(t),minute=key(now)+":"+time(now);
   if(previous!==minute){previous=minute;clock();}
-  if(!game.user.isGM||game.users.activeGM?.id!==game.user.id||delta<=0||!get("alerts"))return;
+  if(!game.user.isGM||game.users.activeGM?.id!==game.user.id||delta<=0)return;
+  await alertCycles(t,delta,a);
+  if(!get("alerts"))return;
   const before=a.timestampToDate(t-delta);
   if(!before||key(before)===key(now))return;
   const due=crossed(before,now);

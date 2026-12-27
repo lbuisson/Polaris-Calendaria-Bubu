@@ -68,3 +68,11 @@ La veille automatisée retient les dates de diffusion explicites du 12 septembre
 - Univers, PDF 17, 87–88, Hégémonie, PDF 29 et Ligue Rouge, PDF 26–27. Treize sujets supplémentaires du circuit de la Ligue, dont huit dont la vérité relève du MJ. Les paragraphes sur les manœuvres, les tirs orbitaux, l’amirauté, la victoire revendiquée et Seyar précisent ce qui est avéré ou partiel.
 - Valastor et l’officier arrêté suivent des périodes de circulation différentes dans les deux nations. Les circuits sont des filtres éditoriaux. Aucun temps de propagation arbitraire n’est calculé.
 - Alliance Polaire, PDF 19 et République du Corail, PDF 19. Rumeur du prophète et deux interprétations de l’explosion à Azuria. Union Méditerranéenne, PDF 34 et Livre noir, PDF 27. Les repères imprécis restent dans les notes du MJ.
+
+## Usages et modèles 2.3.0
+
+- Les compléments de fêtes suivent les pages PDF 19–20 de République du Corail et d’Alliance Polaire, 29 d’Union Méditerranéenne, 73 d’Amazonia, 32 d’Hégémonie et 31 de Ligue Rouge. Les 32 résumés ont été réexaminés. Celui du 12 novembre dans l’Union reprend déjà le détail disponible. Aucun usage supplémentaire n’est déduit. Les alertes sur Viramis signalent les changements de contexte sans décréter la fin d’une fête.
+- Équinoxe 17 et 39, Union Méditerranéenne 35, Ligue Rouge 64. Les relèves, les accès protégés et les enchères sont locaux. Les délais de 6 à 24 semaines sont indicatifs.
+- Livre de base 2, PDF 69 et 204, Alliance Polaire 98, Amazonia 102. Le MJ vérifie les conditions des soins, de la maintenance et de la régénération. Le module ne change ni l’inventaire ni la santé.
+- République du Corail 35 et Hégémonie 24. Le vote et le renouvellement des permis n’ont pas de jour imposé.
+- Recueil de scénarios 24 et 73. Le Cerbère et le marché de Murmures ne sont activés que par le MJ. Univers 87 indique une fréquence approximative pour El Niño.
