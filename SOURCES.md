@@ -55,3 +55,10 @@ Le Livre de base 1 (PDF 93) décrit l’éclairage réduit des grandes cités, l
 Le Guide technique (PDF 5) relie le nœud et le mille nautique. Le calcul à vitesse constante donne une estimation de trajet, sans résolution de manœuvres, de courants ou d’avaries. Les durées, destinations et dates de naissance propres à la campagne ne sont pas ajoutées au corpus officiel.
 
 La veille automatisée retient les dates de diffusion explicites du 12 septembre 567 et du 3 janvier 568. Le 23 juillet 567 associé au récit sur l’Atlantis reste une rumeur consultable manuellement. Les alertes ne transmettent rien aux joueurs sans action du MJ.
+
+## Compléments 2.1.0
+
+- Alliance Polaire, PDF 19. Réouverture d’Oursa en octobre, chantier de Klan en novembre et déploiement à Béring en décembre 568. La station spatiale évoquée en janvier 569 reste un projet.
+- République du Corail, PDF 19. Une seule explosion à Azuria, deux interprétations. Jour de la Mère à partir de 568.
+- Hégémonie, PDF 30 et 249. Bermude relève de l’Hégémonie. Amazonia, PDF 21–22 et 73. Les quatre fêtes de la partie MJ sont séparées de la reconnaissance publique.
+- Univers, PDF 17 et 87–88. Le jour d’une diffusion mensuelle reste au choix du MJ. Le blocage du premier jour pour les mentions de milieu et fin de mois est une précaution d’interface.

@@ -2257,7 +2257,14 @@
     "title": "Révolte d’Oursa",
     "summary": "Le Primarque isole la ville. La répression fait plus de 1 200 morts avant la réouverture d’octobre.",
     "source": "Alliance Polaire (PDF 19)",
-    "id": "pa0240"
+    "id": "pa0240",
+    "also": [
+      {
+        "month": 10,
+        "year": 568,
+        "text": "Oursa rouvre après la répression de septembre."
+      }
+    ]
   },
   {
     "when": "Septembre 568",
@@ -2366,6 +2373,14 @@
   {
     "when": "Novembre 568",
     "date": null,
+    "title": "Début des travaux de Klan",
+    "summary": "L’Alliance Polaire entreprend la construction de la ville de Klan.",
+    "source": "Alliance Polaire (PDF 19)",
+    "id": "pa0392"
+  },
+  {
+    "when": "Novembre 568",
+    "date": null,
     "title": "Le Parlement interroge les comptes publics",
     "summary": "Des élus de la République dénoncent de possibles détournements de crédits.",
     "source": "République du Corail (PDF 19, 48)",
@@ -2407,9 +2422,17 @@
     "when": "Décembre 568",
     "date": null,
     "title": "Explosion à Azuria",
-    "summary": "Un laboratoire de recherche génétique est détruit. Les autorités privilégient la piste accidentelle.",
+    "summary": "Un laboratoire de recherche génétique est détruit. Les autorités privilégient la piste accidentelle. Une rumeur met en cause des dissidents, sans confirmation.",
     "source": "République du Corail (PDF 19)",
     "id": "pa0256"
+  },
+  {
+    "when": "Décembre 568",
+    "date": null,
+    "title": "Déploiement dans le détroit de Béring",
+    "summary": "L’Alliance Polaire y déploie sa flotte amirale. La tension augmente avec la Communauté du Léviathan.",
+    "source": "Alliance Polaire (PDF 19)",
+    "id": "pa0393"
   },
   {
     "when": "Décembre 568",
@@ -2511,7 +2534,7 @@
     "when": "Janvier 569",
     "date": null,
     "title": "Sonde spatiale polarienne",
-    "summary": "L’Alliance lance une sonde et annonce une prochaine mission avec une navette.",
+    "summary": "L’Alliance lance une sonde et annonce une prochaine mission avec une navette. Le Primarque souhaite disposer d’une station spatiale indépendante pour construire des vaisseaux d’exploration.",
     "source": "Alliance Polaire (PDF 19)",
     "id": "pa0268"
   },

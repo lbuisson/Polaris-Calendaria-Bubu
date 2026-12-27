@@ -21,7 +21,7 @@ export const options = (pairs,sel) => pairs.map(([v,t])=>`<option value="${esc(v
 export const btn = (id,name,cls="") => `<button type="button" class="${cls}" data-pc="${id}">${esc(name)}</button>`;
 export const confirm = (title,msg) => foundry.applications.api.DialogV2.confirm({window:{title},content:`<div style="max-height:46vh;overflow:auto"><p>${esc(msg)}</p></div>`,yes:{label:"Confirmer"},no:{label:"Annuler",default:true},rejectClose:false});
 export function interval(e) {
-  if(e.annual)return [-Infinity,Infinity];
+  if(e.annual)return [e.since??0,Infinity];
   if(e.date)return [e.date.year,(e.endDate??e.date).year];
   if(e.when.startsWith("Avant"))return [-Infinity,-1];
   if(e.when.includes("IIe siècle"))return [101,200];
@@ -31,7 +31,7 @@ export function interval(e) {
 export const areas = {
   "Hégémonie":/hegemon|keryss|hatteras|patriarches|viramis/,
   "Ligue Rouge":/ligue|nazca|pacifia|parasema|leis\b|falklands/,
-  "République du Corail":/corail|corallien|bermude|azuria/,
+  "République du Corail":/corail|corallien|azuria/,
   "Alliance Polaire":/alliance polaire|polaire|primarque/,
   "Union Méditerranéenne":/mediterran|maisons marchandes/,
   "Amazonia":/amazoni|rodhia|rodhe/,
@@ -40,6 +40,29 @@ export const areas = {
   "Pirates":/pirate|raljik/, "Foreurs":/foreur/,
   "Organisations et factions":/culte|trident|prisme|soleil noir|fraternite|o\.e\.s\.m|enclave de fer|cortex|secnet/
 };
+// Compléments éditoriaux par identifiant. Le titre d’un ouvrage ne localise pas un fait.
+const localities={
+ "Hégémonie":[155,173,187,191,202,206,212,214,261,274,294,311],
+ "Ligue Rouge":[156,184,185,213,218,231,237,244,249,254,255,262,263,310,314,331,332],
+ "République du Corail":[10,13,27,144,203,252,297,315],
+ "Alliance Polaire":[75,80,83,130,233,268,269,274,275,281,283,284,316,392,393],
+ "Union Méditerranéenne":[93,114,201,217,221,225,228,242,259,270,277,285],
+ "Amazonia":[229,253,278],
+ "Équinoxe":[297,301,303,304]
+};
+export function matchesArea(e,area){
+  if(!area)return true;
+  if(e.annual)return e.nation===area;
+  const id=Number(e.id.slice(2));
+  if(area==="République du Corail"&&id===279)return false;
+  return localities[area]?.includes(id)||!!areas[area]?.test(norm(e.title+" "+e.summary));
+}
+export function contextMonth(e,d){
+  if(!d||e.date||e.annual||e.optional)return "";
+  const related=e.also?.find(x=>x.month===d.month&&x.year===d.year);
+  return related?.text??(norm(e.when)===norm(months[d.month-1]+" "+d.year)?e.summary:"");
+}
+export const restrictedFeast=e=>!!e.annual&&e.nation==="Amazonia";
 export function selectEvents(events,query="",kind="history",nation="",from=null,to=null,area="") {
   const q=norm(query.trim());
   return events.filter(e=>{
@@ -52,7 +75,7 @@ export function selectEvents(events,query="",kind="history",nation="",from=null,
       if(!span || span[1]<(from??-Infinity) || span[0]>(to??Infinity))return false;
     }
     const text=norm([e.when,e.title,e.summary,e.source,fmt(e.endDate)].join(" "));
-    return text.includes(q)&&(!area||areas[area]?.test(text));
+    return text.includes(q)&&matchesArea(e,area);
   });
 }
 // Calendaria 1.4.14 checks only the start day in isRecurringMatch without a tree.

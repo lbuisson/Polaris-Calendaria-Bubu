@@ -280,11 +280,13 @@ Les dates en gras correspondent aux notes datées. Les fêtes sont regroupées p
 | **12 octobre 568** | **Inondation à Oneral** — Des défauts d’étanchéité laissent l’eau envahir une partie de la ville. | Ligue Rouge (PDF 29) |
 | **23 octobre 568** | **Échouage du Lésinki** — Le transport civil de Deep Star s’échoue près de Pacifia. Les secours ne peuvent empêcher la mort de 180 personnes. | Ligue Rouge (PDF 29) |
 | Novembre 568 | **Le Léviathan détruit une flotte polaire** — L’Alliance perd une seconde flotte après une incursion chez le Léviathan. Six amiraux sont exécutés et Ember Krystchef doit réorganiser la marine. | LDB1, p. 34 · Alliance Polaire (PDF 19, 24) |
+| Novembre 568 | **Début des travaux de Klan** — L’Alliance Polaire entreprend la construction de la ville de Klan. | Alliance Polaire (PDF 19) |
 | Novembre 568 | **Le Parlement interroge les comptes publics** — Des élus de la République dénoncent de possibles détournements de crédits. | République du Corail (PDF 19, 48) |
 | Novembre 568 | **Xénia ouvre ses portes** — Des représentants de grandes entreprises sous-marines accèdent pour la première fois aux installations réservées. | Amazonia (PDF 21) |
 | **22 novembre 568** | **Secousses à Cruz** — Les séismes inquiètent les habitants qui craignent un réveil des volcans. | Ligue Rouge (PDF 29) |
 | **29 novembre 568** | **Attaque de Sodéval à Cruz** — La défense abat les chasseurs du groupe, mais des torpilles atteignent des installations industrielles. | Ligue Rouge (PDF 29) |
-| Décembre 568 | **Explosion à Azuria** — Un laboratoire de recherche génétique est détruit. Les autorités privilégient la piste accidentelle. | République du Corail (PDF 19) |
+| Décembre 568 | **Explosion à Azuria** — Un laboratoire de recherche génétique est détruit. Les autorités privilégient la piste accidentelle. Une rumeur met en cause des dissidents, sans confirmation. | République du Corail (PDF 19) |
+| Décembre 568 | **Déploiement dans le détroit de Béring** — L’Alliance Polaire y déploie sa flotte amirale. La tension augmente avec la Communauté du Léviathan. | Alliance Polaire (PDF 19) |
 | Décembre 568 | **Destitution de l’amiral Ognar** — L’éviction de cet officier populaire entame le moral de la population corallienne. | République du Corail (PDF 26) |
 | Décembre 568 | **L’Union dialogue avec les Foreurs** — Des soldats déployés sous terre établissent une communication avec les Foreurs. | Union Méditerranéenne (PDF 29, 81) |
 | Décembre 568 | **La maladie de Pietrich Van Dyn** — L’annonce de l’état du président nourrit les soupçons envers la Maison Elztrin. | Union Méditerranéenne (PDF 29) |
@@ -301,7 +303,7 @@ Les dates en gras correspondent aux notes datées. Les fêtes sont regroupées p
 | 569 | **Rodhia et Amazonia dans le récit général** — Le récit général situe les deux nations en 569. Elles figurent déjà sur la carte de 568 et Amazonia est reconnue en janvier 568. La date de fondation de Rodhia reste incertaine. | LDB1, p. 18 et carte des zones d’influence, PDF p. 287 · Amazonia (PDF 22) |
 | 569 | **L’Union Méditerranéenne s’affirme** — L’Union accède au rang de grande puissance. Sa supériorité technologique sur l’Hégémonie reste discutée. | LDB1, p. 18 |
 | Janvier 569 | **Conscience active les implants** — Conscience utilise son lien avec les porteurs de corail pour gagner des fidèles. C’est l’origine secrète de la Peste du Corail, détectée publiquement plus tard. | République du Corail (PDF 106) |
-| Janvier 569 | **Sonde spatiale polarienne** — L’Alliance lance une sonde et annonce une prochaine mission avec une navette. | Alliance Polaire (PDF 19) |
+| Janvier 569 | **Sonde spatiale polarienne** — L’Alliance lance une sonde et annonce une prochaine mission avec une navette. Le Primarque souhaite disposer d’une station spatiale indépendante pour construire des vaisseaux d’exploration. | Alliance Polaire (PDF 19) |
 | Janvier 569 | **Les orques de Vrangel** — Un orque empereur mène une attaque qui détruit deux navires polariens. | Alliance Polaire (PDF 19) |
 | Janvier 569 | **La barrière volcanique se réveille** — Une activité exceptionnelle interrompt les échanges maritimes entre la mer Égée et la mer de Crète. | Union Méditerranéenne (PDF 29) |
 | Janvier 569 | **Les colonies amazoniennes résistent** — Les forces de Basanf repoussent les attaques attribuées aux ternasets pendant que l’Enclave de fer vise la Ligue. | Amazonia (PDF 21, 25) |

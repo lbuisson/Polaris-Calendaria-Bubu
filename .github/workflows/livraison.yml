@@ -1,0 +1,76 @@
+name: Livraison Calendaria
+on:
+  push:
+    branches: [main]
+    paths: ['module.json', '.github/workflows/livraison.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: livraison-polaris
+  cancel-in-progress: false
+jobs:
+  recette:
+    if: github.repository == 'lbuisson/Polaris-Calendaria-Bubu' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Tester les fonctions du module
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --ignore-scripts --no-audit --no-fund jsdom@26.1.0
+          export NODE_PATH="$RUNNER_TEMP/ui/node_modules"
+          python3 -B .github/test_journal.py
+          for test in tests/*.mjs; do node "$test"; done
+      - name: Contrôler les moteurs Calendaria minimum et courant
+        run: |
+          for version in 1.4.13 1.5.0; do
+            case $version in
+              1.4.13) digest=85de1ad35a6106239327cbaf6394ea9e9a77535d8fe8094f69112da08ddf8ba4 ;;
+              1.5.0) digest=3b2a4a1a69d85e1b56270bdd731a46a49981e719003c83bb0c550570bd548764 ;;
+            esac
+            export CALENDARIA_DIR="$RUNNER_TEMP/cal-$version"
+            mkdir "$CALENDARIA_DIR"
+            curl --fail --location --retry 3 "https://github.com/Sayshal/calendaria/releases/download/release-$version/module.zip" -o "$CALENDARIA_DIR/module.zip"
+            echo "$digest  $CALENDARIA_DIR/module.zip" | sha256sum --check
+            unzip -q "$CALENDARIA_DIR/module.zip" calendaria.mjs.map module.json -d "$CALENDARIA_DIR"
+            node tests/calendaria.mjs
+          done
+  livraison:
+    needs: recette
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Vérifier puis publier les deux fichiers Foundry
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          v=$(jq -r .version module.json)
+          case "$v" in
+            2.1.0) previous=v2.0.1 ;;
+            2.2.0) previous=v2.1.0 ;;
+            2.3.0) previous=v2.2.0 ;;
+            *) echo "Version hors du lot de publications"; exit 0 ;;
+          esac
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          if [[ "$latest" == "v$v" ]]; then exit 0; fi
+          test "$latest" = "$previous"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          out="$RUNNER_TEMP/edition"
+          python3 -B .github/paquet.py "$out" --notes
+          zip="polaris-calendaria-$v.zip"
+          gh release create "v$v" "$out/module.json" "$out/$zip" --draft --target "$GITHUB_SHA" --title "Polaris-Calendaria-Bubu $v" --notes-file "$out/notes.md"
+          gh release download "v$v" -D "$out/controle"
+          cmp module.json "$out/controle/module.json"
+          cmp "$out/$zip" "$out/controle/$zip"
+          gh release edit "v$v" --draft=false --latest
+          python3 -B .github/journal.py --sync
+

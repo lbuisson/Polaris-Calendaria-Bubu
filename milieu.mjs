@@ -1,5 +1,5 @@
-import {active,api,esc,fmt,btn,options,months,key} from "./core.mjs";
-import {destinations,delivery} from "./reseau.mjs";
+import {active,api,esc,fmt,btn,options,months,key,matchesArea,contextMonth,restrictedFeast} from "./core.mjs";
+import {destinations,delivery,reveal} from "./reseau.mjs";
 // Les numéros restent attachés aux entrées du catalogue, pas à l'ordre de tri.
 export const usages={
  pa0334:"Les commerces accordent des remises aux mutants.",
@@ -52,7 +52,7 @@ export function localEvents({panel,events,run}){
   panel.innerHTML=`<div class="pc-row"><select class="zone" aria-label="Nation">${options([["","Six nations"],...nations.map(n=>[n,n])])}</select>
    <select class="kind" aria-label="Thème">${options([["today","En cours dans la partie"],["days","Fêtes et usages"],["sea","Navigation"]])}</select>
    <input type="number" min="0" placeholder="Prof. m" title="Profondeur en mètres, 0 pour la surface" hidden>
-   ${btn("draw","Tirer une fiche")}</div>
+   ${btn("draw","Tirer une fiche")}${reveal()}</div>
    <small>Le tirage propose une fiche au MJ. Il ne déclenche aucun incident et ne représente aucune probabilité du jeu.</small>
    <div class="pc-scroll"></div>${destinations()}${btn("share","Prévisualiser la fiche choisie","pc-main")}`;
   const list=$(".pc-scroll"),share=delivery(panel),depth=$("input[type=number]"),kind=$(".kind");
@@ -67,22 +67,22 @@ export function localEvents({panel,events,run}){
     if(!depth.hidden)items=eligibleWaters(zone,depth.value===""?null:depth.valueAsNumber);
     else items=events.filter(e=>{
       if(e.annual){
-        if(zone&&zone!==e.nation)return false;
+        if(!matchesArea(e,zone)||restrictedFeast(e)&&!$(".reveal").checked)return false;
         if(kind.value==="days")return true;
         const occurrence=d&&holiday(e,d.year);
         return occurrence&&key(occurrence)===key(d);
       }
-      return kind.value==="today"&&d&&e.date&&key(e.date)<=key(d)&&key(d)<=key(e.endDate??e.date)
-        &&(!zone||[e.title,e.summary,e.source].join(" ").includes(zone));
-    }).map(e=>({...e,text:[e.summary,usages[e.id]].filter(Boolean).join(" "),mj:e.annual?"":"Historique MJ · contrôler les révélations avant tout partage."}));
+      return kind.value==="today"&&d&&matchesArea(e,zone)&&
+        (contextMonth(e,d)||e.date&&key(e.date)<=key(d)&&key(d)<=key(e.endDate??e.date));
+    }).map(e=>({...e,restricted:restrictedFeast(e),text:[contextMonth(e,d)||e.summary,usages[e.id]].filter(Boolean).join(" "),mj:restrictedFeast(e)?"Secret MJ · Amazonia, PDF 73":e.annual?"":contextMonth(e,d)?"Contexte du mois · jour inconnu, consulter avant partage.":"Historique MJ · contrôler les révélations avant tout partage."}));
     render();
   }
-  $(".zone").onchange=kind.onchange=depth.oninput=refresh;
+  $(".reveal").onchange=$(".zone").onchange=kind.onchange=depth.oninput=refresh;
   $('[data-pc="draw"]').onclick=()=>{refresh();if(items.length){items=[items[Math.floor(Math.random()*items.length)]];render();list.querySelector("input").checked=true;}};
   $('[data-pc="share"]').onclick=()=>run(()=>{
     const e=items[list.querySelector("input:checked")?.value];
     if(!e)throw Error("Choisissez une fiche.");
-    return share("Polaris · "+(e.when??e.nation),[{label:e.title,text:e.text}]);
+    return share("Polaris · "+(e.when??e.nation),[{label:e.title,text:e.text,restricted:e.restricted}]);
   });
   refresh();
 }

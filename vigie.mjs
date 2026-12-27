@@ -1,20 +1,20 @@
-import {active,api,check,btn,esc,fmt,key,options,confirm,MODULE} from "./core.mjs";
-import {wires,period,delivery,destinations,transmit,audience} from "./reseau.mjs";
+import {active,api,check,btn,esc,fmt,key,options,confirm,MODULE,restrictedFeast} from "./core.mjs";
+import {wires,period,available,permissions,reveal,delivery,destinations,transmit,audience} from "./reseau.mjs";
 import {upcoming,remaining,time} from "./agenda.mjs";
 import {holiday,usages} from "./milieu.mjs";
 
-export function edition(events,d,mode,a=api()){
+export function edition(events,d,mode,a=api(),release=false,secrets=false){
   const start=mode==="week"?a.addDays(d,-6):mode==="month"?{...d,day:1}:d;
   const within=t=>key(t)>=key(start)&&key(t)<=key(d);
   const items=[];
   for(const w of wires){
     const show=w.day?within(w):mode==="month"&&w.month===d.month&&w.year===d.year;
-    if(show)items.push({label:period(w)+" · Rumeur",text:w.text,source:w.source,note:w.truth,at:key(w)});
+    if(show&&available(w,d,release))items.push({label:period(w)+" · Rumeur",text:w.text,source:w.source,note:w.truth,at:key(w)});
   }
-  for(const e of events.filter(e=>e.annual)){
+  for(const e of events.filter(e=>e.annual&&(secrets||!restrictedFeast(e)))){
     for(let year=start.year;year<=d.year;year++){
       const t=holiday(e,year);
-      if(t&&within(t))items.push({label:fmt(t)+" · "+e.title,text:[e.summary,usages[e.id]].filter(Boolean).join(" "),source:e.source,at:key(t)});
+      if(t&&within(t))items.push({restricted:restrictedFeast(e),label:fmt(t)+" · "+e.title,text:[e.summary,usages[e.id]].filter(Boolean).join(" "),source:e.source,at:key(t)});
     }
   }
   return items.sort((x,y)=>x.at-y.at);
@@ -22,17 +22,17 @@ export function edition(events,d,mode,a=api()){
 export function gazette({events,panel,run}){
   if(!active()){panel.textContent="Sélectionnez le calendrier Polaris pour composer la gazette.";return;}
   panel.innerHTML=`<div class="pc-row"><strong>Gazette des profondeurs</strong><select class="period" aria-label="Période">${options([["day","Aujourd’hui"],["week","7 derniers jours"],["month","Mois en cours"]],"week")}</select>
-   ${btn("refresh","Actualiser")}</div><div class="pc-scroll"></div>
+   ${btn("refresh","Actualiser")}</div>${permissions()}${reveal()}<div class="pc-scroll"></div>
    ${destinations()}${btn("issue","Prévisualiser la gazette","pc-main")}
    <small>Seuls les titres et les textes cochés sont transmis. Les nouvelles datées au mois apparaissent dans le numéro mensuel. Contrôlez les régimes et la période de votre campagne.</small>`;
   const $=s=>panel.querySelector(s),send=delivery(panel);
   let rows=[],date;
   function refresh(){
     date=api().getCurrentDateTime();
-    rows=edition(events,date,$(".period").value);
+    rows=edition(events,date,$(".period").value,api(),$(".unlock").checked,$(".reveal").checked);
     $(".pc-scroll").innerHTML=rows.map((e,i)=>`<label class="pc-line"><input type="checkbox" value="${i}"><span><strong>${esc(e.label)}</strong>${esc(e.text)}<small>MJ · ${esc(e.source)} ${esc(e.note)}</small></span></label>`).join("")||"Aucune fête ou nouvelle documentée pour cette période.";
   }
-  $(".period").onchange=$('[data-pc="refresh"]').onclick=refresh;
+  $(".reveal").onchange=$(".unlock").onchange=$(".period").onchange=$('[data-pc="refresh"]').onclick=refresh;
   $('[data-pc="issue"]').onclick=()=>run(()=>{
     if(key(date)!==key(check().getCurrentDateTime())){refresh();return "La date a changé. Vérifiez la sélection.";}
     return send("Gazette des profondeurs · "+fmt(date),Array.from(panel.querySelectorAll(".pc-scroll :checked"),x=>rows[Number(x.value)]));

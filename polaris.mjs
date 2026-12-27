@@ -30,7 +30,7 @@ function timeline({panel,events,run,status}){
     <div class="pc-scroll"></div>
     <div class="pc-row"><select aria-label="Opération" class="mode">${options([["add","Importer les nouvelles notes"],["extend","Compléter les périodes 1.0.x"],["sync","Actualiser les notes gérées"],["remove","Retirer les notes gérées"]])}</select>
       ${btn("preview","Prévisualiser","pc-main")}</div>
-    <small>Notes secrètes. Les années filtrent les repères historiques. Les fêtes commencent durant l’année active. Une note modifiée reste protégée.</small>`;
+    <small>Notes secrètes. Les fêtes respectent leur année d’instauration connue. Une note modifiée reste protégée.</small>`;
   const $=s=>panel.querySelector(s), list=$(".pc-scroll");
   let shown=[],rows=[];
   const selected=()=>shown.filter(e=>list.querySelector(`[value="${e.id}"]`)?.checked);

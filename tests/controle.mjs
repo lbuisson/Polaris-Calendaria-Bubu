@@ -17,7 +17,7 @@ assert.equal(Object.keys(cal.days.values).length, 7);
 const months = Object.values(cal.months.values);
 assert.equal(months.reduce((sum,m)=>sum+m.days,0),365);
 assert.equal(months[1].leapDays,29);
-assert.equal(data.length,391);
+assert.equal(data.length,393);
 assert.equal(new Set(data.map(e=>e.title)).size,data.length);
 const annual = data.filter(e=>e.annual);
 const dated = data.filter(e=>e.date);
@@ -72,10 +72,10 @@ try {
  await run.installCalendar();
  assert.equal(added,1);
  const select=(kind,q="",nation="")=>run.selectEvents(data,q,kind,nation);
- assert.equal(select("history").length,329);
+ assert.equal(select("history").length,331);
  assert.equal(select("day").length,112);
- assert.equal(select("other").length,217);
- assert.equal(select("all").length,391);
+ assert.equal(select("other").length,219);
+ assert.equal(select("all").length,393);
  assert.equal(select("optional").length,4);
  assert.equal(select("day","23 juin 567").length,2);
  assert.equal(select("annual","","Hégémonie").length,15);
@@ -101,7 +101,7 @@ try {
   assert.equal(conditionTree.mode,"and");
   assert.deepEqual(conditionTree.children.map(c=>[c.field,c.value]),[["month",startDate.month],["day",startDate.day]]);
  }
- console.log("OK · 391 entrées · reprise, migration et import répété · 112 dates et 58 fêtes");
+ console.log("OK · 393 entrées · reprise, migration et import répété · 112 dates et 58 fêtes");
 } finally {
  for(const k of Object.keys(mocks)){
    if(saved[k])Object.defineProperty(globalThis,k,saved[k]);

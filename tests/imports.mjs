@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { manage,selectEvents,interval,config,CALENDAR,inspect,inventory } from "../core.mjs";
 const data=JSON.parse(readFileSync(new URL("../chronologie.json",import.meta.url)));
-assert.equal(new Set(data.map(e=>e.id)).size,391);
+assert.equal(new Set(data.map(e=>e.id)).size,393);
 assert.equal(selectEvents(data,"","range").length,5);
 assert.equal(selectEvents(data,"","day","",567,567,"Foreurs").length,2);
 assert.deepEqual(interval(data[149]),[567,568]);

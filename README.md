@@ -1,4 +1,4 @@
-# Polaris-Calendaria-Bubu 2.0.1
+# Polaris-Calendaria-Bubu 2.1.0
 
 <!-- Github-Stats-Bubu · Conserver ce bloc lors des mises à jour. Avant toute suppression de publication, suivre https://github.com/lbuisson/Github-Stats-Bubu/blob/main/MAINTENANCE.md -->
 [![Téléchargements ZIP cumulés](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-total.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Téléchargements ZIP de la version actuelle](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-version.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Nouveaux téléchargements ZIP sur 30 jours](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-30j.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules)
@@ -6,7 +6,7 @@
 [Statistiques et historique des téléchargements](https://github.com/lbuisson/Github-Stats-Bubu#readme) · Relevé quotidien des ZIP, mises à jour comprises.
 <!-- /Github-Stats-Bubu -->
 
-**Foundry VTT 14 · Calendaria 1.4.13 ou version compatible plus récente · Français · 26 décembre 2026**
+**Foundry VTT 14 · Calendaria 1.4.13 ou version compatible plus récente · Français · 27 décembre 2026**
 
 [💗 Soutenir mon travail sur GitHub Sponsors](https://github.com/sponsors/lbuisson?utm_source=chatgpt.com)
 
@@ -18,12 +18,12 @@ Préparez vos campagnes de Polaris 3.1 avec une chronologie documentée, des fê
 | --- | --- |
 | Le module est absent du serveur | [Première installation](#première-installation) |
 | Le module est installé et vous ouvrez un nouveau monde | [Activation dans le monde](#activation-dans-le-monde) |
-| Vous utilisez déjà la 2.0.0 ou la 1.0.x | [Mise à jour](#mise-à-jour) |
+| Vous utilisez déjà une version antérieure | [Mise à jour](#mise-à-jour) |
 | Une commande manque ou le calendrier reste inactif | [Dépannage](#dépannage) |
 
 Le MJ retrouve les deux guides dans **Roue dentée → Paramètres de la partie → Polaris-Calendaria-Bubu → Première installation** ou **Mise à jour**.
 
-[Journal des modifications](#journal-des-modifications) · [Notes accessibles depuis le manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v2.0.1)
+[Journal des modifications](#journal-des-modifications) · [Notes accessibles depuis le manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v2.1.0)
 
 ## Première installation
 
@@ -69,7 +69,7 @@ Ajouter le calendrier enregistre sa définition. Le choisir dans Calendaria l’
 
 ### Premier import facultatif
 
-Vous pouvez consulter les 391 entrées sans rien importer. Pour afficher des notes dans Calendaria, utilisez le compte du MJ actif et effectuez deux sélections séparées.
+Vous pouvez consulter les 393 entrées sans rien importer. Pour afficher des notes dans Calendaria, utilisez le compte du MJ actif et effectuez deux sélections séparées.
 
 1. Dans **Ouvrir la chronologie → Chronologie**, choisissez **Dates précises**. Videz la recherche et les champs d’année et sélectionnez **Toutes les zones** pour voir les 112 entrées datées. Vous pouvez aussi filtrer la liste.
 2. Cochez les lignes voulues ou **Tout cocher**. Choisissez **Importer les nouvelles notes → Prévisualiser**, relisez la sélection puis cliquez sur **Confirmer**. Attendez le bilan avant de fermer.
@@ -85,14 +85,14 @@ Les notes sont secrètes par défaut. La vue **Tout consulter** permet uniquemen
 1. Notez la version actuelle et prévenez les joueurs avant de fermer le monde. Depuis la roue dentée, revenez à **Accueil de Foundry VTT** avec les droits d’administration.
 2. Dans **Mondes**, faites un clic droit sur le monde concerné → **Créer une sauvegarde**. Confirmez et attendez la fin de la sauvegarde. Répétez pour les autres mondes concernés.
 3. Ouvrez **Modules**, recherchez **Polaris-Calendaria-Bubu** et cliquez sur les **flèches circulaires** de sa fiche. L’infobulle indique **Effectuer la mise à jour si elle est disponible**. Cette commande cible uniquement le module sélectionné.
-4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette publication, vous devez voir **2.0.1**. Le manifeste stable reste identique.
+4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette publication, vous devez voir **2.1.0**. Le manifeste stable reste identique.
 5. Relancez le monde en MJ. Vérifiez les trois modules dans **Gestion des modules**. Dans **Paramètres de la partie → Polaris-Calendaria-Bubu → Mise à jour**, vérifiez la version, le calendrier actif et la date. Contrôlez une note ou une échéance déjà connue dans Calendaria.
 
 ### Que faire de mes notes existantes ?
 
-**Depuis la 2.0.0** — La mise à jour est terminée. Gardez le calendrier, les notes et les échéances. Il n’y a rien à réimporter. L’identifiant du module reste `polaris-calendaria` et celui du calendrier reste `custom-polaris`.
+**Depuis la 2.0.0 ou une version 2.x antérieure** — La mise à jour est terminée. Gardez le calendrier, les notes et les échéances. Il n’y a rien à réimporter. L’identifiant du module reste `polaris-calendaria` et celui du calendrier reste `custom-polaris`.
 
-**Depuis la 1.0.0 ou la 1.0.1** — Passez directement à la 2.0.1. Si vous aviez déjà importé les événements, vous pouvez compléter les dates de fin de cinq périodes.
+**Depuis la 1.0.0 ou la 1.0.1** — Passez directement à la 2.1.0. Si vous aviez déjà importé les événements, vous pouvez compléter les dates de fin de cinq périodes.
 
 1. Ouvrez **Chronologie → Périodes datées**, videz les filtres et cliquez sur **Tout cocher**.
 2. Choisissez **Compléter les périodes 1.0.x → Prévisualiser**. Contrôlez les titres puis confirmez. Les notes anciennes reconnues conservent leur texte.
@@ -133,16 +133,20 @@ Les notes sont secrètes par défaut. La vue **Tout consulter** permet uniquemen
 | Contenu | Entrées | Traitement |
 | --- | ---: | --- |
 | Dates précises | 112 | 107 journées et 5 périodes inclusives |
-| Autres repères historiques | 217 | Consultation sans jour inventé |
+| Autres repères historiques | 219 | Consultation sans jour inventé |
 | Fêtes nationales | 58 | Récurrence annuelle dans six nations |
 | Scénario et campagne | 4 | Consultation séparée |
-| **Total** | **391** | **170 notes importables** |
+| **Total** | **393** | **170 notes importables** |
 
 Les 29 dépêches et 12 fiches maritimes complètent ces entrées. Les années filtrent l’histoire. Les fêtes commencent durant l’année active ou à la borne historique connue si elle est ultérieure. Le MJ vérifie leur pertinence selon le régime politique de sa campagne.
 
 **Importer** ignore les notes déjà reconnues. **Actualiser** et **Retirer** ciblent uniquement les notes créées et identifiées par la nouvelle version. Le module protège les notes modifiées, les doublons ambigus et les journaux à plusieurs pages. Le retrait est définitif dans Calendaria. Les échéances personnelles restent séparées. Fermer la fenêtre suspend un import après la note en cours.
 
 Les notes issues de la 1.0.x sans identifiant sont reconnues par titre et date. Une ancienne note renommée ou déplacée peut échapper à la détection. Vérifiez la prévisualisation. Un seul MJ doit conduire l’import.
+
+### Contexte et secrets
+
+**En cours dans la partie** présente les faits du jour, les périodes en cours et les repères du mois sans leur attribuer de jour. Les rumeurs de milieu et de fin de mois restent bloquées le premier jour. Le MJ confirme leur circulation selon sa campagne. Les quatre fêtes d’Amazonia nécessitent une sélection explicite et une seconde confirmation avant partage aux joueurs. Les notes importées restent secrètes.
 
 ### Informations des joueurs
 
@@ -173,6 +177,18 @@ Les autres durées proviennent du MJ. Le module ne change ni stocks, ni santé, 
 ## Journal des modifications
 
 Les dates correspondent aux versions du code dans Git. Les étapes intermédiaires sont incluses pour que les MJ qui sautent plusieurs versions puissent retrouver les changements qui concernent leur campagne.
+
+### 2.1.0 · 27 décembre 2026
+
+**Corrections** — Les filtres appliquent les bornes des fêtes et distinguent mieux le lieu de la source. Les nouvelles mensuelles attendent le choix du MJ. Les fêtes secrètes d’Amazonia sont masquées dans les sélections partageables.
+
+**Nouveautés** — Klan et Béring rejoignent la chronologie. La vue locale présente le contexte du mois, dont la réouverture d’Oursa.
+
+**Pour le MJ** — Dans Fêtes et navigation, choisissez En cours dans la partie. Utilisez les cases de confirmation pour autoriser une révélation.
+
+**Migration** — Depuis la 2.0.0 ou une version 2.x ultérieure, conservez vos notes et vos échéances. Aucun nouvel import requis.
+
+**Compatibilité** — Foundry VTT 14, Calendaria 1.4.13 minimum et 3DS:ATLAS. Moteur de Calendaria 1.5.0 contrôlé. Manifeste stable inchangé.
 
 ### 2.0.1 · 26 décembre 2026
 
@@ -242,7 +258,7 @@ node tests/guide.mjs
 CALENDARIA_DIR="/chemin/vers/Data/modules/calendaria" node tests/calendaria.mjs
 ```
 
-Les tests isolés utilisent les fonctions de dates et de récurrence de Calendaria 1.4.14 et une simulation de l’interface Foundry. Pour la recette en jeu, vérifier sur une copie de monde la persistance après rechargement, les droits d’un compte joueur et la réception des messages ciblés. Contrôler Horn du 6 au 22 octobre 567, son absence le 23 et l’année suivante, puis la répétition d’une fête.
+Les tests isolés utilisent les fonctions de dates et de récurrence de Calendaria 1.5.0 et une simulation de l’interface Foundry. Pour la recette en jeu, vérifier sur une copie de monde la persistance après rechargement, les droits d’un compte joueur et la réception des messages ciblés. Contrôler Horn du 6 au 22 octobre 567, son absence le 23 et l’année suivante, puis la répétition d’une fête.
 
 ## Crédits
 
