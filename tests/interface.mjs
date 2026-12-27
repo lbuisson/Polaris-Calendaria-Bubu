@@ -13,6 +13,11 @@ const users=[gm,{id:"a",name:"A",character:pj},{id:"b",name:"B"}];users.activeGM
 const scene={documentName:"Scene",name:"Pont",uuid:"Scene.station",getFlag:()=>({level:"N1"})};
 globalThis.game={user:gm,actors:[pj,{uuid:"Actor.ship",type:"vehicle",name:"Navire",system:{vehicleInfo:{speed:"12"}}}],users,scenes:[scene],
  messages:[],settings:{register:(m,k,o)=>settings.set(k,o.default),registerMenu:()=>{},get:(m,k)=>settings.get(k),set:(m,k,v)=>settings.set(k,v)}};
+game.journal=[];
+globalThis.JournalEntry={create:async opts=>{
+ const doc={...opts,getFlag(m,k){return this.flags[m]?.[k]},async setFlag(m,k,v){this.flags[m][k]=v;return this;}};
+ game.journal.push(doc);return doc;
+}};
 globalThis.Hooks={once:(k,f)=>k==="init"?f():null,on:(k,f)=>listeners[k]=f};
 globalThis.ChatMessage={create:async r=>{sent.push(r);return r;}};
 globalThis.ui={notifications:{error:t=>{throw Error(t);}}};
@@ -60,9 +65,22 @@ await listeners.updateWorldTime(t,86400);
 await new Promise(r=>setImmediate(r));
 assert.equal(sent.length,oldCount+1);
 assert.deepEqual(sent.at(-1).whisper,["gm"]);
+game.messages.some=()=>false;
 await listeners.updateWorldTime(t,86400);
 await new Promise(r=>setImmediate(r));
 assert.equal(sent.length,oldCount+1);
+assert.equal(game.journal.length,1);assert.equal(game.journal[0].ownership.default,0);
+Object.assign(d,{year:568,month:10,day:25});
+await go("1");
+$(".place").value="Groupe A · Nazca";$(".basin").value="Ligue Rouge";
+$(".members input").checked=true;await go("saveGroup");choose(".wire","seyar");
+assert($('[data-pc="send"]').disabled);
+$(".unlock").checked=true;$(".unlock").onchange();choose(".audience","group");
+await go("send");assert.deepEqual(sent.at(-1).whisper,["gm","a"]);
+assert(!sent.at(-1).content.includes("septembre"));
+await go("4");assert($(".history").textContent.includes("Seyar"));
+assert($(".history").textContent.includes("Nazca"));
+Object.assign(d,{year:567,month:9,day:12});
 const {clock}=await import("../vigie.mjs");
 settings.set("clock",true);clock();assert(document.getElementById("pc-clock").textContent.includes("Navire"));
 game.user=users[1];clock();assert(!document.getElementById("pc-clock").textContent.includes("Navire"));

@@ -62,3 +62,9 @@ La veille automatisée retient les dates de diffusion explicites du 12 septembre
 - République du Corail, PDF 19. Une seule explosion à Azuria, deux interprétations. Jour de la Mère à partir de 568.
 - Hégémonie, PDF 30 et 249. Bermude relève de l’Hégémonie. Amazonia, PDF 21–22 et 73. Les quatre fêtes de la partie MJ sont séparées de la reconnaissance publique.
 - Univers, PDF 17 et 87–88. Le jour d’une diffusion mensuelle reste au choix du MJ. Le blocage du premier jour pour les mentions de milieu et fin de mois est une précaution d’interface.
+
+## Dépêches 2.2.0
+
+- Univers, PDF 17, 87–88, Hégémonie, PDF 29 et Ligue Rouge, PDF 26–27. Treize sujets supplémentaires du circuit de la Ligue, dont huit dont la vérité relève du MJ. Les paragraphes sur les manœuvres, les tirs orbitaux, l’amirauté, la victoire revendiquée et Seyar précisent ce qui est avéré ou partiel.
+- Valastor et l’officier arrêté suivent des périodes de circulation différentes dans les deux nations. Les circuits sont des filtres éditoriaux. Aucun temps de propagation arbitraire n’est calculé.
+- Alliance Polaire, PDF 19 et République du Corail, PDF 19. Rumeur du prophète et deux interprétations de l’explosion à Azuria. Union Méditerranéenne, PDF 34 et Livre noir, PDF 27. Les repères imprécis restent dans les notes du MJ.

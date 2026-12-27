@@ -45,3 +45,7 @@
 .pc-guide code{color:var(--paper);background:var(--steel)}
 .pc-guide nav button{flex:1}
 .pc-guide .pc-row:last-child{padding-top:8px;border-top:1px solid #345365}
+.pc-app details{margin:8px 0;padding:7px 10px;border:1px solid #345365;border-radius:5px}
+.pc-app summary{cursor:pointer;color:var(--ice)}
+.pc-app .members label{display:inline-block;margin:4px 10px 4px 0}
+.pc-app .history .pc-scroll{max-height:24vh}

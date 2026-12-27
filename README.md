@@ -1,4 +1,4 @@
-# Polaris-Calendaria-Bubu 2.1.0
+# Polaris-Calendaria-Bubu 2.2.0
 
 <!-- Github-Stats-Bubu · Conserver ce bloc lors des mises à jour. Avant toute suppression de publication, suivre https://github.com/lbuisson/Github-Stats-Bubu/blob/main/MAINTENANCE.md -->
 [![Téléchargements ZIP cumulés](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-total.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Téléchargements ZIP de la version actuelle](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-version.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Nouveaux téléchargements ZIP sur 30 jours](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-30j.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules)
@@ -23,7 +23,7 @@ Préparez vos campagnes de Polaris 3.1 avec une chronologie documentée, des fê
 
 Le MJ retrouve les deux guides dans **Roue dentée → Paramètres de la partie → Polaris-Calendaria-Bubu → Première installation** ou **Mise à jour**.
 
-[Journal des modifications](#journal-des-modifications) · [Notes accessibles depuis le manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v2.1.0)
+[Journal des modifications](#journal-des-modifications) · [Notes accessibles depuis le manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v2.2.0)
 
 ## Première installation
 
@@ -85,14 +85,14 @@ Les notes sont secrètes par défaut. La vue **Tout consulter** permet uniquemen
 1. Notez la version actuelle et prévenez les joueurs avant de fermer le monde. Depuis la roue dentée, revenez à **Accueil de Foundry VTT** avec les droits d’administration.
 2. Dans **Mondes**, faites un clic droit sur le monde concerné → **Créer une sauvegarde**. Confirmez et attendez la fin de la sauvegarde. Répétez pour les autres mondes concernés.
 3. Ouvrez **Modules**, recherchez **Polaris-Calendaria-Bubu** et cliquez sur les **flèches circulaires** de sa fiche. L’infobulle indique **Effectuer la mise à jour si elle est disponible**. Cette commande cible uniquement le module sélectionné.
-4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette publication, vous devez voir **2.1.0**. Le manifeste stable reste identique.
+4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette publication, vous devez voir **2.2.0**. Le manifeste stable reste identique.
 5. Relancez le monde en MJ. Vérifiez les trois modules dans **Gestion des modules**. Dans **Paramètres de la partie → Polaris-Calendaria-Bubu → Mise à jour**, vérifiez la version, le calendrier actif et la date. Contrôlez une note ou une échéance déjà connue dans Calendaria.
 
 ### Que faire de mes notes existantes ?
 
 **Depuis la 2.0.0 ou une version 2.x antérieure** — La mise à jour est terminée. Gardez le calendrier, les notes et les échéances. Il n’y a rien à réimporter. L’identifiant du module reste `polaris-calendaria` et celui du calendrier reste `custom-polaris`.
 
-**Depuis la 1.0.0 ou la 1.0.1** — Passez directement à la 2.1.0. Si vous aviez déjà importé les événements, vous pouvez compléter les dates de fin de cinq périodes.
+**Depuis la 1.0.0 ou la 1.0.1** — Passez directement à la 2.2.0. Si vous aviez déjà importé les événements, vous pouvez compléter les dates de fin de cinq périodes.
 
 1. Ouvrez **Chronologie → Périodes datées**, videz les filtres et cliquez sur **Tout cocher**.
 2. Choisissez **Compléter les périodes 1.0.x → Prévisualiser**. Contrôlez les titres puis confirmez. Les notes anciennes reconnues conservent leur texte.
@@ -138,7 +138,7 @@ Les notes sont secrètes par défaut. La vue **Tout consulter** permet uniquemen
 | Scénario et campagne | 4 | Consultation séparée |
 | **Total** | **393** | **170 notes importables** |
 
-Les 29 dépêches et 12 fiches maritimes complètent ces entrées. Les années filtrent l’histoire. Les fêtes commencent durant l’année active ou à la borne historique connue si elle est ultérieure. Le MJ vérifie leur pertinence selon le régime politique de sa campagne.
+Les 45 dépêches et 12 fiches maritimes complètent ces entrées. Les années filtrent l’histoire. Les fêtes commencent durant l’année active ou à la borne historique connue si elle est ultérieure. Le MJ vérifie leur pertinence selon le régime politique de sa campagne.
 
 **Importer** ignore les notes déjà reconnues. **Actualiser** et **Retirer** ciblent uniquement les notes créées et identifiées par la nouvelle version. Le module protège les notes modifiées, les doublons ambigus et les journaux à plusieurs pages. Le retrait est définitif dans Calendaria. Les échéances personnelles restent séparées. Fermer la fenêtre suspend un import après la note en cours.
 
@@ -148,9 +148,15 @@ Les notes issues de la 1.0.x sans identifiant sont reconnues par titre et date. 
 
 **En cours dans la partie** présente les faits du jour, les périodes en cours et les repères du mois sans leur attribuer de jour. Les rumeurs de milieu et de fin de mois restent bloquées le premier jour. Le MJ confirme leur circulation selon sa campagne. Les quatre fêtes d’Amazonia nécessitent une sélection explicite et une seconde confirmation avant partage aux joueurs. Les notes importées restent secrètes.
 
+### Groupes et gazette locale
+
+Dans **Dépêches** ou **Gazette**, ouvrez **Groupes et escales**, saisissez par exemple le nom du groupe et son port, choisissez la zone et cochez les comptes concernés. Enregistrez puis sélectionnez cette escale. La liste présente le circuit documenté de la région. Pour une zone sans dépêche, revenez à **Toutes les zones** afin de choisir une information à transmettre manuellement. Choisissez explicitement **Groupe de l’escale** pour les destinataires. Le canal par défaut reste secret.
+
+**Historique MJ** garde les textes transmis, le lieu, les destinataires et la date. Un avertissement précède un nouvel envoi aux mêmes joueurs. **Marquer comme erreur** rectifie le registre sans effacer le chat. Le journal privé **Polaris · Registre du MJ** appartient au monde. Gardez-le privé et conservez-le lors des mises à jour. Les anciens envois manuels ne peuvent pas être reconstruits.
+
 ### Informations des joueurs
 
-Le canal initial est **Secret · MJ**. **Confidentiel** cible les comptes cochés. **Régional** utilise le pays d’origine du personnage affecté au compte, avec correspondance du libellé. Les MJ reçoivent aussi les envois ciblés. Sans destinataire valide, l’envoi est annulé. **Public** concerne toute la table. Relisez le message et les destinataires avant confirmation, notamment si vous partagez un événement historique.
+Le canal initial est **Secret · MJ**. **Confidentiel** cible les comptes cochés. **Origine** utilise le pays d’origine du personnage affecté au compte, avec correspondance du libellé. Les MJ reçoivent aussi les envois ciblés. Sans destinataire valide, l’envoi est annulé. **Public** concerne toute la table. Relisez le message et les destinataires avant confirmation, notamment si vous partagez un événement historique.
 
 Les fiches de contrôle et les notes secrètes sont destinées au MJ. Les fichiers installés et le dépôt public contiennent les résumés historiques et révèlent des éléments de *Domination*. Conservez les secrets propres à votre campagne dans des notes privées du monde.
 
@@ -160,7 +166,7 @@ Chaque utilisateur peut activer son horloge dans les paramètres. Les raccourcis
 
 Le MJ peut choisir le rythme d’une station, d’une grande cité, d’Équinoxe, de ses ambassades ou de la capitale du Corail. Renseignez les horaires de campagne pour les profils avec alternance. Le module ne modifie aucun éclairage de scène.
 
-La **veille automatique** est facultative. Quand l’heure avance, les MJ reçoivent les nouvelles dont le jour de diffusion est explicite. Le contrôle des doublons utilise les messages conservés. Une rumeur datée seulement au mois reste au choix du MJ. Les joueurs ne reçoivent aucune diffusion automatique.
+La **veille automatique** est facultative. Quand l’heure avance, les MJ reçoivent les nouvelles dont le jour de diffusion est explicite. Le contrôle des doublons consulte le registre MJ et les anciens messages encore présents. Une rumeur datée seulement au mois reste au choix du MJ. Les joueurs ne reçoivent aucune diffusion automatique.
 
 ### Personnages, véhicules et stations
 
@@ -177,6 +183,16 @@ Les autres durées proviennent du MJ. Le module ne change ni stocks, ni santé, 
 ## Journal des modifications
 
 Les dates correspondent aux versions du code dans Git. Les étapes intermédiaires sont incluses pour que les MJ qui sautent plusieurs versions puissent retrouver les changements qui concernent leur campagne.
+
+### 2.2.0 · 27 décembre 2026
+
+**Nouveautés** — 45 dépêches au total. Treize sujets du circuit de la Ligue, une rumeur polarienne et deux versions de l’explosion d’Azuria rejoignent le catalogue. Groupes, escales, circulation régionale et historique des envois sont disponibles dans Dépêches et Gazette.
+
+**Pour le MJ** — Enregistrez le nom, la zone et les membres d’une escale. Vérifiez le canal et les destinataires dans l’aperçu. Le choix Origine reste indépendant de l’escale.
+
+**Migration** — Depuis la 2.0.0 ou une version 2.x ultérieure, conservez vos notes et vos échéances. Aucun nouvel import requis. Le registre privé est créé à la première utilisation.
+
+**Compatibilité** — Foundry VTT 14, Calendaria 1.4.13 minimum et 3DS:ATLAS. Moteur de Calendaria 1.5.0 contrôlé. Manifeste stable inchangé.
 
 ### 2.1.0 · 27 décembre 2026
 

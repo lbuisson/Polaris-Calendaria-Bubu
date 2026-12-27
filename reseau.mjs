@@ -1,3 +1,4 @@
+import {readLedger,record,places,groupAt,bindPlaces,history} from "./registre.mjs";
 import {check,active,api,esc,fmt,months,key,options,confirm,btn,norm,MODULE} from "./core.mjs";
 // La date de diffusion et la date du fait sont deux informations distinctes.
 // Un mois seul ne déclenche jamais une publication automatique.
@@ -36,6 +37,49 @@ export const wires=[
   id,year,month,day,text,truth,source,fact,auto:id==="fil10"||id==="fil25",
   phase:({fil1:"Fin",fil4:"Fin",fil5:"Début",fil6:"Début",fil14:"Fin",fil27:"Mi",fil28:"Fin"})[id]
 }));
+const LR="Ligue Rouge",HE="Hégémonie",U88="Univers · PDF 87–88",choice="La vérité est laissée au MJ.";
+const supplement=[
+ ["flottes",567,10,"Les flottes hégémoniennes en manœuvre menaceraient la Ligue.", "Mouvements confirmés de 567 à fin 568."],
+ ["orbite",567,10,"Des tirs orbitaux ont été repérés en Amérique du Sud.","Tirs de juillet et août 567. Rapprochement avec la chronologie générale.","pa0146"],
+ ["dame",567,10,"Près d’Oneral, des témoins disent avoir vu la Dame des Profondeurs. Ils craignent pour la cité.",choice],
+ ["rift",567,11,"Des accrochages opposeraient les États du Rift au royaume de l’Indus.",choice],
+ ["amiraute",568,1,"L’amirauté et le palais du Premier Citoyen connaissent une activité inhabituelle.","Attestée à partir du 23 décembre 567.","pa0194","Début"],
+ ["victoire",568,1,"La Ligue revendique une victoire navale dans le sud face à l’Hégémonie.","Version partielle des événements du 8 janvier 568.",null,"Fin"],
+ ["vrama",568,3,"Des créatures gigantesques auraient été aperçues près de Vrama.",choice+" Aucun lien établi avec la baleine d’août."],
+ ["cap",568,6,"Une maladie virulente toucherait une station de la Fédération du Cap.",choice],
+ ["proteus",568,7,"La sécurité de plusieurs villes de la Ligue aurait affronté des proteus.",choice],
+ ["eclaireurs",568,9,"Des éclaireurs d’Amazonia auraient attaqué des troupes de surface de la Ligue.",choice],
+ ["seyar",568,10,"Les autorités offriraient une récompense pour des renseignements sur le pirate Seyar. Il détiendrait des informations sur la dégénérescence génétique.","Découverte confirmée en septembre 568. Diffusion fin octobre.",null,"Fin"],
+ ["pretres",568,12,"Des prêtres du Trident seraient morts d’hémorragies cérébrales.",choice],
+ ["tasmanie",568,12,"Des marins signalent des attaques d’hommes-poissons en mer de Tasmanie.",choice],
+ ["prophete",568,12,"Dans les villes polariennes, on évoque un prophète parmi les cyborgs.","Rumeur. Ne pas en déduire une identité.",null,null,"Alliance Polaire","Alliance Polaire · PDF 19"],
+ ["azuria-info",568,12,"À Azuria, les autorités privilégient l’accident pour expliquer la destruction d’un laboratoire.","Thèse officielle, à distinguer de la rumeur.","pa0256",null,"République du Corail","République du Corail · PDF 19"],
+ ["azuria-rumeur",568,12,"Des dissidents seraient impliqués dans l’explosion du laboratoire d’Azuria.","Attribution non confirmée. Un seul incident.","pa0256",null,"République du Corail","République du Corail · PDF 19"]
+];
+for(const [id,year,month,text,truth,fact,phase,zone=LR,source] of supplement){
+  wires.push({id,year,month,day:0,text,truth,fact,phase,zone,auto:false,
+    source:source??U88+" · Ligue Rouge PDF "+(year===567?26:27)});
+}
+// Les contextes des deux chapitres sont des circuits de diffusion, pas des frontières physiques.
+export function regional(zone=""){
+  const list=[];
+  for(const w of wires){
+    const shift=zone===LR&&["fil9","fil13"].includes(w.id);
+    if(w.zone&&zone&&w.zone!==zone)continue;
+    if(zone&&!w.zone){
+      const inLigue=w.source.includes("PDF 88")||w.source.includes("PDF 87")||["fil15","fil21"].includes(w.id);
+      if(zone===LR&&!inLigue||zone===HE&&!w.source.includes("PDF 17")&&!w.source.includes("Hégémonie"))continue;
+      if(zone!==HE&&zone!==LR)continue;
+    }
+    list.push(shift?{...w,month:w.month+1}:w);
+  }
+  return list.sort((a,b)=>key(a)-key(b));
+}
+export const editorial=[
+ "Union Méditerranéenne · PDF 34 — En 568, le retour de la Voix Divine est évoqué sans mois précis. Fin 568, un mariage est envisagé. L’annonce de 571 (Livre noir, PDF 27) ne confirme pas sa célébration en 586.",
+ "Sécession orbitale · Deux mentions à arbitrer, janvier 567 dans Univers 17 et Hégémonie 29, janvier 568 dans Univers 88 et Ligue Rouge 27.",
+ "Foreurs · Univers 17 et Hégémonie 29 situent la nouvelle d’une offensive contre eux en décembre 567 et janvier 568. Hégémonie 30 décrit une attaque en sens inverse."
+];
 export const period=w=>w.day?fmt(w):[w.phase,months[w.month-1],w.year].filter(Boolean).join(" ");
 export function available(w,d,release=false){
   if(w.day)return key(w)<=key(d);
@@ -64,49 +108,66 @@ export async function transmit(title,items,to,flags={}){
   if(!items.length||!Array.isArray(to.whisper)||(!to.whisper.length&&to.names!=="Tout le monde"))throw Error("Vérifiez la sélection.");
   return ChatMessage.create({speaker:{alias:"Polaris · Équinoxe"},content:card(title,items),whisper:to.whisper,flags:{[MODULE]:flags}});
 }
-export function destinations(){
+export function destinations(groups=false){
   const players=Array.from(game.users).filter(u=>!u.isGM);
   const regions=[...new Set(players.map(origin).filter(Boolean))];
-  return `<div class="pc-row"><select class="audience" aria-label="Diffusion">${options([["secret","Secret · MJ"],["private","Confidentiel"],["region","Régional"],["public","Public"]])}</select>
+  return `<div class="pc-row"><select class="audience" aria-label="Diffusion">${options([["secret","Secret · MJ"],["private","Confidentiel"],["region","Origine"],...(groups?[["group","Groupe de l’escale"]]:[]),["public","Public"]])}</select>
    <select aria-label="Origine du personnage" class="country" hidden>${options(regions.map(n=>[n,n]))}</select>
    <span class="targets" hidden>${players.map(u=>`<label><input type="checkbox" value="${esc(u.id)}"> ${esc(u.name)}</label>`).join(" ")}</span></div>`;
 }
-export function delivery(panel) {
-  const $=s=>panel.querySelector(s), mode=$(".audience");
+export function delivery(panel,run) {
+  const $=s=>panel.querySelector(s),mode=$(".audience");
   mode.onchange=()=>{$(".country").hidden=mode.value!=="region";$(".targets").hidden=mode.value!=="private";};
+  const paint=$(".history")?history(panel,run):null;
   return async(title,items)=>{
-    check();
-    const to=audience(mode.value,Array.from(panel.querySelectorAll(".targets :checked"),x=>x.value),$(".country").value);
+    const date={...check().getCurrentDateTime()},group=groupAt(panel);
     if(!items.length||items.some(x=>!x.text.trim()))throw Error("Choisissez au moins un texte.");
+    if(mode.value==="group"&&!group)throw Error("Sélectionnez une escale.");
+    const to=mode.value==="group"?audience("private",group.ids):audience(mode.value,Array.from(panel.querySelectorAll(".targets :checked"),x=>x.value),$(".country").value);
+    const recipients=to.whisper.length?to.whisper:Array.from(game.users,u=>u.id);
+    const place=group?.name??"";
+    const rows=items.filter(x=>x.id).map(x=>({date,id:x.id,text:x.text,label:x.label,place,to:to.names,ids:recipients}));
+    const prior=readLedger("deliveries");
+    const repeated=rows.filter(x=>prior.some(r=>!r.voided&&r.id===x.id&&r.ids.some(id=>x.ids.includes(id)&&!game.users.find(u=>u.id===id)?.isGM)));
+    if(repeated.length&&!await confirm("Nouvel envoi volontaire",repeated.length+" sujet(s) déjà transmis à au moins un de ces joueurs. Répéter ?"))return "Annulé.";
     if(!await confirm("Diffuser · "+to.names,items.map(x=>x.label+" — "+x.text).join(" / ")))return "Envoi annulé.";
-    if(items.some(x=>x.restricted)&&to.whisper.some(id=>!Array.from(game.users).find(u=>u.id===id)?.isGM)||items.some(x=>x.restricted)&&!to.whisper.length){
-      if(!await confirm("Secret d’Amazonia","Ces fêtes sont réservées au MJ. Confirmer leur révélation aux destinataires sélectionnés ?"))return "Envoi annulé.";
-    }
+    if(items.some(x=>x.restricted)&&mode.value!=="secret"&&!await confirm("Secret d’Amazonia","Ces fêtes sont réservées au MJ. Confirmer leur révélation ?"))return "Envoi annulé.";
+    if(key(date)!==key(check().getCurrentDateTime()))throw Error("Date modifiée. Relisez la sélection.");
     if(!await transmit(title,items,to))throw Error("Envoi non confirmé.");
+    if(rows.length){
+      try{await record("deliveries",all=>all.concat(rows));paint?.();}
+      catch(e){throw Error("Message envoyé mais registre non actualisé. "+e.message);}
+    }
     return "Message envoyé · "+to.names;
   };
 }
 export function news({panel,events,run}){
   const $=s=>panel.querySelector(s);
-  panel.innerHTML=`<div class="pc-row"><select class="wire pc-grow" aria-label="Dépêche"></select>
+  panel.innerHTML=`${places()}<div class="pc-row"><select class="wire pc-grow" aria-label="Dépêche"></select>
   <label><input type="checkbox" class="archives"> Inclure le futur pour préparer</label></div>
   ${permissions()}<div class="pc-card"></div><label>Texte à transmettre<textarea rows="3"></textarea></label>
-  ${destinations()}${btn("send","Prévisualiser et transmettre","pc-main")}
-  <small>La date indiquée est celle de circulation. Si seul le mois est connu, le MJ choisit le moment. La fiche de contrôle reste privée.</small>`;
-  const wire=$(".wire"), edit=$("textarea"), send=delivery(panel);
-  const current=()=>wires.find(w=>w.id===wire.value);
+  ${destinations(true)}${btn("send","Prévisualiser et transmettre","pc-main")}
+  <small>La date indiquée est celle de circulation. Si seul le mois est connu, le MJ choisit le moment. La fiche de contrôle reste privée. Seuls les circuits documentés sont affichés par escale.</small>
+  <details class="history"></details><details><summary>Repères MJ sans diffusion automatique</summary>${editorial.map(t=>"<p>"+esc(t)+"</p>").join("")}</details>`;
+  const wire=$(".wire"), edit=$("textarea"), send=delivery(panel,run);
+  const local=()=>regional(groupAt(panel)?.zone);
+  const current=()=>local().find(w=>w.id===wire.value);
   const eligible=w=>active()&&available(w,api().getCurrentDateTime(),$(".unlock").checked);
   function display(){
     const w=current(),e=events.find(e=>e.id===w?.fact);
-    $(".pc-card").innerHTML=w?`<header>MJ · ${esc(w.source)}</header>${esc(w.truth)}${e?`<small>Fait · ${esc(e.when)} · ${esc(e.title)}</small>`:""}`:"Aucune dépêche disponible à cette date.";
+    $(".pc-card").innerHTML=w?`<header>MJ · ${esc(w.source)}</header>${esc(w.truth)}${e?`<small>Fait · ${esc(e.when)} · ${esc(e.title)}</small>`:""}${eligible(w)?"":"<small>Préparation uniquement · vérifiez la période et confirmez la circulation.</small>"}`:"Aucune dépêche documentée pour cette sélection.";
     edit.value=w?.text??"";$('[data-pc="send"]').disabled=!w||!eligible(w);
   }
   function refresh(){
-    wire.innerHTML=options(wires.filter(w=>$(".archives").checked||eligible(w)||active()&&!w.day&&w.year===api().getCurrentDateTime().year&&w.month===api().getCurrentDateTime().month).reverse().map(w=>[w.id,period(w)+" · "+w.text.slice(0,55)+"…"]));display();
+    const now=active()&&api().getCurrentDateTime();
+    wire.innerHTML=options(local().filter(w=>$(".archives").checked||eligible(w)||now&&!w.day&&w.year===now.year&&w.month===now.month).reverse().map(w=>[w.id,period(w)+" · "+w.text.slice(0,55)+"…"]),wire.value);
+    display();
   }
-  wire.onchange=display;$(".archives").onchange=$(".unlock").onchange=refresh;refresh();
+  wire.onchange=display;$(".archives").onchange=refresh;
+  $(".unlock").onchange=display;
+  bindPlaces(panel,run,refresh);
   $('[data-pc="send"]').onclick=()=>run(()=>{
     const w=current();if(!w||!eligible(w))throw Error("Cette nouvelle ne circule pas encore.");
-    return send("Dépêche d’Équinoxe",[{label:period(w),text:edit.value}]);
+    return send("Dépêche d’Équinoxe",[{id:w.id,label:period(w),text:edit.value}]);
   });
 }
