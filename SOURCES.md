@@ -80,3 +80,9 @@ La veille automatisée retient les dates de diffusion explicites du 12 septembre
 ## Échéances 3.1.0
 
 Hégémonie, PDF 24, distingue le séjour ordinaire à compter de l’arrivée au port (généralement quinze jours), les autorisations permanentes et le permis spécial annuel. Ligue Rouge, PDF 64, donne une attente possible de 6 à 24 semaines après l’enregistrement d’une demande de concession. Les préavis et les décisions de prolongation relèvent du MJ.
+
+## Dossiers du MJ 3.2.0
+
+- Univers 17 et 88, Hégémonie 29, Ligue Rouge 26 (pages PDF). La transmission d’octobre et celle de novembre concernent un seul changement de commandement, le 30 juin 567.
+- République du Corail, PDF 19. Une explosion en décembre 568 donne lieu à une thèse officielle et à une attribution non confirmée.
+- Les qualifications de fiabilité résument les indications des ouvrages et les réserves existantes. Les liens entre dossiers rapprochent les sujets sans établir un lien de causalité. Le filtre Conflits repose sur les termes des notices. Les envois proviennent uniquement du registre du monde.

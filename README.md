@@ -1,4 +1,4 @@
-# Polaris-Calendaria-Bubu 3.1.0
+# Polaris-Calendaria-Bubu 3.2.0
 
 <!-- Github-Stats-Bubu · Conserver ce bloc lors des mises à jour. Avant toute suppression de publication, suivre https://github.com/lbuisson/Github-Stats-Bubu/blob/main/MAINTENANCE.md -->
 [![Téléchargements ZIP cumulés](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-total.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Téléchargements ZIP de la version actuelle](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-version.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Nouveaux téléchargements ZIP sur 30 jours](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-30j.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules)
@@ -14,7 +14,7 @@
 
 [**Manuel du tableau de bord**](#manuel-du-tableau-de-bord) · [Première installation](#première-installation) · [Mise à jour](#mise-à-jour) · [Deuxième écran](#utiliser-un-deuxième-écran)
 
-Pilotez votre partie depuis **Séance**. Dans **Échéances**, [suivez un permis ou une concession](#permis-et-concessions) avec son délai et son préavis privé.
+Pilotez votre partie depuis **Séance**. Dans **Chronologie**, [ouvrez la frise et les dossiers](#frise-et-dossiers-de-renseignement) pour confronter la date du fait aux nouvelles reçues par les différentes nations.
 
 [![Tableau de bord du MJ dans Foundry VTT 14. À 18 h, la route de Horn est fermée et le prochain rappel est prévu à 20 h.](docs/tableau-de-bord.jpg)](docs/tableau-de-bord.jpg)
 
@@ -30,7 +30,7 @@ Pilotez votre partie depuis **Séance**. Dans **Échéances**, [suivez un permis
 
 Le MJ retrouve les deux guides dans **Roue dentée → Paramètres de la partie → Polaris-Calendaria-Bubu → Première installation** ou **Mise à jour**.
 
-[Journal des modifications](#journal-des-modifications) · [Notes de la version stable](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.1.0)
+[Journal des modifications](#journal-des-modifications) · [Notes de la version stable](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.2.0)
 
 ## Première installation
 
@@ -98,7 +98,7 @@ Pour la rouvrir, utilisez **Roue dentée → Paramètres de la partie → Polari
 1. Notez la version actuelle et prévenez les joueurs avant de fermer le monde. Depuis la roue dentée, revenez à **Accueil de Foundry VTT** avec les droits d’administration.
 2. Dans **Mondes**, faites un clic droit sur le monde concerné → **Créer une sauvegarde**. Confirmez et attendez la fin de la sauvegarde. Répétez pour les autres mondes concernés.
 3. Ouvrez **Modules**, recherchez **Polaris-Calendaria-Bubu** et cliquez sur les **flèches circulaires** de sa fiche. L’infobulle indique **Effectuer la mise à jour si elle est disponible**. Cette commande cible uniquement le module sélectionné.
-4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette version, vous devez voir **3.1.0**. Le manifeste stable reste identique.
+4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette version, vous devez voir **3.2.0**. Le manifeste stable reste identique.
 5. Relancez le monde en MJ. Vérifiez les trois modules dans **Gestion des modules**. Dans **Paramètres de la partie → Polaris-Calendaria-Bubu → Mise à jour**, vérifiez la version, le calendrier actif et la date. Contrôlez une note ou une échéance déjà connue dans Calendaria.
 
 ### Que faire de mes notes existantes ?
@@ -128,6 +128,15 @@ Pour la rouvrir, utilisez **Roue dentée → Paramètres de la partie → Polari
 
 ## Manuel du tableau de bord
 
+### Frise et dossiers de renseignement
+
+1. Ouvrez **Chronologie → Frise et dossiers**. Choisissez **Vue générale**, **Année** ou **Mois**. Les mois montrent les périodes qui les traversent, les repères mensuels explicites et les fêtes applicables. Les dates imprécises restent consultables en vue générale.
+2. Combinez une zone, un ouvrage et un sujet. Saisissez un nom dans la recherche pour retrouver une personnalité, une organisation ou un lieu. Les filtres thématiques facilitent la lecture des titres et résumés, sans établir d’appartenance politique.
+3. Recherchez **Valastor** en vue générale, toutes zones. L’événement du 30 juin 567 est suivi de deux périodes de diffusion, en octobre dans l’Hégémonie et en novembre dans la Ligue. **Azuria** montre deux versions d’un même incident. **Arbitrages** explique les divergences retenues.
+4. Cliquez sur un repère lié pour lire une autre fiche, même hors du filtre. Les envois privés déjà consignés indiquent le texte et les destinataires. Ils ne prouvent pas la lecture du message. La frise ne diffuse rien. Revenez à **Catalogue et imports** pour retrouver la sélection de notes.
+
+![Dossier de Valastor dans la frise privée du MJ](docs/frise.jpg)
+
 ### Permis et concessions
 
 1. Dans **Échéances**, choisissez un sujet si nécessaire. Dépliez **Modèles des ouvrages**. Sélectionnez un groupe ou une escale enregistré dans **Dépêches** pour identifier le suivi. Seuls les MJ reçoivent les alertes.
@@ -137,6 +146,8 @@ Pour la rouvrir, utilisez **Roue dentée → Paramètres de la partie → Polari
 5. Pour une prolongation accordée en jeu, indiquez le nombre de jours et cliquez sur **Prolonger**. **Reporter** décale les occurrences suivantes d’un suivi récurrent. Les périodes fixes restent protégées. **Terminer** clôt le suivi sans modifier de fiche.
 
 ![Suivi privé des permis et préavis dans Foundry](docs/permis.jpg)
+
+### Ouvrir le tableau de bord
 
 1. Connectez-vous comme **MJ**. Ouvrez **Roue dentée → Paramètres de la partie → Polaris-Calendaria-Bubu → Ouvrir le tableau de bord**. Si votre [horloge flottante](#horloge-et-rappels) est visible, son bouton **Séance** donne aussi accès au tableau.
 2. Vérifiez la date et l’heure en haut à gauche. Si le tableau s’ouvre sur **Chronologie** et que le calendrier est inactif, [sélectionnez Polaris — Alliance Azure](#création-et-sélection-du-calendrier). La consultation ne nécessite aucun import.
@@ -286,6 +297,16 @@ Les autres durées proviennent du MJ. Le module ne change ni stocks, ni santé, 
 - **Depuis la 0.1.1** — L’ancien ZIP contenait une définition JSON avec six événements dans les fêtes. Le nouveau calendrier utilise l’identifiant `custom-polaris` et crée les événements comme notes ponctuelles. Conservez une copie de votre calendrier. Si vous avez déjà importé les anciennes fêtes dans le calendrier cible, vérifiez-les avant l’import des six dates. Les anciennes fêtes ne sont ni supprimées ni converties automatiquement.
 
 ## Journal des modifications
+
+### 3.2.0 · 28 décembre 2026
+
+**Nouveautés** — La frise privée rapproche les faits, les versions officielles, les rumeurs et les envois enregistrés. Comparez les dates de circulation sans attribuer de jour fictif aux nouvelles du mois.
+
+**Pour le MJ** — Dans Chronologie → Frise et dossiers, recherchez Valastor ou Azuria. Utilisez les repères liés pour parcourir un dossier. Revenez dans Catalogue et imports pour gérer les notes.
+
+**Migration** — Sauvegardez le monde, puis actualisez le module depuis Foundry. Les notes, le registre privé et le calendrier existants restent en place sans réimportation.
+
+**Compatibilité** — Foundry VTT 14, Calendaria 1.4.13 minimum et 3DS:ATLAS. Les contrôles portent sur les moteurs Calendaria 1.4.13 et 1.5.0.
 
 ### 3.1.0 · 28 décembre 2026
 

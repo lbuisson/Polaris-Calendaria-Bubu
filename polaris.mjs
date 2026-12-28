@@ -1,3 +1,4 @@
+import {mountFrise} from "./frise.mjs";
 import { registerNews, showNews } from "./nouveautes.mjs";
 import { registerGuides } from "./guide.mjs";
 import { gazette,initWatch,hooks } from "./vigie.mjs";
@@ -87,7 +88,22 @@ function timeline({panel,events,run,status,zone}){
     try{return await manage(planned,status,()=>!panel.isConnected,mode);}
     finally{refresh();}
   });
+  const catalog=panel.ownerDocument.createElement("section");
+  catalog.append(...panel.childNodes);
+  panel.innerHTML=`<div class="pc-row pc-switch">${btn("catalog","Catalogue et imports")}${btn("frise","Frise et dossiers")}</div>`;
+  const frise=panel.ownerDocument.createElement("section");
+  panel.append(catalog,frise);
+  const drawFrise=mountFrise(frise,events,active()?api().getCurrentDateTime():null);
+  const switchTo=on=>{
+    catalog.hidden=on;frise.hidden=!on;
+    for(const id of ["catalog","frise"])$(`[data-pc="${id}"]`).setAttribute("aria-pressed",String(on===(id==="frise")));
+    if(on)drawFrise();
+  };
+  $('[data-pc="catalog"]').onclick=()=>switchTo(false);
+  $('[data-pc="frise"]').onclick=()=>switchTo(true);
+  switchTo(false);
   function filterZone(area){
+    drawFrise(area);
     $(".area").value=Object.hasOwn(areas,area)?area:"";
     $(".nation").value=nations.includes(area)?area:"";
     refresh();

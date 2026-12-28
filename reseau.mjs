@@ -80,6 +80,14 @@ export const editorial=[
  "Sécession orbitale · Deux mentions à arbitrer, janvier 567 dans Univers 17 et Hégémonie 29, janvier 568 dans Univers 88 et Ligue Rouge 27.",
  "Foreurs · Univers 17 et Hégémonie 29 situent la nouvelle d’une offensive contre eux en décembre 567 et janvier 568. Hégémonie 30 décrit une attaque en sens inverse."
 ];
+const statuses=[
+ ["Confirmé","fil3 fil4 fil5 fil7 fil8 fil10 fil11 fil13 fil15 fil16 fil19 fil21 fil24 fil25 flottes amiraute seyar"],
+ ["Partiellement exact","fil6 fil9 fil12 fil17 fil18 fil22 fil23 fil26 victoire"],
+ ["Démenti","fil1 fil2 fil14 fil27 fil28"],
+ ["Version officielle","fil0 azuria-info"],
+ ["Rapprochement du MJ","orbite"]
+];
+export const reliability=id=>statuses.find(([,ids])=>ids.split(" ").includes(id))?.[0]??"Non confirmé";
 export const period=w=>w.day?fmt(w):[w.phase,months[w.month-1],w.year].filter(Boolean).join(" ");
 export function available(w,d,release=false){
   if(w.day)return key(w)<=key(d);
@@ -169,7 +177,7 @@ export function news({panel,events,run,place,zone,changed,drafts=new Map()}){
   const eligible=w=>active()&&available(w,api().getCurrentDateTime(),$(".unlock").checked);
   function display(){
     const w=current(),e=events.find(e=>e.id===w?.fact);
-    $(".pc-card").innerHTML=w?`<header>MJ · ${esc(w.source)}</header>${esc(w.truth)}${e?`<small>Fait · ${esc(e.when)} · ${esc(e.title)}</small>`:""}${eligible(w)?"":"<small>Préparation uniquement · vérifiez la période et confirmez la circulation.</small>"}`:"Aucune dépêche documentée pour cette sélection.";
+    $(".pc-card").innerHTML=w?`<header>MJ · ${esc(reliability(w.id))} · ${esc(w.source)}</header>${esc(w.truth)}${e?`<small>Fait · ${esc(e.when)} · ${esc(e.title)}</small>`:""}${eligible(w)?"":"<small>Préparation uniquement · vérifiez la période et confirmez la circulation.</small>"}`:"Aucune dépêche documentée pour cette sélection.";
     edit.disabled=!w;
     edit.value=w?(drafts.get(draftKey())??w.text):"";
     hint();$('[data-pc="send"]').disabled=!w||!eligible(w);

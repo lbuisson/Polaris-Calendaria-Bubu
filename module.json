@@ -2,7 +2,7 @@
   "id": "polaris-calendaria",
   "title": "Polaris-Calendaria-Bubu",
   "description": "Calendrier Polaris 3.1 pour Calendaria. Activez 3DS:ATLAS, Calendaria et Polaris-Calendaria-Bubu dans Gestion des modules. Dans Paramètres de la partie → Polaris-Calendaria-Bubu, ouvrez Première installation ou Mise à jour.",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "authors": [
     {
       "name": "Laurent BUISSON « bubu »",
@@ -35,6 +35,6 @@
     "polaris.css"
   ],
   "readme": "https://github.com/lbuisson/Polaris-Calendaria-Bubu/blob/main/README.md",
-  "download": "https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v3.1.0/polaris-calendaria-3.1.0.zip",
-  "changelog": "https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.1.0"
+  "download": "https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v3.2.0/polaris-calendaria-3.2.0.zip",
+  "changelog": "https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.2.0"
 }

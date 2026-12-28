@@ -1,6 +1,16 @@
 // Généré depuis le README par .github/journal.py --export.
 export const versions = [
   {
+    "version": "3.2.0",
+    "date": "28 décembre 2026",
+    "paragraphs": [
+      "**Nouveautés** — La frise privée rapproche les faits, les versions officielles, les rumeurs et les envois enregistrés. Comparez les dates de circulation sans attribuer de jour fictif aux nouvelles du mois.",
+      "**Pour le MJ** — Dans Chronologie → Frise et dossiers, recherchez Valastor ou Azuria. Utilisez les repères liés pour parcourir un dossier. Revenez dans Catalogue et imports pour gérer les notes.",
+      "**Migration** — Sauvegardez le monde, puis actualisez le module depuis Foundry. Les notes, le registre privé et le calendrier existants restent en place sans réimportation.",
+      "**Compatibilité** — Foundry VTT 14, Calendaria 1.4.13 minimum et 3DS:ATLAS. Les contrôles portent sur les moteurs Calendaria 1.4.13 et 1.5.0."
+    ]
+  },
+  {
     "version": "3.1.0",
     "date": "28 décembre 2026",
     "paragraphs": [

@@ -116,3 +116,15 @@
 .pc-board .pc-follow .pc-late{color:#ffbc76}
 .pc-board .pc-cycles input[type=number]{width:75px}
 .pc-board .pc-cycles label{white-space:nowrap}
+
+.pc-board .pc-switch button[aria-pressed=true]{background:#18564f;border-color:var(--ice)}
+.pc-board .pc-axis{border-left:2px solid #34747a;padding-left:9px}
+.pc-board .pc-axis button{position:relative;margin:3px 0}
+.pc-board .pc-axis button small{color:var(--ice);margin-bottom:3px}
+.pc-board .pc-axis button[aria-pressed=true]{border-radius:0 6px 6px 0}
+.pc-board .pc-report{padding:10px 12px;border:1px solid #376372;border-radius:6px;margin:9px 0;background:#0b1c2a}
+.pc-board .pc-report b{color:#ffd698}
+.pc-board .pc-choice{font-size:13px;border-left:3px solid #d5ab76;padding-left:10px}
+.pc-board .pc-count-frise{margin-left:auto}
+.pc-board .pc-axis,.pc-board .pc-axis+.pc-detail{max-height:clamp(240px,49vh,610px)}
+.pc-board .fy{width:88px}
