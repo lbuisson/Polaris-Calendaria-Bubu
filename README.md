@@ -16,9 +16,9 @@
 
 Pilotez votre partie depuis **Séance**. [Notez une arrivée](#voyages-et-carnet-de-bord), [comparez faits et rumeurs](#frise-et-dossiers-de-renseignement) et [suivez les permis](#permis-et-concessions) dans la même fenêtre.
 
-[![Tableau de bord du MJ dans Foundry VTT 14. À 18 h, la route de Horn est fermée et le prochain rappel est prévu à 20 h.](docs/tableau-de-bord.jpg)](docs/tableau-de-bord.jpg)
+[![Tableau de bord du MJ dans Foundry VTT 14. À 18 h, la route de Horn est fermée et le prochain rappel est prévu à 20 h.](docs/340-tableau.jpg)](docs/340-tableau.jpg)
 
-*Ligue Rouge, 22 octobre 567. La fermeture de la route de Horn figure dans le supplément Ligue Rouge (PDF, p. 28). Le briefing de 20 h est un exemple de note créée par le MJ pour cette démonstration.*
+*Ligue Rouge, 22 octobre 567. La fermeture de la route de Horn figure dans le supplément Ligue Rouge (PDF, p. 28). Le briefing de 20 h est un exemple de note créée par le MJ. [Reproduire cet exemple](#programmer-un-rappel-de-mission).*
 
 | Votre situation | Parcours |
 | --- | --- |
@@ -130,54 +130,11 @@ Pour la rouvrir, utilisez **Roue dentée → Paramètres de la partie → Polari
 
 ## Manuel du tableau de bord
 
-[Ouvrir le tableau](#ouvrir-le-tableau-de-bord) · [Les cinq onglets](#les-cinq-onglets-du-mj) · [Voyages](#voyages-et-carnet-de-bord) · [Frise](#frise-et-dossiers-de-renseignement) · [Permis](#permis-et-concessions) · [Deuxième écran](#utiliser-un-deuxième-écran)
+Les captures montrent **Polaris-Calendaria-Bubu 3.4.0** dans un monde de démonstration sous **Foundry VTT 14.371** avec **Calendaria 1.5.0**. Cliquez sur une image pour l’agrandir. Les horaires du briefing et du trajet servent uniquement à illustrer les commandes.
 
-### Voyages et carnet de bord
+[Ouvrir le tableau](#ouvrir-le-tableau-de-bord) · [Les cinq onglets](#les-cinq-onglets-du-mj) · [Deuxième écran](#utiliser-un-deuxième-écran)
 
-**Pour inscrire une nouvelle arrivée**
-
-1. Ouvrez **Échéances**. Si votre monde dispose déjà d’un carnet, sélectionnez **Notes et rappels**.
-2. Choisissez **Voyage**. Renseignez l’intitulé et, si nécessaire, le véhicule et le pont de destination.
-3. Indiquez la date et l’heure d’arrivée. Si vous connaissez seulement le temps restant, saisissez la durée **Depuis maintenant**, choisissez l’unité et cliquez sur **Calculer**. Pour un départ futur, reportez directement la date d’arrivée.
-4. Vérifiez le résultat, cochez éventuellement **Rappel MJ**, puis cliquez sur **Ajouter à Calendaria** et confirmez. Vous obtenez une note secrète sans avancer le temps du monde.
-
-Le calcul nautique relève de **Polaris-Voyages-Bubu**. Vous pouvez reporter manuellement son résultat. La saisie d’une échéance reste autonome. La 3.4.0 conserve les carnets existants. La création de nouveaux carnets et le transfert automatique depuis le module de voyage ne sont pas disponibles.
-
-> **Confidentialité du carnet** — Les droits du journal masquent le registre dans l’interface des joueurs. Lors de la recette sous Foundry 14.371, le client joueur a néanmoins reçu le contenu de l’observation témoin. Gardez les informations sensibles hors du registre.
-
-**Pour retrouver un voyage enregistré en 3.3.0**
-
-Ouvrez **Échéances → Carnet de bord**. Ce bouton apparaît uniquement lorsqu’il existe des traversées enregistrées dans le registre privé. Conservez ce registre. Les horaires, les escales, les alertes historiques et les observations restent consultables. Vous pouvez toujours consigner le départ, une interruption, la reprise et l’arrivée. Les traversées terminées restent en lecture seule.
-
-Pour une traversée encore ouverte, **Préparer l’échéance d’arrivée** copie l’arrivée prévue dans le formulaire après confirmation. Vérifiez le véhicule et le pont, puis confirmez séparément la création de la note. Une arrivée déjà passée ne peut pas être reprise comme échéance future.
-
-<details>
-<summary>Voir le carnet historique de la 3.3.0</summary>
-
-![Carnet de bord privé du MJ avec horaires prévus et inscriptions datées](docs/carnet.jpg)
-
-*Capture de la 3.3.0. L’ancien bouton Itinéraires a été retiré.*
-
-</details>
-
-### Frise et dossiers de renseignement
-
-1. Ouvrez **Chronologie → Frise et dossiers**. Choisissez **Vue générale**, **Année** ou **Mois**. Les mois montrent les périodes qui les traversent, les repères mensuels explicites et les fêtes applicables. Les dates imprécises restent consultables en vue générale.
-2. Combinez une zone, un ouvrage et un sujet. Saisissez un nom dans la recherche pour retrouver une personnalité, une organisation ou un lieu. Les filtres thématiques facilitent la lecture des titres et résumés, sans établir d’appartenance politique.
-3. Recherchez **Valastor** en vue générale, toutes zones. L’événement du 30 juin 567 est suivi de deux périodes de diffusion, en octobre dans l’Hégémonie et en novembre dans la Ligue. **Azuria** montre deux versions d’un même incident. **Arbitrages** explique les divergences retenues.
-4. Cliquez sur un repère lié pour lire une autre fiche, même hors du filtre. Les envois privés déjà consignés indiquent le texte et les destinataires. Ils ne prouvent pas la lecture du message. La frise ne diffuse rien. Revenez à **Catalogue et imports** pour retrouver la sélection de notes.
-
-![Dossier de Valastor dans la frise privée du MJ](docs/frise.jpg)
-
-### Permis et concessions
-
-1. Dans **Échéances**, choisissez un sujet si nécessaire. Dépliez **Modèles des ouvrages**. Sélectionnez un groupe ou une escale enregistré dans **Dépêches** pour identifier le suivi. Seuls les MJ reçoivent les alertes.
-2. Pour un **permis de séjour ordinaire**, partez de l’arrivée au port. Gardez les 15 jours habituels ou saisissez la durée délivrée. Le permis spécial annuel reste un modèle distinct. Aucun suivi ne s’impose pour un permis permanent.
-3. Pour une **demande de concession**, partez de la date de dépôt. Les deux bornes à 6 et 24 semaines sont indicatives. Le MJ décide de l’issue du dossier. Les enchères mensuelles se suivent séparément.
-4. Choisissez **Depuis maintenant** ou renseignez la date dans la partie supérieure et choisissez la seconde option. Un préavis en heures de jeu avertit le MJ avant la prochaine borne. Zéro le désactive. Cliquez sur **Activer le rappel** et vérifiez la confirmation.
-5. Pour une prolongation accordée en jeu, indiquez le nombre de jours et cliquez sur **Prolonger**. **Reporter** décale les occurrences suivantes d’un suivi récurrent. Les périodes fixes restent protégées. **Terminer** clôt le suivi sans modifier de fiche.
-
-![Suivi privé des permis et préavis dans Foundry](docs/permis.jpg)
+[Atlas et escale](#préparer-une-escale-à-horn) · [Mission](#programmer-un-rappel-de-mission) · [Avance du temps](#vérifier-une-avance-du-temps) · [Voyage et carnet](#voyages-et-carnet-de-bord) · [Permis](#permis-et-concessions) · [Frise](#frise-et-dossiers-de-renseignement) · [Gazette](#groupes-et-gazette-locale)
 
 ### Ouvrir le tableau de bord
 
@@ -194,18 +151,20 @@ Pour une traversée encore ouverte, **Préparer l’échéance d’arrivée** co
 | **Séance** | Lisez le fait du jour et **Prochains rappels · MJ**. Dépliez un lieu dans **Navigation** pour consulter sa fiche. Les raccourcis ouvrent les autres onglets. |
 | **Chronologie** | La [frise](#frise-et-dossiers-de-renseignement) regroupe les renseignements privés. Dans le catalogue, recherchez un lieu ou un événement. Cliquez sur son titre pour lire la source. Les cases servent à [préparer un import](#premier-import-facultatif). |
 | **Dépêches** | Adaptez une nouvelle dans **Texte à transmettre** ou réunissez plusieurs nouvelles dans une [gazette](#groupes-et-gazette-locale). |
-| **Échéances** | [Inscrivez une arrivée](#voyages-et-carnet-de-bord) ou consignez une observation au carnet. [Programmez une mission](#programmer-un-rappel-de-mission), un voyage, un quart, un soin ou un anniversaire. Pour un suivi régulier, utilisez les [modèles des ouvrages](#rappels-tirés-des-ouvrages). |
+| **Échéances** | [Inscrivez une arrivée](#voyages-et-carnet-de-bord) ou consignez une observation dans un carnet existant. [Programmez une mission](#programmer-un-rappel-de-mission), un voyage, un quart, un soin ou un anniversaire. Pour un suivi régulier, utilisez les [modèles des ouvrages](#rappels-tirés-des-ouvrages). |
 | **Atlas** | Choisissez **En cours dans la partie**, **Fêtes et usages** ou **Navigation**. **Tirer une fiche** propose une aide au MJ sans déclencher d’incident. |
 
 Changer d’onglet conserve les filtres de la chronologie. Changer de zone réinitialise les sélections d’import, les autorisations de circulation et les destinataires. Vérifiez-les à nouveau avant de confirmer une action.
 
 ### Préparer une escale à Horn
 
-Les [captures du guide](https://github.com/lbuisson/Polaris-Calendaria-Bubu#manuel-du-tableau-de-bord) proviennent d’un monde de démonstration. Gardez la date de votre campagne pour suivre ces étapes.
+Gardez la date de votre campagne pour suivre ces étapes.
 
 1. Sélectionnez **Ligue Rouge**, puis **Consulter la chronologie**. Choisissez **Périodes datées** et saisissez **Horn** dans la recherche.
 2. Cliquez sur **Fermeture de la route de Horn**. La fiche couvre la période du **6 au 22 octobre 567 inclus**. Hors de ces dates, utilisez la chronologie pour la retrouver.
-3. Revenez dans **Séance** et dépliez **Navigation → Horn**. Pour comparer les conditions de navigation, cliquez sur **Ouvrir l’Atlas**, puis choisissez **Navigation** et indiquez la profondeur en mètres.
+3. Revenez dans **Séance** et dépliez **Navigation → Horn**. Pour comparer les conditions de navigation, cliquez sur **Ouvrir l’Atlas**, puis choisissez **Navigation** dans **Thème**. Indiquez la profondeur en mètres, par exemple **500**. Saisissez **0** pour la surface.
+
+[![Atlas · Navigation dans la Ligue Rouge à 500 m. Les fiches de Horn, du fossé Pérou-Chili et du courant circumpolaire indiquent leurs sources.](docs/340-atlas.jpg)](docs/340-atlas.jpg)
 
 ### Programmer un rappel de mission
 
@@ -215,9 +174,9 @@ Les [captures du guide](https://github.com/lbuisson/Polaris-Calendaria-Bubu#manu
 4. Revenez dans **Séance**. Vérifiez l’heure et le temps restant dans **Prochains rappels · MJ**.
 
 <details>
-<summary>Voir le formulaire Échéances après l’enregistrement de la mission</summary>
+<summary>Voir les valeurs du formulaire et la mission déjà enregistrée à 20 h</summary>
 
-![Échéances avec une durée de deux heures, Rappel MJ coché et une note de mission créée pour 20 h.](docs/echeances.jpg)
+[![Mission · Durée de deux heures, Rappel MJ coché et briefing enregistré pour 20 h.](docs/340-echeances.jpg)](docs/340-echeances.jpg)
 
 </details>
 
@@ -227,9 +186,60 @@ Dans la barre du haut, cliquez sur **+1 h** ou **+1 j**. Lisez la date d’arriv
 
 Dans l’exemple, **+1 j** propose de passer au **23 octobre à 18 h**. La route de Horn arrive en fin de période et le briefing de 20 h serait dépassé. Pour jouer le briefing, cliquez sur **Annuler**, puis avancez deux fois de **+1 h** en confirmant chaque étape.
 
-![Aperçu de l’avance de 24 heures avec la fin de la fermeture de Horn et le briefing de 20 h.](docs/avance-du-temps.jpg)
+[![Aperçu de 24 heures · Le briefing de 20 h et la fin de la fermeture de Horn sont signalés avant confirmation.](docs/340-avance.jpg)](docs/340-avance.jpg)
 
 **Annuler** laisse l’horloge à son heure de départ et conserve la note de mission. **Confirmer** avance l’heure pour toute la table via Calendaria.
+
+### Voyages et carnet de bord
+
+#### Inscrire une nouvelle arrivée
+
+1. Ouvrez **Échéances**. Le formulaire s’affiche directement dans un monde neuf. Si un carnet existe déjà, choisissez **Notes et rappels**.
+2. Choisissez **Voyage** et saisissez un intitulé, par exemple *Approche de Horn*. Laissez **Sans lien** ou choisissez le véhicule dans **Sujet**. Le choix du pont de destination apparaît seulement si le monde contient des scènes de station reconnues.
+3. Choisissez la méthode de saisie selon les informations dont vous disposez.
+
+   - **Arrivée connue ou départ futur** — Renseignez directement le jour, le mois, l’année et l’heure d’arrivée dans **Échéance**.
+   - **Durée restante** — Utilisez **Depuis maintenant**. À 18 h, saisissez **150**, choisissez **min** et cliquez sur **Calculer**. Le formulaire affiche **20 h 30**. L’horloge reste à 18 h et aucune note n’est encore créée.
+
+[![Voyage · À 18 h, les 150 minutes saisies donnent une arrivée à 20 h 30. Seul le briefing figure déjà dans la liste.](docs/340-voyage.jpg)](docs/340-voyage.jpg)
+
+Pour enregistrer l’arrivée, vérifiez l’horaire, cochez **Rappel MJ** si vous souhaitez une alerte, puis cliquez sur **Ajouter à Calendaria → Confirmer**. La nouvelle ligne apparaît dans la liste. Cliquez sur **Note** pour modifier la note secrète dans Calendaria.
+
+**Où calculer un trajet ?** La 3.4.0 ne propose plus le bouton *Itinéraires*. Si vous utilisez **Polaris-Voyages-Bubu**, reportez manuellement la date d’arrivée ou la durée restante. Le transfert automatique et la création de nouveaux carnets ne sont pas disponibles. Une échéance de voyage peut être créée sans module de navigation.
+
+#### Reprendre une traversée de la 3.3.0
+
+**Échéances → Carnet de bord** apparaît uniquement si le registre du monde contient déjà des traversées. Conservez ce registre lors de la mise à jour. Vous y retrouverez les escales, les horaires, les alertes et les observations.
+
+[![Carnet ouvert dans la 3.4.0 · Traversée en mer, arrivée prévue à 20 h 30, fermeture de Horn et commande Préparer l’échéance d’arrivée.](docs/340-carnet.jpg)](docs/340-carnet.jpg)
+
+*Dans cet exemple, l’horaire du carnet reste théorique. La fermeture de la route de Horn oblige le MJ à revoir l’arrivée avant de créer le rappel.*
+
+1. Dépliez la traversée. Pour une observation datée, saisissez votre texte dans **Observation du MJ**, cliquez sur **Observation** et confirmez. Les commandes de départ, d’interruption, de reprise et d’arrivée dépendent de l’état du voyage. Après **Arrivée réelle**, la traversée reste en lecture seule.
+2. Tant que la traversée est ouverte et que son arrivée prévue n’est pas passée, cliquez sur **Préparer l’échéance d’arrivée**. La première confirmation remplace le brouillon du formulaire. Elle ne crée aucune note.
+3. Vérifiez le véhicule et l’horaire dans **Notes et rappels**. Sélectionnez à nouveau le pont si nécessaire et cochez **Rappel MJ** si vous le souhaitez. Ces deux choix sont réinitialisés lors de la reprise.
+4. Cliquez sur **Ajouter à Calendaria** puis sur **Confirmer** pour enregistrer l’échéance.
+
+> **Confidentialité du carnet** — Les droits du journal masquent le registre dans l’interface des joueurs. Lors de la recette sous Foundry 14.371, le client joueur a néanmoins reçu le contenu de l’observation témoin. Gardez les informations sensibles hors du registre.
+
+### Permis et concessions
+
+1. Dans **Échéances**, choisissez un sujet si nécessaire. Dépliez **Modèles des ouvrages**. Gardez **Sans groupe** ou sélectionnez un groupe ou une escale dans la liste créée via **Dépêches**. Seuls les MJ reçoivent les alertes.
+2. Pour un **permis de séjour ordinaire**, partez de l’arrivée au port. Gardez les 15 jours habituels ou saisissez la durée délivrée. Le permis spécial annuel reste un modèle distinct. Aucun suivi ne s’impose pour un permis permanent.
+3. Pour une **demande de concession**, partez de la date de dépôt. Les deux bornes à 6 et 24 semaines sont indicatives. Le MJ décide de l’issue du dossier. Les enchères mensuelles se suivent séparément.
+4. Choisissez **Depuis maintenant** ou renseignez la date dans la partie supérieure et choisissez la seconde option. Pour recevoir une alerte un jour avant l’expiration, saisissez **24** dans **Préavis (heures)**. Zéro désactive le préavis. Cliquez sur **Activer le rappel** et vérifiez la confirmation.
+5. Pour une prolongation accordée en jeu, indiquez le nombre de jours et cliquez sur **Prolonger**. **Reporter** décale les occurrences suivantes d’un suivi récurrent. Les périodes fixes restent protégées. **Terminer** clôt le suivi sans modifier de fiche.
+
+[![Modèles des ouvrages · Permis ordinaire de 15 jours avec un préavis de 24 heures, avant activation.](docs/340-permis.jpg)](docs/340-permis.jpg)
+
+### Frise et dossiers de renseignement
+
+1. Ouvrez **Chronologie → Frise et dossiers**. Choisissez **Vue générale**, **Année** ou **Mois**. Les mois montrent les périodes qui les traversent, les repères mensuels explicites et les fêtes applicables. Les dates imprécises restent consultables en vue générale.
+2. Combinez une zone, un ouvrage et un sujet. Saisissez un nom dans la recherche pour retrouver une personnalité, une organisation ou un lieu. Les filtres thématiques facilitent la lecture des titres et résumés, sans établir d’appartenance politique.
+3. Recherchez **Valastor** en vue générale, toutes zones. L’événement du 30 juin 567 est suivi de deux périodes de diffusion, en octobre dans l’Hégémonie et en novembre dans la Ligue. **Azuria** montre deux versions d’un même incident. **Arbitrages** explique les divergences retenues.
+4. Cliquez sur un repère lié pour lire une autre fiche, même hors du filtre. Les envois privés déjà consignés indiquent le texte et les destinataires. Ils ne prouvent pas la lecture du message. La frise ne diffuse rien. Revenez à **Catalogue et imports** pour retrouver la sélection de notes.
+
+[![Frise · Recherche de Valastor toutes zones confondues, fait du 30 juin et périodes de diffusion.](docs/340-frise.jpg)](docs/340-frise.jpg)
 
 ### Utiliser un deuxième écran
 
@@ -265,14 +275,14 @@ Les notes issues de la 1.0.x sans identifiant sont reconnues par titre et date. 
 
 **Composer une gazette**
 
-1. Dans **Dépêches → Gazette**, choisissez **Aujourd’hui**, **7 derniers jours** ou **Mois en cours**. Pour les nouvelles datées seulement au mois, cochez la confirmation de circulation si l’information est déjà connue dans votre campagne.
+1. Dans **Dépêches → Gazette**, choisissez **Aujourd’hui**, **7 derniers jours** ou **Mois en cours**. Pour les nouvelles datées seulement au mois, choisissez **Mois en cours** et cochez la confirmation de circulation si l’information est déjà connue dans votre campagne.
 2. Cochez uniquement les nouvelles à inclure. Pour un essai, gardez **Secret · MJ**. Pour joindre un équipage enregistré, sélectionnez **Groupe de l’escale**.
 3. Cliquez sur **Prévisualiser la gazette**. Dans **Aperçu privé du MJ**, relisez le texte et la ligne **Destinataires**. Cliquez sur **Annuler** pour corriger la sélection ou sur **Transmettre** pour envoyer le numéro dans le chat.
 
 <details>
 <summary>Voir l’aperçu privé du numéro d’octobre 567 avant envoi (informations réservées au MJ)</summary>
 
-![La gazette affiche une seule rumeur dans l’aperçu, avec le MJ comme seul destinataire. Les références restent en arrière-plan.](docs/gazette.jpg)
+[![Aperçu privé du MJ · Une seule rumeur sélectionnée et Gamemaster comme seul destinataire avant envoi.](docs/340-gazette.jpg)](docs/340-gazette.jpg)
 
 </details>
 
