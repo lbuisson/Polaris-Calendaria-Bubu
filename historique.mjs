@@ -1,6 +1,16 @@
 // Généré depuis le README par .github/journal.py --export.
 export const versions = [
   {
+    "version": "3.3.0",
+    "date": "28 décembre 2026",
+    "paragraphs": [
+      "**Nouveautés** — Planifiez un voyage par étapes. Le calcul distingue navigation et arrêts, signale les périodes historiques des secteurs déclarés et permet de tenir un carnet privé des traversées.",
+      "**Pour le MJ** — Dans Échéances → Itinéraires, indiquez le port de départ, chaque destination, les milles et les nœuds. Vérifiez les alertes et choisissez entre la préparation d’une note et l’enregistrement au carnet.",
+      "**Migration** — Sauvegardez le monde, puis actualisez le module depuis Foundry. Les notes, le registre privé et le calendrier existants restent en place sans réimportation.",
+      "**Compatibilité** — Foundry VTT 14, Calendaria 1.4.13 minimum et 3DS:ATLAS. Les contrôles portent sur les moteurs Calendaria 1.4.13 et 1.5.0."
+    ]
+  },
+  {
     "version": "3.2.0",
     "date": "28 décembre 2026",
     "paragraphs": [

@@ -1,3 +1,4 @@
+import {mountVoyages} from "./voyages.mjs";
 import {cycleForm,bindCycles} from "./cycles.mjs";
 import {links,info,duration,routeForm} from "./liaisons.mjs";
 import {api,active,check,MODULE,fmt,key,esc,btn,options,months,config,confirm,pad,inventory} from "./core.mjs";
@@ -34,7 +35,7 @@ export function remaining(delta){
   const mins=Math.ceil(delta/60);
   return mins?`${Math.floor(mins/1440)} j ${Math.floor(mins%1440/60)} h ${mins%60} min`:"Maintenant";
 }
-export function agenda({panel,run}){
+export function agenda({panel,run,events=[]}){
   if(!active()){panel.textContent="Sélectionnez le calendrier Polaris pour gérer les échéances.";return;}
   const $=s=>panel.querySelector(s), a=api(),now=a.getCurrentDateTime(), docs=links();
   panel.innerHTML=`<div class="pc-row"><select class="type" aria-label="Type">${options(kinds.map(t=>[t,t]),"Mission")}</select>
@@ -116,6 +117,15 @@ export function agenda({panel,run}){
     draw();return "Note créée. Les modifications se font dans Calendaria.";
   });
   const cycles=bindCycles({panel,run,read,valid,subject});
+  mountVoyages({panel,run,events,docs,valid,transfer:p=>{
+    const d=a.timestampToDate(Math.ceil(p.arrival/60)*60);
+    $(".type").value="Voyage";$(".subject").value=p.ship;$(".port").value="";
+    $(".title").value=p.origin+" → "+p.rows.at(-1).port+(p.ship||!p.name?"":" · "+p.name);
+    for(const f of ["day","month","year"])$("."+f).value=d[f];
+    $(".hour").value=time(d);
+    for(const f of ["duration","miles","knots"])$("."+f).value="";
+    refresh();
+  }});
   refresh();
   return ()=>{draw();cycles();};
 }

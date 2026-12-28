@@ -128,3 +128,15 @@
 .pc-board .pc-count-frise{margin-left:auto}
 .pc-board .pc-axis,.pc-board .pc-axis+.pc-detail{max-height:clamp(240px,49vh,610px)}
 .pc-board .fy{width:88px}
+
+.pc-board .pc-voyage .pc-leg{display:grid;grid-template-columns:minmax(120px,2fr) repeat(4,minmax(64px,.85fr)) minmax(125px,1.8fr) 32px;align-items:end;gap:8px;margin:10px 0}
+.pc-board .pc-leg label{font-size:12px;color:var(--salt);min-width:0}
+.pc-board .pc-leg :is(input,select){display:block;width:100%;margin-top:4px;font-size:14px}
+.pc-board .pc-v-summary,.pc-board .pc-stage{margin-top:8px;background:#102739;padding:10px 14px;border:1px solid #335667;border-radius:6px;overflow-wrap:anywhere}
+.pc-board .pc-v-summary{border-left:3px solid var(--ice);background:#103439}
+.pc-board .pc-v-summary strong{font-size:16px;color:var(--ice)}
+.pc-board :is(.pc-stage,.pc-v-summary) small{margin-top:4px}
+.pc-board .pc-hazard{margin-top:8px;color:#ffe0aa;background:#32291f;border-left:3px solid #ecb458;padding:8px 12px}
+.pc-board .pc-hazard small{color:#f4cd94}
+.pc-board .pc-legs:has(.pc-leg:only-child) .pc-leg button{visibility:hidden}
+@container polaris (width < 820px){.pc-board .pc-voyage .pc-leg{grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid #315566;padding-bottom:8px}.pc-board .pc-leg label:first-child,.pc-board .pc-leg label:last-of-type{grid-column:span 2}}
