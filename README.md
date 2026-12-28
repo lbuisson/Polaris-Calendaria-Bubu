@@ -491,35 +491,6 @@ Le MJ indique les durées. Le module ne change ni stocks, ni santé, ni expérie
 
 - Le calendrier propose 102 repères chronologiques et six notes historiques.
 
-## Vérifications
-
-[Recette de la mise à jour 3.3.0 → 3.4.0](https://github.com/lbuisson/Polaris-Calendaria-Bubu/blob/main/.github/recette-3.4.0.md) · [Recette en monde isolé de la 3.0.0 à la 3.3.0](https://github.com/lbuisson/Polaris-Calendaria-Bubu/blob/main/.github/recette-3.3.0.md)
-
-Les scripts de tests se trouvent dans le dépôt. Lancez les tests avec Node.js depuis la racine. Le test d’interface utilise jsdom 26. Le contrôle du moteur nécessite le chemin d’une installation locale de confiance de Calendaria contenant sa carte de sources.
-
-```sh
-python3 -B .github/test_journal.py
-python3 -B .github/journal.py
-node tests/controle.mjs
-node tests/fiabilite.mjs
-node tests/cycles.mjs
-node tests/frise.mjs
-node tests/voyages.mjs
-node tests/imports.mjs
-node tests/reseau.mjs
-node tests/milieu.mjs
-node tests/agenda.mjs
-node tests/gazette.mjs
-node tests/interface.mjs
-node tests/seance.mjs
-FOUNDRY="/chemin/vers/resources/app" node tests/fenetre.mjs
-node tests/guide.mjs
-node tests/nouveautes.mjs
-CALENDARIA_DIR="/chemin/vers/Data/modules/calendaria" node tests/calendaria.mjs
-```
-
-Le workflow de livraison vérifie les moteurs de Calendaria 1.4.13 et 1.5.0. Les tests isolés utilisent les fonctions de dates et de récurrence de la version fournie et une simulation de l’interface Foundry. Pour la recette en jeu, vérifier sur une copie de monde la persistance après rechargement, les droits d’un compte joueur et la réception des messages ciblés. Contrôler Horn du 6 au 22 octobre 567, son absence le 23 et l’année suivante, puis la répétition d’une fête.
-
 ## Crédits
 
 ### Univers de Polaris
