@@ -12,13 +12,20 @@
 
 [Manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json)
 
-Pilotez votre partie de Polaris 3.1 depuis le [tableau de bord du MJ](#les-cinq-onglets-du-mj). Consultez la chronologie et les courants de la zone, préparez une dépêche et vérifiez les échéances avant d’avancer le temps. Vous pouvez [détacher le tableau sur un deuxième écran](#utiliser-un-deuxième-écran).
+[**Manuel du tableau de bord**](#manuel-du-tableau-de-bord) · [Première installation](#première-installation) · [Mise à jour](#mise-à-jour) · [Deuxième écran](#utiliser-un-deuxième-écran)
+
+Pilotez votre partie de Polaris 3.1 depuis la vue **Séance**. Retrouvez les événements locaux, les rappels du MJ et les nouvelles à transmettre sans quitter la carte de jeu.
+
+[![Tableau de bord du MJ dans Foundry VTT 14. À 18 h, la route de Horn est fermée et le prochain rappel est prévu à 20 h.](docs/tableau-de-bord.jpg)](docs/tableau-de-bord.jpg)
+
+*Ligue Rouge, 22 octobre 567. La fermeture de la route de Horn figure dans le supplément Ligue Rouge (PDF, p. 28). Le briefing de 20 h est un exemple de note créée par le MJ pour cette démonstration.*
 
 | Votre situation | Parcours |
 | --- | --- |
 | Le module est absent du serveur | [Première installation](#première-installation) |
 | Le module est installé et vous ouvrez un nouveau monde | [Activation dans le monde](#activation-dans-le-monde) |
 | Vous utilisez déjà une version antérieure | [Mise à jour](#mise-à-jour) |
+| Vous préparez une séance | [Prendre en main les cinq onglets](#les-cinq-onglets-du-mj) · [Programmer un rappel](#programmer-un-rappel-de-mission) · [Envoyer une gazette](#groupes-et-gazette-locale) |
 | Une commande manque ou le calendrier reste inactif | [Dépannage](#dépannage) |
 
 Le MJ retrouve les deux guides dans **Roue dentée → Paramètres de la partie → Polaris-Calendaria-Bubu → Première installation** ou **Mise à jour**.
@@ -119,24 +126,63 @@ Pour la rouvrir, utilisez **Roue dentée → Paramètres de la partie → Polari
 
 [Documentation Foundry sur les modules](https://foundryvtt.com/article/modules/) · [Sauvegardes Foundry](https://foundryvtt.com/article/backups/)
 
+## Manuel du tableau de bord
 
-## Les cinq onglets du MJ
+1. Connectez-vous comme **MJ**. Ouvrez **Roue dentée → Paramètres de la partie → Polaris-Calendaria-Bubu → Ouvrir le tableau de bord**. Si votre [horloge flottante](#horloge-et-rappels) est visible, son bouton **Séance** donne aussi accès au tableau.
+2. Vérifiez la date et l’heure en haut à gauche. Si le tableau s’ouvre sur **Chronologie** et que le calendrier est inactif, [sélectionnez Polaris — Alliance Azure](#création-et-sélection-du-calendrier). La consultation ne nécessite aucun import.
+3. En haut à droite, ouvrez **Zone ou escale**. Choisissez la région de l’équipage ou une [escale enregistrée](#groupes-et-gazette-locale). Les informations locales changent. Ce filtre ne change ni l’heure du monde ni la liste des rappels du MJ.
 
-| Onglet | Utilisation |
+**Gardez le tableau sur l’écran du MJ.** Il contient des secrets de campagne. Pour montrer une information aux joueurs, utilisez la prévisualisation et vérifiez les destinataires avant l’envoi.
+
+### Les cinq onglets du MJ
+
+| Onglet | Que faire pendant la partie ? |
 | --- | --- |
-| Séance | Consultez les faits en cours, les dépêches du mois, les courants de la zone et les prochains rappels du monde. |
-| Chronologie | Filtrez, puis cliquez sur un titre pour lire la fiche et sa source. Utilisez les cases pour sélectionner les notes à importer. |
-| Dépêches | Vérifiez les destinataires, préparez un texte ou ouvrez le sous-onglet Gazette pour composer un numéro. |
-| Échéances | Planifiez voyages, quarts, soins, missions et anniversaires. Liez les notes à un personnage, un navire ou un pont. |
-| Atlas | Consultez fêtes et usages, contexte du mois et courants marins. Tirer une fiche ne déclenche aucun incident. |
+| **Séance** | Lisez le fait du jour et **Prochains rappels · MJ**. Dépliez un lieu dans **Navigation** pour consulter sa fiche. Les raccourcis ouvrent les autres onglets. |
+| **Chronologie** | Recherchez un lieu ou un événement. Cliquez sur son titre pour lire la source. Les cases servent à [préparer un import](#premier-import-facultatif). |
+| **Dépêches** | Adaptez une nouvelle dans **Texte à transmettre** ou réunissez plusieurs nouvelles dans une [gazette](#groupes-et-gazette-locale). |
+| **Échéances** | [Programmez une mission](#programmer-un-rappel-de-mission), un voyage, un quart, un soin ou un anniversaire. Pour un suivi régulier, utilisez les [modèles des ouvrages](#rappels-tirés-des-ouvrages). |
+| **Atlas** | Choisissez **En cours dans la partie**, **Fêtes et usages** ou **Navigation**. **Tirer une fiche** propose une aide au MJ sans déclencher d’incident. |
+
+Changer d’onglet conserve les filtres de la chronologie. Changer de zone réinitialise les sélections d’import, les autorisations de circulation et les destinataires. Vérifiez-les à nouveau avant de confirmer une action.
+
+### Préparer une escale à Horn
+
+Les [captures du guide](https://github.com/lbuisson/Polaris-Calendaria-Bubu#manuel-du-tableau-de-bord) proviennent d’un monde de démonstration. Gardez la date de votre campagne pour suivre ces étapes.
+
+1. Sélectionnez **Ligue Rouge**, puis **Consulter la chronologie**. Choisissez **Périodes datées** et saisissez **Horn** dans la recherche.
+2. Cliquez sur **Fermeture de la route de Horn**. La fiche couvre la période du **6 au 22 octobre 567 inclus**. Hors de ces dates, utilisez la chronologie pour la retrouver.
+3. Revenez dans **Séance** et dépliez **Navigation → Horn**. Pour comparer les conditions de navigation, cliquez sur **Ouvrir l’Atlas**, puis choisissez **Navigation** et indiquez la profondeur en mètres.
+
+### Programmer un rappel de mission
+
+1. Dans **Séance**, cliquez sur **Gérer les échéances**. Choisissez **Mission**, laissez **Sans lien** ou sélectionnez le sujet concerné, puis saisissez l’intitulé *Briefing de l’équipage*.
+2. Sous **Depuis maintenant**, saisissez **2**, choisissez **heures** et cliquez sur **Calculer**. À 18 h, le champ **Échéance** indique 20 h. Le calcul seul ne crée aucune note.
+3. Pour enregistrer ce rendez-vous, cochez **Rappel MJ**, cliquez sur **Ajouter à Calendaria** puis sur **Confirmer**. La note secrète apparaît dans la liste. Cliquez sur **Note** pour l’ouvrir dans Calendaria et la modifier.
+4. Revenez dans **Séance**. Vérifiez l’heure et le temps restant dans **Prochains rappels · MJ**.
+
+<details>
+<summary>Voir le formulaire Échéances après l’enregistrement de la mission</summary>
+
+![Échéances avec une durée de deux heures, Rappel MJ coché et une note de mission créée pour 20 h.](docs/echeances.jpg)
+
+</details>
+
+### Vérifier une avance du temps
+
+Dans la barre du haut, cliquez sur **+1 h** ou **+1 j**. Lisez la date d’arrivée, les changements de période de la zone et les rappels franchis dans tout le monde.
+
+Dans l’exemple, **+1 j** propose de passer au **23 octobre à 18 h**. La route de Horn arrive en fin de période et le briefing de 20 h serait dépassé. Pour jouer le briefing, cliquez sur **Annuler**, puis avancez deux fois de **+1 h** en confirmant chaque étape.
+
+![Aperçu de l’avance de 24 heures avec la fin de la fermeture de Horn et le briefing de 20 h.](docs/avance-du-temps.jpg)
+
+**Annuler** laisse l’horloge à son heure de départ et conserve la note de mission. **Confirmer** avance l’heure pour toute la table via Calendaria.
 
 ### Utiliser un deuxième écran
 
-Ouvrez **Paramètres de la partie → Polaris-Calendaria-Bubu → Ouvrir le tableau de bord** avec le compte MJ. Cliquez sur **Détacher** puis déplacez la fenêtre sur votre autre moniteur. Si le navigateur la bloque, autorisez les fenêtres contextuelles pour votre instance Foundry. Cliquez sur **Rattacher** pour revenir. La fenêtre reste privée et suit la même horloge. Fermer le tableau termine la session de travail. Ne partagez pas cette fenêtre avec les joueurs.
-
-La sélection d’une zone ou d’une escale s’applique aux nouvelles et aux fiches locales. Les rappels concernent toujours le monde entier. Un changement de zone réinitialise les sélections d’import, les autorisations de circulation et les destinataires. Un simple changement d’onglet conserve les filtres de la chronologie. Un filtre géographique ne prouve pas qu’un événement est connu localement.
-
-**Exemple de campagne** — L’attaque du 21 août 567 n’est connue que le 12 septembre. Dans **Dépêches**, le MJ peut consulter sa source, puis transmettre uniquement le récit rapporté par les équipages. La vérité et les références bibliographiques n’accompagnent pas cet envoi.
+1. Cliquez sur **Détacher** à droite de **+1 j**. Si aucune fenêtre ne s’ouvre, autorisez les fenêtres contextuelles pour votre instance Foundry et réessayez.
+2. Déplacez la fenêtre par sa barre de titre sur le second moniteur. Gardez la carte sur le premier écran. Les deux fenêtres suivent la même heure de jeu.
+3. Cliquez sur **Rattacher** pour revenir dans Foundry. La croix ferme le tableau et abandonne les brouillons non enregistrés.
 
 ### Chronologie et imports
 
@@ -162,11 +208,26 @@ Les notes issues de la 1.0.x sans identifiant sont reconnues par titre et date. 
 
 ### Groupes et gazette locale
 
-Dans **Dépêches** ou **Dépêches → Gazette**, ouvrez **Groupes et escales**, saisissez par exemple le nom du groupe et son port, choisissez la zone et cochez les comptes concernés. Enregistrez puis sélectionnez cette escale. La liste présente le circuit documenté de la région. Pour une zone sans dépêche, revenez à **Toutes les zones** afin de choisir une information à transmettre manuellement. Choisissez explicitement **Groupe de l’escale** pour les destinataires. Le canal par défaut reste secret.
+**Pour une seule nouvelle**, ouvrez **Dépêches** et sélectionnez une dépêche. Comparez sa date de circulation avec celle de votre partie. L’attaque du 21 août 567, par exemple, n’est connue que le 12 septembre. Adaptez **Texte à transmettre**, choisissez les [destinataires](#informations-des-joueurs), puis cliquez sur **Prévisualiser et transmettre**. La fiche de contrôle et ses références restent privées.
+
+**Composer une gazette**
+
+1. Dans **Dépêches → Gazette**, choisissez **Aujourd’hui**, **7 derniers jours** ou **Mois en cours**. Pour les nouvelles datées seulement au mois, cochez la confirmation de circulation si l’information est déjà connue dans votre campagne.
+2. Cochez uniquement les nouvelles à inclure. Pour un essai, gardez **Secret · MJ**. Pour joindre un équipage enregistré, sélectionnez **Groupe de l’escale**.
+3. Cliquez sur **Prévisualiser la gazette**. Dans **Aperçu privé du MJ**, relisez le texte et la ligne **Destinataires**. Cliquez sur **Annuler** pour corriger la sélection ou sur **Transmettre** pour envoyer le numéro dans le chat.
+
+<details>
+<summary>Voir l’aperçu privé du numéro d’octobre 567 avant envoi (informations réservées au MJ)</summary>
+
+![La gazette affiche une seule rumeur dans l’aperçu, avec le MJ comme seul destinataire. Les références restent en arrière-plan.](docs/gazette.jpg)
+
+</details>
+
+**Pour créer une escale**, sélectionnez une zone dans le bandeau, puis ouvrez **Dépêches → Groupes et escales · réglages MJ**. Remplissez **Groupe et port**, choisissez la zone et cochez les comptes concernés. Cliquez sur **Enregistrer l’escale**. Pour la modifier, sélectionnez son nom en haut du tableau. Si aucune dépêche ne correspond à la région, revenez à **Toutes les zones** et vérifiez ce que les personnages peuvent réellement savoir. Sélectionnez à nouveau les destinataires après tout changement de zone.
 
 Les brouillons des dépêches restent en mémoire par zone, escale et sujet jusqu’à la fermeture du tableau. Cliquez sur **Rétablir le texte** pour abandonner la modification. Les textes modifiés restent propres à la dépêche individuelle. La Gazette utilise les textes documentaires d’origine.
 
-**Séance → Vue joueur** reconstitue les textes transmis à un compte depuis le registre. La vue ne reproduit ni les messages retirés du registre, ni les communications manuelles. Elle ne confirme pas la lecture du chat.
+**Séance → Vue joueur · textes transmis** reconstitue les textes transmis à un compte depuis le registre. La vue ne reproduit ni les messages retirés du registre, ni les communications manuelles. Elle ne confirme pas la lecture du chat.
 
 **Historique MJ** garde les textes transmis, le lieu, les destinataires et la date. Un avertissement précède un nouvel envoi aux mêmes joueurs. **Marquer comme erreur** rectifie le registre sans effacer le chat. Le journal privé **Polaris · Registre du MJ** appartient au monde. Gardez-le privé et conservez-le lors des mises à jour. Les anciens envois manuels ne peuvent pas être reconstruits.
 
