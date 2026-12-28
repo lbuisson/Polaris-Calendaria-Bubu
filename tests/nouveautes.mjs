@@ -74,13 +74,13 @@ assert.equal(warnings.length,1);
 const {checkHistory,showNews}=await import("../nouveautes.mjs");
 for(const invalid of [[],[versions[0],versions[0]],versions.slice(1)])assert.throws(()=>checkHistory(m.version,invalid));
 assert.throws(()=>checkHistory("0.0.0"));
-for(const previous of ["2.3.1","2.99.5"]){
+for(const previous of ["2.3.1","2.99.5",...versions.slice(1).map(x=>x.version).filter(x=>x.startsWith("3."))]){
   const before=windows.length;
   values.set("mj2.journalVu",previous);
   await fire("ready");await fire("ready");
   assert.equal(windows.length,before+1);
   assert.equal(values.get("mj2.journalVu"),m.version);
-  assert.equal(windows.at(-1).querySelectorAll("details[open]").length,1);
+  assert.equal(windows.at(-1).querySelectorAll("details[open]").length,versions.filter(x=>foundry.utils.isNewerVersion(x.version,previous)).length);
   assert.equal(windows.at(-1).querySelector("a").href,m.changelog);
 }
 let release;

@@ -1,6 +1,16 @@
 // Généré depuis le README par .github/journal.py --export.
 export const versions = [
   {
+    "version": "3.1.0",
+    "date": "28 décembre 2026",
+    "paragraphs": [
+      "**Nouveautés** — Deux nouveaux modèles portent le total à quatorze. Le permis de séjour ordinaire et la demande de concession distinguent une expiration d’un délai indicatif. Ajoutez un préavis, un groupe ou une escale et reportez les suivis compatibles.",
+      "**Pour le MJ** — Ouvrez Échéances → Modèles des ouvrages. Vérifiez le départ et le préavis avant d’activer le suivi. Une prolongation reste une décision du MJ.",
+      "**Migration** — Sauvegardez le monde, puis actualisez le module depuis Foundry. Les notes, le registre privé et le calendrier existants restent en place sans réimportation.",
+      "**Compatibilité** — Foundry VTT 14, Calendaria 1.4.13 minimum et 3DS:ATLAS. Les contrôles portent sur les moteurs Calendaria 1.4.13 et 1.5.0."
+    ]
+  },
+  {
     "version": "3.0.0",
     "date": "27 décembre 2026",
     "paragraphs": [

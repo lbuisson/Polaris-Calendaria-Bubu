@@ -1,6 +1,6 @@
 import {active,api,btn,esc,fmt,key,matchesArea,restrictedFeast,check,confirm,options} from "./core.mjs";
 import {time,remaining,upcoming} from "./agenda.mjs";
-import {crossings,upcomingCycles} from "./cycles.mjs";
+import {crossings,upcomingCycles,advanceWarning,milestone} from "./cycles.mjs";
 import {readLedger} from "./registre.mjs";
 import {regional,period,card} from "./reseau.mjs";
 import {waters,holiday} from "./milieu.mjs";
@@ -23,7 +23,9 @@ function changes(events,zone,t,delta,a){
   ];
   for(const c of readLedger("cycles")){
     const hit=crossings(c,t,t+delta,a);
-    if(hit)lines.push(`${stamp(hit.when)} · ${c.name}${hit.count>1?" · "+hit.count+" occurrences":""}`);
+    const early=advanceWarning(c,t,t+delta,a);
+    if(early)lines.push("Préavis · "+milestone(c,early.n)+" · échéance "+stamp(early.when));
+    if(hit)lines.push(`${stamp(hit.when)} · ${milestone(c,hit.n)}${hit.count>1?" · "+hit.count+" occurrences":""}`);
   }
   return {after,lines};
 }

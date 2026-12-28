@@ -76,3 +76,7 @@ La veille automatisée retient les dates de diffusion explicites du 12 septembre
 - Livre de base 2, PDF 69 et 204, Alliance Polaire 98, Amazonia 102. Le MJ vérifie les conditions des soins, de la maintenance et de la régénération. Le module ne change ni l’inventaire ni la santé.
 - République du Corail 35 et Hégémonie 24. Le vote et le renouvellement des permis n’ont pas de jour imposé.
 - Recueil de scénarios 24 et 73. Le Cerbère et le marché de Murmures ne sont activés que par le MJ. Univers 87 indique une fréquence approximative pour El Niño.
+
+## Échéances 3.1.0
+
+Hégémonie, PDF 24, distingue le séjour ordinaire à compter de l’arrivée au port (généralement quinze jours), les autorisations permanentes et le permis spécial annuel. Ligue Rouge, PDF 64, donne une attente possible de 6 à 24 semaines après l’enregistrement d’une demande de concession. Les préavis et les décisions de prolongation relèvent du MJ.

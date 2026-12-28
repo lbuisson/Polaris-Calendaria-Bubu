@@ -109,3 +109,10 @@
 
 .pc-hud .pc-time-actions{display:flex;flex-flow:row wrap;gap:4px;padding-top:6px;padding-right:6px}
 .pc-hud .pc-time-actions button{margin:0;min-width:0;white-space:nowrap;display:inline-flex}
+
+.pc-board .pc-follow{border:1px solid #335c70;border-left:3px solid #4fc4bc;background:#102334;border-radius:6px;padding:4px 12px;margin:9px 0}
+.pc-board .pc-follow small,.pc-board .rule{margin:6px 0;line-height:1.45}
+.pc-board .pc-follow b,.pc-board .pc-follow strong{color:var(--ice)}
+.pc-board .pc-follow .pc-late{color:#ffbc76}
+.pc-board .pc-cycles input[type=number]{width:75px}
+.pc-board .pc-cycles label{white-space:nowrap}

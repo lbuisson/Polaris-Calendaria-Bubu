@@ -1,4 +1,4 @@
-# Polaris-Calendaria-Bubu 3.0.0
+# Polaris-Calendaria-Bubu 3.1.0
 
 <!-- Github-Stats-Bubu · Conserver ce bloc lors des mises à jour. Avant toute suppression de publication, suivre https://github.com/lbuisson/Github-Stats-Bubu/blob/main/MAINTENANCE.md -->
 [![Téléchargements ZIP cumulés](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-total.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Téléchargements ZIP de la version actuelle](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-version.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Nouveaux téléchargements ZIP sur 30 jours](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-30j.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules)
@@ -6,7 +6,7 @@
 [Statistiques et historique des téléchargements](https://github.com/lbuisson/Github-Stats-Bubu#readme) · Relevé quotidien des ZIP, mises à jour comprises.
 <!-- /Github-Stats-Bubu -->
 
-**Foundry VTT 14 · Calendaria 1.4.13 minimum · testé avec 1.5.0 · Français · 27 décembre 2026**
+**Foundry VTT 14 · Calendaria 1.4.13 minimum · testé avec 1.5.0 · Français · 28 décembre 2026**
 
 [💗 Soutenir mon travail sur GitHub Sponsors](https://github.com/sponsors/lbuisson?utm_source=chatgpt.com)
 
@@ -14,7 +14,7 @@
 
 [**Manuel du tableau de bord**](#manuel-du-tableau-de-bord) · [Première installation](#première-installation) · [Mise à jour](#mise-à-jour) · [Deuxième écran](#utiliser-un-deuxième-écran)
 
-Pilotez votre partie de Polaris 3.1 depuis la vue **Séance**. Retrouvez les événements locaux, les rappels du MJ et les nouvelles à transmettre sans quitter la carte de jeu.
+Pilotez votre partie depuis **Séance**. Dans **Échéances**, [suivez un permis ou une concession](#permis-et-concessions) avec son délai et son préavis privé.
 
 [![Tableau de bord du MJ dans Foundry VTT 14. À 18 h, la route de Horn est fermée et le prochain rappel est prévu à 20 h.](docs/tableau-de-bord.jpg)](docs/tableau-de-bord.jpg)
 
@@ -30,7 +30,7 @@ Pilotez votre partie de Polaris 3.1 depuis la vue **Séance**. Retrouvez les év
 
 Le MJ retrouve les deux guides dans **Roue dentée → Paramètres de la partie → Polaris-Calendaria-Bubu → Première installation** ou **Mise à jour**.
 
-[Journal des modifications](#journal-des-modifications) · [Notes de la version stable](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.0.0)
+[Journal des modifications](#journal-des-modifications) · [Notes de la version stable](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.1.0)
 
 ## Première installation
 
@@ -98,12 +98,12 @@ Pour la rouvrir, utilisez **Roue dentée → Paramètres de la partie → Polari
 1. Notez la version actuelle et prévenez les joueurs avant de fermer le monde. Depuis la roue dentée, revenez à **Accueil de Foundry VTT** avec les droits d’administration.
 2. Dans **Mondes**, faites un clic droit sur le monde concerné → **Créer une sauvegarde**. Confirmez et attendez la fin de la sauvegarde. Répétez pour les autres mondes concernés.
 3. Ouvrez **Modules**, recherchez **Polaris-Calendaria-Bubu** et cliquez sur les **flèches circulaires** de sa fiche. L’infobulle indique **Effectuer la mise à jour si elle est disponible**. Cette commande cible uniquement le module sélectionné.
-4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette version, vous devez voir **3.0.0**. Le manifeste stable reste identique.
+4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette version, vous devez voir **3.1.0**. Le manifeste stable reste identique.
 5. Relancez le monde en MJ. Vérifiez les trois modules dans **Gestion des modules**. Dans **Paramètres de la partie → Polaris-Calendaria-Bubu → Mise à jour**, vérifiez la version, le calendrier actif et la date. Contrôlez une note ou une échéance déjà connue dans Calendaria.
 
 ### Que faire de mes notes existantes ?
 
-**Depuis une version 2.x, y compris la 2.3.1 et la RC.1 (2.99.5 dans Foundry)** — Utilisez les mêmes flèches de mise à jour, sans désinstaller le module. Gardez le calendrier, les notes et les échéances. Il n’y a rien à réimporter. L’identifiant du module reste `polaris-calendaria` et celui du calendrier reste `custom-polaris`.
+**Depuis la 3.0.0, une version 2.x, y compris la 2.3.1 et la RC.1 (2.99.5 dans Foundry)** — Utilisez les mêmes flèches de mise à jour, sans désinstaller le module. Gardez le calendrier, les notes et les échéances. Il n’y a rien à réimporter. L’identifiant du module reste `polaris-calendaria` et celui du calendrier reste `custom-polaris`.
 
 **Depuis la 1.0.0 ou la 1.0.1** — Passez directement à la version stable. Si vous aviez déjà importé les événements, vous pouvez compléter les dates de fin de cinq périodes.
 
@@ -127,6 +127,16 @@ Pour la rouvrir, utilisez **Roue dentée → Paramètres de la partie → Polari
 [Documentation Foundry sur les modules](https://foundryvtt.com/article/modules/) · [Sauvegardes Foundry](https://foundryvtt.com/article/backups/)
 
 ## Manuel du tableau de bord
+
+### Permis et concessions
+
+1. Dans **Échéances**, choisissez un sujet si nécessaire. Dépliez **Modèles des ouvrages**. Sélectionnez un groupe ou une escale enregistré dans **Dépêches** pour identifier le suivi. Seuls les MJ reçoivent les alertes.
+2. Pour un **permis de séjour ordinaire**, partez de l’arrivée au port. Gardez les 15 jours habituels ou saisissez la durée délivrée. Le permis spécial annuel reste un modèle distinct. Aucun suivi ne s’impose pour un permis permanent.
+3. Pour une **demande de concession**, partez de la date de dépôt. Les deux bornes à 6 et 24 semaines sont indicatives. Le MJ décide de l’issue du dossier. Les enchères mensuelles se suivent séparément.
+4. Choisissez **Depuis maintenant** ou renseignez la date dans la partie supérieure et choisissez la seconde option. Un préavis en heures de jeu avertit le MJ avant la prochaine borne. Zéro le désactive. Cliquez sur **Activer le rappel** et vérifiez la confirmation.
+5. Pour une prolongation accordée en jeu, indiquez le nombre de jours et cliquez sur **Prolonger**. **Reporter** décale les occurrences suivantes d’un suivi récurrent. Les périodes fixes restent protégées. **Terminer** clôt le suivi sans modifier de fiche.
+
+![Suivi privé des permis et préavis dans Foundry](docs/permis.jpg)
 
 1. Connectez-vous comme **MJ**. Ouvrez **Roue dentée → Paramètres de la partie → Polaris-Calendaria-Bubu → Ouvrir le tableau de bord**. Si votre [horloge flottante](#horloge-et-rappels) est visible, son bouton **Séance** donne aussi accès au tableau.
 2. Vérifiez la date et l’heure en haut à gauche. Si le tableau s’ouvre sur **Chronologie** et que le calendrier est inactif, [sélectionnez Polaris — Alliance Azure](#création-et-sélection-du-calendrier). La consultation ne nécessite aucun import.
@@ -237,6 +247,7 @@ Dans **Échéances**, choisissez un sujet et un intitulé éventuels. Ouvrez **M
 
 | Modèle | Rythme |
 | --- | --- |
+| Séjour ordinaire en Hégémonie, demande de concession dans la Ligue | 15 jours en général, délai indicatif de 6 à 24 semaines |
 | Caserne d’Équinoxe, accès protégés d’Ariane, mineurs de l’Union | 6 heures, 3 jours, 2 semaines |
 | Enchères de la Ligue, vote du Parlement corallien, permis spécial hégémonien | Mensuel, annuel, annuel |
 | Armure hydratante, blessures à risque par localisation, cyborg, tenue Véloce | 48 heures, 2 jours, 6 mois, 1 jour |
@@ -276,7 +287,15 @@ Les autres durées proviennent du MJ. Le module ne change ni stocks, ni santé, 
 
 ## Journal des modifications
 
-Les dates correspondent aux versions du code dans Git. Les étapes intermédiaires sont incluses pour que les MJ qui sautent plusieurs versions puissent retrouver les changements qui concernent leur campagne.
+### 3.1.0 · 28 décembre 2026
+
+**Nouveautés** — Deux nouveaux modèles portent le total à quatorze. Le permis de séjour ordinaire et la demande de concession distinguent une expiration d’un délai indicatif. Ajoutez un préavis, un groupe ou une escale et reportez les suivis compatibles.
+
+**Pour le MJ** — Ouvrez Échéances → Modèles des ouvrages. Vérifiez le départ et le préavis avant d’activer le suivi. Une prolongation reste une décision du MJ.
+
+**Migration** — Sauvegardez le monde, puis actualisez le module depuis Foundry. Les notes, le registre privé et le calendrier existants restent en place sans réimportation.
+
+**Compatibilité** — Foundry VTT 14, Calendaria 1.4.13 minimum et 3DS:ATLAS. Les contrôles portent sur les moteurs Calendaria 1.4.13 et 1.5.0.
 
 ### 3.0.0 · 27 décembre 2026
 
