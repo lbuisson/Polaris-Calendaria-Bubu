@@ -49,9 +49,10 @@ const helpers=read("common/utils/helpers.mjs");
 const fn=helpers.slice(helpers.indexOf("export function isNewerVersion(")).split("\n}")[0].replace(/^export /,"")+"\n}";
 const newer=runInNewContext("Number.isNumeric=x=>Number.isFinite(Number(x));\n"+fn+"\nisNewerVersion",{},{timeout:1000});
 const version=JSON.parse(readFileSync("module.json")).version;
-if(/^3\.[123]\.0$/.test(version)){
+if(/^3\.[1234]\.0$/.test(version)){
   for(let minor=0;minor<Number(version[2]);minor++)assert(newer(version,"3."+minor+".0"));
 }
+if(version==="3.4.0")for(const prior of ["3.3.90","3.3.91","3.3.92"])assert(newer(version,prior)&&!newer(prior,version));
 if(version==="3.0.0"){
   for(const previous of ["2.99.5","2.3.1"])assert(newer(version,previous)&&!newer(previous,version));
 }

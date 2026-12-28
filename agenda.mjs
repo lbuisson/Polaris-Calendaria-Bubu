@@ -1,6 +1,6 @@
 import {mountVoyages} from "./voyages.mjs";
 import {cycleForm,bindCycles} from "./cycles.mjs";
-import {links,info,duration,routeForm} from "./liaisons.mjs";
+import {links,info,destinationForm} from "./liaisons.mjs";
 import {api,active,check,MODULE,fmt,key,esc,btn,options,months,config,confirm,pad,inventory} from "./core.mjs";
 export const kinds=["Anniversaire","Commémoration","Voyage","Réparation","Hospitalisation","Traitement","Formation","Construction","Contrat","Mission","Ressources","Quart de service","Autre"];
 export const time=d=>pad(d.hour??0)+":"+pad(d.minute??0);
@@ -35,13 +35,13 @@ export function remaining(delta){
   const mins=Math.ceil(delta/60);
   return mins?`${Math.floor(mins/1440)} j ${Math.floor(mins%1440/60)} h ${mins%60} min`:"Maintenant";
 }
-export function agenda({panel,run,events=[]}){
+export function agenda({panel,run}){
   if(!active()){panel.textContent="Sélectionnez le calendrier Polaris pour gérer les échéances.";return;}
   const $=s=>panel.querySelector(s), a=api(),now=a.getCurrentDateTime(), docs=links();
   panel.innerHTML=`<div class="pc-row"><select class="type" aria-label="Type">${options(kinds.map(t=>[t,t]),"Mission")}</select>
    <select class="subject pc-grow" aria-label="Sujet">${options([["","Sans lien"],...docs])}</select>
    <input class="title pc-grow" placeholder="Intitulé" maxlength="100"></div>
-   ${routeForm(docs)}<div class="pc-row"><span class="caption"></span>
+   ${destinationForm(docs)}<div class="pc-row"><span class="caption"></span>
    <input class="day" type="number" aria-label="Jour" min="1" max="31" value="${now.day}">
    <select class="month" aria-label="Mois">${options(months.map((t,i)=>[i+1,t]),now.month)}</select>
    <input class="year" type="number" aria-label="Année" min="0" value="${now.year}">
@@ -60,7 +60,7 @@ export function agenda({panel,run,events=[]}){
     $(".caption").textContent=kind()==="Anniversaire"?"Naissance":annual()?"Date d’origine":"Échéance";
     $(".offset").hidden=annual();
     const doc=subject()?.[2];
-    $(".route").hidden=kind()!=="Voyage";
+    $(".destination").hidden=kind()!=="Voyage";
     $('[data-pc="sheet"]').disabled=!doc;
     draw();
     $(".info").textContent=info(doc)+" "+
@@ -80,11 +80,6 @@ export function agenda({panel,run,events=[]}){
     if(!d)return "Aucun sujet.";
     await d.sheet.render(true);
     return "Fiche ouverte.";
-  });
-  $('[data-pc="sail"]').onclick=()=>run(()=>{
-    const minutes=duration($(".miles").valueAsNumber,$(".knots").valueAsNumber);
-    $(".duration").value=minutes;$(".unit").value="60";
-    return calculate();
   });
   $(".type").onchange=$(".subject").onchange=refresh;
   $('[data-pc="compute"]').onclick=()=>run(calculate);
@@ -117,13 +112,17 @@ export function agenda({panel,run,events=[]}){
     draw();return "Note créée. Les modifications se font dans Calendaria.";
   });
   const cycles=bindCycles({panel,run,read,valid,subject});
-  mountVoyages({panel,run,events,docs,valid,transfer:p=>{
+  mountVoyages({panel,run,transfer:p=>{
     const d=a.timestampToDate(Math.ceil(p.arrival/60)*60);
-    $(".type").value="Voyage";$(".subject").value=p.ship;$(".port").value="";
-    $(".title").value=p.origin+" → "+p.rows.at(-1).port+(p.ship||!p.name?"":" · "+p.name);
+    $(".type").value="Voyage";
+    const linked=docs.some(([id,,doc])=>id===p.ship&&doc.type==="vehicle");
+    $(".subject").value=linked?p.ship:"";$(".port").value="";
+    $(".title").value=p.origin+" → "+p.rows.at(-1).port+(linked||!p.name?"":" · "+p.name);
     for(const f of ["day","month","year"])$("."+f).value=d[f];
     $(".hour").value=time(d);
-    for(const f of ["duration","miles","knots"])$("."+f).value="";
+    $(".duration").value="";
+    $(".remind").checked=false;
+    $(".filter").checked=false;
     refresh();
   }});
   refresh();

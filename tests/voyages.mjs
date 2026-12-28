@@ -1,25 +1,53 @@
 import assert from "node:assert/strict";
+import {createRequire} from "node:module";
 import {readFileSync} from "node:fs";
-import {itinerary,logEvent,sectors} from "../voyages.mjs";
+import {logEvent,sectors} from "../voyages.mjs";
+import {agenda} from "../agenda.mjs";
+const {JSDOM}=createRequire(import.meta.url)("jsdom");
 const events=JSON.parse(readFileSync("chronologie.json"));
-const at=(year,month,day,hour=0)=>Date.UTC(year,month-1,day,hour)/1000;
-const a={timestampToDate:t=>{const d=new Date(t*1000);return {year:d.getUTCFullYear(),month:d.getUTCMonth()+1,day:d.getUTCDate(),hour:d.getUTCHours(),minute:d.getUTCMinutes()}}};
-const leg={port:"Horn",miles:30,knots:12,depth:0,stop:2,sector:"pa0185"};
-const start=at(567,10,19,8),p=itinerary(start,[leg,{...leg,port:"Orca",miles:12,stop:4,sector:""}],events,a);
-assert.equal(p.arrival,start+330*60);assert.equal(p.sea,210);assert.equal(p.stops,360);
-assert.equal(p.end-p.arrival,4*3600);
-assert.match(p.rows[0].warning.title,/Horn/);assert(!p.rows[1].warning);
-for(const [sector] of sectors.slice(1)){
- const e=events.find(e=>e.id===sector),ts=d=>at(d.year,d.month,d.day);
- const hit=t=>itinerary(t,[{...leg,sector}],events,a).rows[0].warning;
- assert(!hit(ts(e.date)-3*3600));assert(hit(ts(e.date)-3600));
- assert(hit(ts(e.endDate)+23*3600));assert(!hit(ts(e.endDate)+86400));
-}
-const leap=itinerary(at(568,2,28,23),[leg],events,a);assert.equal(a.timestampToDate(leap.arrival).day,29);
-for(const bad of [{stop:-1},{depth:-1},{knots:0},{port:" "},{miles:Infinity},{sector:"?"}])assert.throws(()=>itinerary(start,[{...leg,...bad}],events,a));
-let v={state:"planned",log:[]};
-assert.throws(()=>logEvent(v,"resume",start,""));
-for(const action of ["depart","pause","note","resume","arrive"])v=logEvent(v,action,start,"Essai");
-assert.equal(v.state,"arrived");assert.equal(v.log.length,5);
-assert.throws(()=>logEvent(v,"depart",start,""));
-console.log("OK · 5 périodes inclusives, étapes, escales, calendrier bissextile et carnet");
+for(const [id] of sectors.slice(1))assert(events.some(e=>e.id===id&&e.endDate));
+const [archived,plan]=JSON.parse(readFileSync("tests/fixtures/carnet-330.json"));
+assert.throws(()=>logEvent(archived,"note",archived.arrival,"Test"));
+assert.throws(()=>logEvent(plan,"resume",plan.start,""));
+const sailing=logEvent(plan,"depart",plan.start,"Essai");
+assert.throws(()=>logEvent(sailing,"note",plan.start-1,"Retour"));
+assert.deepEqual(plan.log,[]);
+const dom=new JSDOM("<!DOCTYPE html><body></body>");
+globalThis.document=dom.window.document;
+const gm={isGM:true,id:"gm"},users=[gm];users.activeGM=gm;
+const game=globalThis.game={user:gm,users,journal:[],actors:[],scenes:[]};
+let now=plan.start;
+const api={
+ getActiveCalendar:()=>({metadata:{id:"custom-polaris"}}),
+ getCurrentDateTime:()=>api.timestampToDate(now),
+ dateToTimestamp:x=>Date.UTC(x.year,x.month-1,x.day,x.hour??0,x.minute??0)/1000,
+ timestampToDate:t=>{const x=new Date(t*1000);return {year:x.getUTCFullYear(),month:x.getUTCMonth()+1,day:x.getUTCDate(),hour:x.getUTCHours(),minute:x.getUTCMinutes()};},
+ getAllNotes:()=>[]
+};
+globalThis.CALENDARIA={api};
+globalThis.foundry={applications:{api:{DialogV2:{confirm:async()=>true}}}};
+const panel=document.body;
+const mount=()=>agenda({panel,run:fn=>fn()});
+const get=s=>panel.querySelector(s),go=id=>get(`[data-pc="${id}"]`).onclick();
+mount();
+assert(!get('[data-pc="logTab"],[data-pc="notesTab"],[data-pc="routesTab"],.miles,.knots,.pc-leg,.speed'));
+assert.equal(game.journal.length,0);
+get(".type").value="Voyage";get(".type").onchange();
+assert(get(".port").hidden);assert(!get(".destination").hidden);
+const data=[plan];
+game.journal.push({ownership:{default:0},getFlag:(module,k)=>({registre2:true,voyages:data})[k]});
+mount();go("logTab");
+assert.match(panel.textContent,/Horn/);
+assert.match(panel.textContent,/13:30/);
+assert.match(panel.textContent,/17:30/);
+await go("toNotes0");assert.equal(get(".subject").value,"");
+assert.match(get(".title").value,/Navire/);
+go("logTab");now=plan.arrival+120;
+await assert.rejects(go("toNotes0"),/passée/);
+now=plan.start;
+data[0]=sailing;
+await assert.rejects(go("toNotes0"),/modifié/);
+game.user={isGM:false,id:"p"};
+await assert.rejects(go("toNotes0"),/compte MJ/);
+dom.window.close();
+console.log("OK · agenda sans calculateur, carnet 3.3.0, navire absent, dates, droits et conflits");

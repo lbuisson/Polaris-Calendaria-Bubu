@@ -1,6 +1,17 @@
 // Généré depuis le README par .github/journal.py --export.
 export const versions = [
   {
+    "version": "3.4.0",
+    "date": "28 décembre 2026",
+    "paragraphs": [
+      "**Améliorations** — Dans Échéances, le calcul nautique rapide et le planificateur par étapes ont été retirés. Les nouveaux voyages se programment comme des échéances, sans créer de carnet. Les mondes sans voyage enregistré ouvrent directement le formulaire des notes et rappels.",
+      "**Pour le MJ** — Choisissez Voyage, puis indiquez une date d’arrivée ou une durée depuis maintenant. Depuis un ancien carnet, utilisez Préparer l’échéance d’arrivée pour reprendre un horaire prévu.",
+      "**Migration** — Sauvegardez le monde puis utilisez les flèches de mise à jour dans Modules. Depuis la 3.3.0, gardez le registre privé. Les voyages existants restent consultables et les traversées ouvertes peuvent être terminées. Aucune réimportation, conversion ou suppression de données.",
+      "**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Polaris-Voyages-Bubu reste facultatif. Reportez manuellement les horaires calculés, sans transfert automatique.",
+      "**Limite connue** — Le carnet est masqué dans l’interface des joueurs. Leur client peut néanmoins recevoir le texte des observations. Gardez les informations sensibles hors du registre."
+    ]
+  },
+  {
     "version": "3.3.0",
     "date": "28 décembre 2026",
     "paragraphs": [

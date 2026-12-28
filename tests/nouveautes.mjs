@@ -51,7 +51,7 @@ const page=windows[0];
 assert(page.querySelector("details[open]").textContent.includes(m.version));
 assert.equal(page.querySelectorAll("details[open]").length,1);
 assert(page.textContent.includes("Douze modèles"));
-assert.equal(page.querySelector("a")?.href,m.changelog);
+assert.equal(page.querySelector("a").href,m.changelog);
 assert.equal(values.get("mj1.journalVu"),m.version);
 await fire("ready");
 assert.equal(windows.length,1);
@@ -74,7 +74,7 @@ assert.equal(warnings.length,1);
 const {checkHistory,showNews}=await import("../nouveautes.mjs");
 for(const invalid of [[],[versions[0],versions[0]],versions.slice(1)])assert.throws(()=>checkHistory(m.version,invalid));
 assert.throws(()=>checkHistory("0.0.0"));
-for(const previous of ["2.3.1","2.99.5",...versions.slice(1).map(x=>x.version).filter(x=>x.startsWith("3."))]){
+for(const previous of ["2.3.1","2.99.5","3.3.90","3.3.91","3.3.92",...versions.slice(1).map(x=>x.version).filter(x=>x.startsWith("3."))]){
   const before=windows.length;
   values.set("mj2.journalVu",previous);
   await fire("ready");await fire("ready");

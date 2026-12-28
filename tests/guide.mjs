@@ -63,7 +63,7 @@ await press("update");
 const update=await launch("updateGuide");
 assert.equal($(".pc-steps").textContent,update(".pc-steps").textContent);
 assert.equal(update('[data-pc="update"]').getAttribute("aria-pressed"),"true");
-for(const phrase of ["Créer une sauvegarde","2.0.0","Compléter les périodes 1.0.x","flèches circulaires"]){
+for(const phrase of ["Échéances → Carnet de bord","Créer une sauvegarde","2.0.0","Compléter les périodes 1.0.x","flèches circulaires"]){
   assert(update(".pc-steps").textContent.includes(phrase)&&md.includes(phrase));
 }
 await press("setup");assert.equal($(".pc-steps ol").children.length,6);

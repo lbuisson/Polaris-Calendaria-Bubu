@@ -1,4 +1,4 @@
-# Polaris-Calendaria-Bubu 3.3.0
+# Polaris-Calendaria-Bubu 3.4.0
 
 <!-- Github-Stats-Bubu · Conserver ce bloc lors des mises à jour. Avant toute suppression de publication, suivre https://github.com/lbuisson/Github-Stats-Bubu/blob/main/MAINTENANCE.md -->
 [![Téléchargements ZIP cumulés](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-total.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Téléchargements ZIP de la version actuelle](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-version.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Nouveaux téléchargements ZIP sur 30 jours](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-30j.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules)
@@ -6,7 +6,7 @@
 [Statistiques et historique des téléchargements](https://github.com/lbuisson/Github-Stats-Bubu#readme) · Relevé quotidien des ZIP, mises à jour comprises.
 <!-- /Github-Stats-Bubu -->
 
-**Foundry VTT 14 · Calendaria 1.4.13 minimum · testé avec 1.5.0 · Français · 28 décembre 2026**
+**Foundry VTT 14 · Calendaria 1.4.13 minimum · moteur contrôlé en 1.5.0 · Français · 28 décembre 2026**
 
 [💗 Soutenir mon travail sur GitHub Sponsors](https://github.com/sponsors/lbuisson?utm_source=chatgpt.com)
 
@@ -14,7 +14,7 @@
 
 [**Manuel du tableau de bord**](#manuel-du-tableau-de-bord) · [Première installation](#première-installation) · [Mise à jour](#mise-à-jour) · [Deuxième écran](#utiliser-un-deuxième-écran)
 
-Pilotez votre partie depuis **Séance**. [Préparez vos voyages](#itinéraires-et-carnet-de-bord), [comparez faits et rumeurs](#frise-et-dossiers-de-renseignement) et [suivez les permis](#permis-et-concessions) dans la même fenêtre.
+Pilotez votre partie depuis **Séance**. [Notez une arrivée](#voyages-et-carnet-de-bord), [comparez faits et rumeurs](#frise-et-dossiers-de-renseignement) et [suivez les permis](#permis-et-concessions) dans la même fenêtre.
 
 [![Tableau de bord du MJ dans Foundry VTT 14. À 18 h, la route de Horn est fermée et le prochain rappel est prévu à 20 h.](docs/tableau-de-bord.jpg)](docs/tableau-de-bord.jpg)
 
@@ -30,7 +30,7 @@ Pilotez votre partie depuis **Séance**. [Préparez vos voyages](#itinéraires-e
 
 Le MJ retrouve les deux guides dans **Roue dentée → Paramètres de la partie → Polaris-Calendaria-Bubu → Première installation** ou **Mise à jour**.
 
-[Journal des modifications](#journal-des-modifications) · [Notes de la version stable](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.3.0)
+[Journal des modifications](#journal-des-modifications) · [Notes de la version stable](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.4.0)
 
 ## Première installation
 
@@ -98,10 +98,12 @@ Pour la rouvrir, utilisez **Roue dentée → Paramètres de la partie → Polari
 1. Notez la version actuelle et prévenez les joueurs avant de fermer le monde. Depuis la roue dentée, revenez à **Accueil de Foundry VTT** avec les droits d’administration.
 2. Dans **Mondes**, faites un clic droit sur le monde concerné → **Créer une sauvegarde**. Confirmez et attendez la fin de la sauvegarde. Répétez pour les autres mondes concernés.
 3. Ouvrez **Modules**, recherchez **Polaris-Calendaria-Bubu** et cliquez sur les **flèches circulaires** de sa fiche. L’infobulle indique **Effectuer la mise à jour si elle est disponible**. Cette commande cible uniquement le module sélectionné.
-4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette version, vous devez voir **3.3.0**. Le manifeste stable reste identique.
+4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette version, la fiche doit indiquer **3.4.0**. Le manifeste stable reste identique.
 5. Relancez le monde en MJ. Vérifiez les trois modules dans **Gestion des modules**. Dans **Paramètres de la partie → Polaris-Calendaria-Bubu → Mise à jour**, vérifiez la version, le calendrier actif et la date. Contrôlez une note ou une échéance déjà connue dans Calendaria.
 
 ### Que faire de mes notes existantes ?
+
+**Depuis la 3.3.0** — Gardez le registre privé du MJ. Retrouvez vos traversées dans [Échéances → Carnet de bord](#voyages-et-carnet-de-bord). Ce bouton apparaît uniquement si un voyage est déjà enregistré. Les échéances et les notes restent en place sans réimportation.
 
 **Depuis les versions 3.0.0 à 3.2.0, les versions 2.x ou la RC.1 (2.99.5 dans Foundry)** — Utilisez les mêmes flèches de mise à jour, sans désinstaller le module. Gardez le calendrier, les notes et les échéances. Il n’y a rien à réimporter. L’identifiant du module reste `polaris-calendaria` et celui du calendrier reste `custom-polaris`.
 
@@ -128,24 +130,33 @@ Pour la rouvrir, utilisez **Roue dentée → Paramètres de la partie → Polari
 
 ## Manuel du tableau de bord
 
-[Ouvrir le tableau](#ouvrir-le-tableau-de-bord) · [Les cinq onglets](#les-cinq-onglets-du-mj) · [Voyages](#itinéraires-et-carnet-de-bord) · [Frise](#frise-et-dossiers-de-renseignement) · [Permis](#permis-et-concessions) · [Deuxième écran](#utiliser-un-deuxième-écran)
+[Ouvrir le tableau](#ouvrir-le-tableau-de-bord) · [Les cinq onglets](#les-cinq-onglets-du-mj) · [Voyages](#voyages-et-carnet-de-bord) · [Frise](#frise-et-dossiers-de-renseignement) · [Permis](#permis-et-concessions) · [Deuxième écran](#utiliser-un-deuxième-écran)
 
-### Itinéraires et carnet de bord
+### Voyages et carnet de bord
 
-1. Ouvrez **Échéances → Itinéraires**. Saisissez le port de départ. Sélectionnez une fiche de véhicule ou indiquez un nom libre. Choisissez **Départ maintenant** ou **Départ prévu** pour saisir une autre date.
-2. Pour chaque tronçon, renseignez la destination, les milles nautiques et la vitesse en nœuds. La profondeur en mètres est facultative. Indiquez en heures le temps passé à destination avant l’étape suivante. Ajoutez une étape avec **Ajouter une étape** ou retirez-la avec **×**.
-3. Déclarez le secteur réellement traversé. **Calculer le trajet** signale les périodes documentées qui recoupent la navigation de chaque étape. Un arrêt à quai ne compte pas comme un transit. Un secteur vide ne déclenche aucun contrôle géographique. Une alerte invite le MJ à revoir l’itinéraire.
-4. **Préparer une échéance** remplit le formulaire de voyage avec l’arrivée estimée. Vérifiez les champs avant **Ajouter à Calendaria**. Le dernier arrêt est affiché séparément et ne retarde pas l’arrivée. Le calcul ne touche ni à la VIT ni au temps de jeu.
-5. **Enregistrer au carnet** conserve le plan dans le registre privé. Depuis **Carnet de bord**, consignez le départ réel, les observations, les interruptions, la reprise et l’arrivée. Les inscriptions portent la date du monde au moment de la saisie. Elles laissent le plan initial et les éventuelles notes Calendaria intacts.
+**Pour inscrire une nouvelle arrivée**
 
-![Itinéraire de démonstration et alerte de fermeture au sud de Horn](docs/itineraire.jpg)
+1. Ouvrez **Échéances**. Si votre monde dispose déjà d’un carnet, sélectionnez **Notes et rappels**.
+2. Choisissez **Voyage**. Renseignez l’intitulé et, si nécessaire, le véhicule et le pont de destination.
+3. Indiquez la date et l’heure d’arrivée. Si vous connaissez seulement le temps restant, saisissez la durée **Depuis maintenant**, choisissez l’unité et cliquez sur **Calculer**. Pour un départ futur, reportez directement la date d’arrivée.
+4. Vérifiez le résultat, cochez éventuellement **Rappel MJ**, puis cliquez sur **Ajouter à Calendaria** et confirmez. Vous obtenez une note secrète sans avancer le temps du monde.
 
-*Exercice de calcul du MJ. Les distances, vitesses, escales et heures choisies pour cette illustration sont fictives. La fermeture du 6 au 22 octobre 567 est documentée dans Ligue Rouge, PDF 28.*
+Le calcul nautique relève de **Polaris-Voyages-Bubu**. Vous pouvez reporter manuellement son résultat. La saisie d’une échéance reste autonome. La 3.4.0 conserve les carnets existants. La création de nouveaux carnets et le transfert automatique depuis le module de voyage ne sont pas disponibles.
+
+> **Confidentialité du carnet** — Les droits du journal masquent le registre dans l’interface des joueurs. Lors de la recette sous Foundry 14.371, le client joueur a néanmoins reçu le contenu de l’observation témoin. Gardez les informations sensibles hors du registre.
+
+**Pour retrouver un voyage enregistré en 3.3.0**
+
+Ouvrez **Échéances → Carnet de bord**. Ce bouton apparaît uniquement lorsqu’il existe des traversées enregistrées dans le registre privé. Conservez ce registre. Les horaires, les escales, les alertes historiques et les observations restent consultables. Vous pouvez toujours consigner le départ, une interruption, la reprise et l’arrivée. Les traversées terminées restent en lecture seule.
+
+Pour une traversée encore ouverte, **Préparer l’échéance d’arrivée** copie l’arrivée prévue dans le formulaire après confirmation. Vérifiez le véhicule et le pont, puis confirmez séparément la création de la note. Une arrivée déjà passée ne peut pas être reprise comme échéance future.
 
 <details>
-<summary>Voir le carnet de bord du MJ</summary>
+<summary>Voir le carnet historique de la 3.3.0</summary>
 
 ![Carnet de bord privé du MJ avec horaires prévus et inscriptions datées](docs/carnet.jpg)
+
+*Capture de la 3.3.0. L’ancien bouton Itinéraires a été retiré.*
 
 </details>
 
@@ -183,7 +194,7 @@ Pour la rouvrir, utilisez **Roue dentée → Paramètres de la partie → Polari
 | **Séance** | Lisez le fait du jour et **Prochains rappels · MJ**. Dépliez un lieu dans **Navigation** pour consulter sa fiche. Les raccourcis ouvrent les autres onglets. |
 | **Chronologie** | La [frise](#frise-et-dossiers-de-renseignement) regroupe les renseignements privés. Dans le catalogue, recherchez un lieu ou un événement. Cliquez sur son titre pour lire la source. Les cases servent à [préparer un import](#premier-import-facultatif). |
 | **Dépêches** | Adaptez une nouvelle dans **Texte à transmettre** ou réunissez plusieurs nouvelles dans une [gazette](#groupes-et-gazette-locale). |
-| **Échéances** | [Planifiez un itinéraire par étapes](#itinéraires-et-carnet-de-bord) ou consignez une observation au carnet. [Programmez une mission](#programmer-un-rappel-de-mission), un voyage, un quart, un soin ou un anniversaire. Pour un suivi régulier, utilisez les [modèles des ouvrages](#rappels-tirés-des-ouvrages). |
+| **Échéances** | [Inscrivez une arrivée](#voyages-et-carnet-de-bord) ou consignez une observation au carnet. [Programmez une mission](#programmer-un-rappel-de-mission), un voyage, un quart, un soin ou un anniversaire. Pour un suivi régulier, utilisez les [modèles des ouvrages](#rappels-tirés-des-ouvrages). |
 | **Atlas** | Choisissez **En cours dans la partie**, **Fêtes et usages** ou **Navigation**. **Tirer une fiche** propose une aide au MJ sans déclencher d’incident. |
 
 Changer d’onglet conserve les filtres de la chronologie. Changer de zone réinitialise les sélections d’import, les autorisations de circulation et les destinataires. Vérifiez-les à nouveau avant de confirmer une action.
@@ -293,7 +304,7 @@ Dans **Atlas → En cours dans la partie**, ouvrez **Préparation MJ** pour comp
 
 Le canal initial est **Secret · MJ**. **Confidentiel** cible les comptes cochés. **Origine** utilise le pays d’origine du personnage affecté au compte, avec correspondance du libellé. Les MJ reçoivent aussi les envois ciblés. Sans destinataire valide, l’envoi est annulé. **Public** concerne toute la table. Relisez le message et les destinataires avant confirmation, notamment si vous partagez un événement historique.
 
-Les fiches de contrôle et les notes secrètes sont destinées au MJ. Les fichiers installés et le dépôt public contiennent les résumés historiques et révèlent des éléments de *Domination*. Conservez les secrets propres à votre campagne dans des notes privées du monde.
+Les fiches de contrôle et les notes secrètes sont destinées au MJ. Les fichiers installés et le dépôt public contiennent les résumés historiques et révèlent des éléments de *Domination*. Pour les secrets de campagne qui doivent rester exclusivement sur la machine du MJ, utilisez un support local séparé.
 
 ### Horloge et rappels
 
@@ -307,9 +318,9 @@ La **veille automatique** est facultative. Quand l’heure avance, les MJ reçoi
 
 ### Personnages, véhicules et stations
 
-Le module lit les fiches du monde et reconnaît les scènes marquées par Polaris Station. Une date de naissance exacte saisie par le MJ permet de calculer l’âge sans modifier la fiche. Pour un trajet, sélectionnez **Voyage**, un véhicule, une destination éventuelle, une distance en milles nautiques et une vitesse en nœuds. **Estimer l’arrivée** suppose une allure constante. La VIT ne remplace jamais automatiquement la vitesse en nœuds.
+Le module lit les fiches du monde et reconnaît les scènes marquées par Polaris Station. Une date de naissance exacte saisie par le MJ permet de calculer l’âge sans modifier la fiche. Une échéance de voyage peut associer le véhicule et une scène de destination.
 
-Les autres durées proviennent du MJ. Le module ne change ni stocks, ni santé, ni expérience, ni règles de combat. Modifiez une échéance depuis sa note Calendaria.
+Le MJ indique les durées. Le module ne change ni stocks, ni santé, ni expérience, ni règles de combat. Modifiez une échéance depuis sa note Calendaria.
 
 ### Versions anciennes
 
@@ -318,6 +329,18 @@ Les autres durées proviennent du MJ. Le module ne change ni stocks, ni santé, 
 - **Depuis la 0.1.1** — L’ancien ZIP contenait une définition JSON avec six événements dans les fêtes. Le nouveau calendrier utilise l’identifiant `custom-polaris` et crée les événements comme notes ponctuelles. Conservez une copie de votre calendrier. Si vous avez déjà importé les anciennes fêtes dans le calendrier cible, vérifiez-les avant l’import des six dates. Les anciennes fêtes ne sont ni supprimées ni converties automatiquement.
 
 ## Journal des modifications
+
+### 3.4.0 · 28 décembre 2026
+
+**Améliorations** — Dans Échéances, le calcul nautique rapide et le planificateur par étapes ont été retirés. Les nouveaux voyages se programment comme des échéances, sans créer de carnet. Les mondes sans voyage enregistré ouvrent directement le formulaire des notes et rappels.
+
+**Pour le MJ** — Choisissez Voyage, puis indiquez une date d’arrivée ou une durée depuis maintenant. Depuis un ancien carnet, utilisez Préparer l’échéance d’arrivée pour reprendre un horaire prévu.
+
+**Migration** — Sauvegardez le monde puis utilisez les flèches de mise à jour dans Modules. Depuis la 3.3.0, gardez le registre privé. Les voyages existants restent consultables et les traversées ouvertes peuvent être terminées. Aucune réimportation, conversion ou suppression de données.
+
+**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Polaris-Voyages-Bubu reste facultatif. Reportez manuellement les horaires calculés, sans transfert automatique.
+
+**Limite connue** — Le carnet est masqué dans l’interface des joueurs. Leur client peut néanmoins recevoir le texte des observations. Gardez les informations sensibles hors du registre.
 
 ### 3.3.0 · 28 décembre 2026
 
@@ -460,7 +483,7 @@ Les autres durées proviennent du MJ. Le module ne change ni stocks, ni santé, 
 
 ## Vérifications
 
-[Recette en monde isolé de la 3.0.0 à la 3.3.0](https://github.com/lbuisson/Polaris-Calendaria-Bubu/blob/main/.github/recette-3.3.0.md)
+[Recette de la mise à jour 3.3.0 → 3.4.0](https://github.com/lbuisson/Polaris-Calendaria-Bubu/blob/main/.github/recette-3.4.0.md) · [Recette en monde isolé de la 3.0.0 à la 3.3.0](https://github.com/lbuisson/Polaris-Calendaria-Bubu/blob/main/.github/recette-3.3.0.md)
 
 Les scripts de tests se trouvent dans le dépôt. Lancez les tests avec Node.js depuis la racine. Le test d’interface utilise jsdom 26. Le contrôle du moteur nécessite le chemin d’une installation locale de confiance de Calendaria contenant sa carte de sources.
 

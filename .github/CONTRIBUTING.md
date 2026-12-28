@@ -23,7 +23,7 @@
 
 Avant de retirer une ancienne publication, appliquer la [procédure de statistiques](https://github.com/lbuisson/Github-Stats-Bubu/blob/main/MAINTENANCE.md).
 
-Pour 2.1.0, 2.2.0, 2.3.0, 2.3.1 et 3.0.0, le workflow Livraison Calendaria exécute la recette sur main, impose la version précédente, relit les fichiers du brouillon puis publie. Attendre la fin de chaque exécution avant d’avancer. Contrôler le journal et les deux fichiers. En cas de brouillon incomplet, le vérifier manuellement avant toute reprise. Pour une construction locale, utiliser `python3 -B .github/paquet.py ../livraison`.
+Pour chaque version autorisée dans le fichier de livraison, le workflow Livraison Calendaria exécute la recette sur main, impose la version précédente, relit les fichiers du brouillon puis publie. Attendre la fin de chaque exécution avant d’avancer. Contrôler le journal et les deux fichiers. En cas de brouillon incomplet, le vérifier manuellement avant toute reprise. Pour une construction locale, utiliser `python3 -B .github/paquet.py ../livraison`.
 
 ## Versions de test locales
 
