@@ -1,5 +1,5 @@
 import {api,check,fmt,esc,btn,options,confirm,pad} from "./core.mjs";
-import {readLedger,record} from "./registre.mjs";
+import {readLedger,record,groupLabel} from "./registre.mjs";
 import {transmit,audience} from "./reseau.mjs";
 
 const day=86400;
@@ -61,9 +61,27 @@ export function advanceWarning(c,start,end,a=api()){
   const target=at(c,n,a);
   if(target>end&&target-c.lead>start)return {n,target,when:a.timestampToDate(target)};
 }
+export function cycleName(c,groups){
+  if(!c.groupId)return c.name;
+  const g=(groups??readLedger("groups")).find(g=>g.id===c.groupId);
+  return g?baseName(c)+" · "+groupLabel(g):c.name+" · groupe introuvable";
+}
+function baseName(c){
+  const suffix=" · "+c.group;
+  return c.group&&c.name.endsWith(suffix)?c.name.slice(0,-suffix.length):c.name;
+}
+function ensureCrew(g){
+  if(!g?.id||!readLedger("groups").some(x=>x.id===g.id&&x.name===g.name&&x.stop===g.stop&&x.zone===g.zone))
+    throw Error("Groupe absent ou modifié. Vérifiez le groupe dans Dépêches et sélectionnez-le à nouveau.");
+}
+function uniqueCrew(all,c){
+  if(all.some(x=>x.id!==c.id&&x.state!=="done"&&x.subject===c.subject&&
+    (x.groupId&&c.groupId?x.groupId===c.groupId&&baseName(x)===baseName(c):x.name===c.name)))
+    throw Error("Suivi déjà actif ou en pause. Distinguez les sujets avec un intitulé.");
+}
 export function milestone(c,n){
-  if(c.model!=="concession")return c.name;
-  return c.name+(n===0?" · début du délai indicatif":" · fin du délai indicatif");
+  if(c.model!=="concession")return cycleName(c);
+  return cycleName(c)+(n===0?" · début du délai indicatif":" · fin du délai indicatif");
 }
 export async function alertCycles(t,delta,a=api()){
   if(delta<=0)return;
@@ -115,9 +133,21 @@ export const cycleForm=()=>`<details class="pc-cycles"><summary>Modèles des ouv
 export function bindCycles({panel,run,read,valid,subject}){
   const $=s=>panel.querySelector(s),pattern=$(".pattern"),origin=$(".anchor");
   const group=$(".pc-group");
+  let choices=[];
+  function selectedCrew(){
+    const g=choices.find(x=>x.id===group.value);
+    ensureCrew(g);
+    return g;
+  }
   function groups(){
     const saved=group.value;
-    group.innerHTML=options([["","Sans groupe"],...readLedger("groups").map(g=>[g.name,g.name])],saved);
+    choices=readLedger("groups");
+    group.innerHTML=options([["","Sans groupe"],...choices.filter(g=>g.id).map(g=>[g.id,groupLabel(g)])],saved);
+    if(choices.some(g=>!g.id))group.insertAdjacentHTML("beforeend",'<option disabled>Ancien groupe · enregistrer dans Dépêches</option>');
+    if(saved&&!choices.some(g=>g.id===saved)){
+      group.insertAdjacentHTML("beforeend",'<option value="missing" disabled>Groupe absent · choisir à nouveau</option>');
+      group.value="missing";
+    }
   }
   function info(){
     const m=model(pattern.value);
@@ -137,13 +167,28 @@ export function bindCycles({panel,run,read,valid,subject}){
       const passed=!Number.isFinite(next),date=t=>stamp(a.timestampToDate(t));
       const label=window?date(first)+" → "+date(last):date(passed?first:next);
       const state=c.state==="paused"?"En pause":passed?"Échéance atteinte ou dépassée":window&&now>=first?"Délai en cours":"À venir";
-      return `<article class="pc-follow"><div class="pc-row"><strong class="pc-grow">${esc(c.name)}</strong>
+      return `<article class="pc-follow"><div class="pc-row"><strong class="pc-grow">${esc(cycleName(c,choices))}</strong>
        <b class="${passed?"pc-late":""}">${state}</b></div>
+       ${c.group?`<small>À la création · ${esc(c.group)}${c.groupId?"":" · ancien suivi sans lien"}</small>`:""}
        ${label}<small>PDF ${m.source} · ${esc(m.hint)}${c.lead?" · Préavis "+c.lead/3600+" h":""}</small>
-       <div class="pc-row">${fixed?"":`<input type="number" aria-label="Report en jours" class="delay${i}" min="1" max="3650" value="1">${btn("shift"+i,c.model==="sejour"?"Prolonger (jours)":"Reporter (jours)") }`}
+       <div class="pc-row">${c.group&&!c.groupId?btn("link"+i,"Relier au groupe choisi"):""}${fixed?"":`<input type="number" aria-label="Report en jours" class="delay${i}" min="1" max="3650" value="1">${btn("shift"+i,c.model==="sejour"?"Prolonger (jours)":"Reporter (jours)") }`}
        ${c.model==="cerbere"?"":btn("pause"+i,c.state==="paused"?"Reprendre":"Pause")}${btn("end"+i,"Terminer")}</div></article>`;
     }).join("")||"Aucun suivi en cours.";
     rows.forEach((c,i)=>{
+      const link=$('[data-pc="link'+i+'"]');
+      if(link)link.onclick=()=>run(async()=>{
+        const g=selectedCrew();
+        if(!await confirm("Relier ce suivi au groupe ?",c.name+" → "+groupLabel(g)+"\nLe nom initial reste conservé."))return "Annulé.";
+        await record("cycles",all=>{
+          ensureCrew(g);
+          const old=all.find(x=>x.id===c.id);
+          if(JSON.stringify(old)!==JSON.stringify(c))throw Error("Suivi modifié. Vérifiez le registre.");
+          const next={...c,groupId:g.id};
+          uniqueCrew(all,next);
+          return all.map(x=>x.id===c.id?next:x);
+        });
+        draw();return "Groupe relié au suivi.";
+      });
       for(const op of ["pause","end","shift"]){
         const b=$('[data-pc="'+op+i+'"]');if(!b)continue;
         b.onclick=()=>run(async()=>{
@@ -151,9 +196,9 @@ export function bindCycles({panel,run,read,valid,subject}){
           if(moved){
             const due=at(moved,c.model==="sejour"?0:c.last+1,a);
             if(due<=a.dateToTimestamp(check().getCurrentDateTime()))throw Error("La nouvelle échéance est déjà passée.");
-            if(!await confirm("Décaler le suivi et ses prochaines occurrences ?",c.name+" · "+stamp(a.timestampToDate(due))))return "Annulé.";
+            if(!await confirm("Décaler le suivi et ses prochaines occurrences ?",cycleName(c)+" · "+stamp(a.timestampToDate(due))))return "Annulé.";
           }
-          if(op==="end"&&!await confirm("Terminer le rappel",c.name))return "Annulé.";
+          if(op==="end"&&!await confirm("Terminer le rappel",cycleName(c)))return "Annulé.";
           const t=a.dateToTimestamp(check().getCurrentDateTime());
           await record("cycles",all=>all.map(x=>{
             if(x.id!==c.id||x.state==="done")return x;
@@ -180,7 +225,8 @@ export function bindCycles({panel,run,read,valid,subject}){
     const lead=$(".lead").valueAsNumber;
     if(!Number.isInteger(lead)||lead<0||lead>8760)throw Error("Préavis entier de 0 à 8 760 heures attendu.");
     c.lead=lead*3600;
-    if(group.value){c.group=group.value;c.name+=" · "+group.value;}
+    const crew=group.value?selectedCrew():null;
+    if(crew){c.group=crew.name;c.groupId=crew.id;c.name+=" · "+crew.name;}
     if(m.id==="sejour"){
       c.days=$(".stay").valueAsNumber;
       if(!Number.isInteger(c.days)||c.days<1||c.days>3650)throw Error("Vérifiez la durée du permis.");
@@ -193,10 +239,11 @@ export function bindCycles({panel,run,read,valid,subject}){
     const first=a.timestampToDate(at(c,0,a));
     if(c.lead&&at(c,0,a)-c.lead<=t)throw Error("Le préavis précède l’heure actuelle. Réduisez-le.");
     const labelDate=m.id==="concession"?" → "+stamp(a.timestampToDate(at(c,1,a))):"";
-    if(!await confirm("Activer ce rappel MJ ?",c.name+" · "+stamp(first)+labelDate+" · "+(c.days?c.days+" jours":m.rate)+(lead?" · préavis "+lead+" h":"")))return "Annulé.";
+    if(!await confirm("Activer ce rappel MJ ?",cycleName(c)+" · "+stamp(first)+labelDate+" · "+(c.days?c.days+" jours":m.rate)+(lead?" · préavis "+lead+" h":"")))return "Annulé.";
     if(a.dateToTimestamp(check().getCurrentDateTime())>=at(c,0,a))throw Error("Échéance passée. Recalculez le départ.");
     await record("cycles",all=>{
-      if(all.some(x=>x.state!=="done"&&x.name===c.name&&x.subject===c.subject))throw Error("Suivi déjà actif ou en pause. Distinguez les sujets avec un intitulé.");
+      if(crew)ensureCrew(crew);
+      uniqueCrew(all,c);
       return [...all,{...c,id:all.length+1}];
     });
     draw();return "Rappel MJ activé.";

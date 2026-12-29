@@ -620,16 +620,18 @@
     "date": null,
     "title": "Le Grand Conseil Génétique",
     "summary": "Le Concile confie à un conseil permanent installé sur Équinoxe la mise en commun des avancées génétiques des nations.",
-    "source": "LDB1, p. 17",
-    "id": "pa0071"
+    "source": "LDB1, p. 16–17",
+    "id": "pa0071",
+    "review": "La page 16 date le Concile. Les décisions figurent à la page suivante."
   },
   {
     "when": "375",
     "date": null,
     "title": "L’espace devient un projet commun",
     "summary": "Les États conviennent d’entretenir ensemble le dernier site de lancement terrestre et de recoloniser les stations orbitales sous statut neutre.",
-    "source": "LDB1, p. 17",
-    "id": "pa0072"
+    "source": "LDB1, p. 16–17",
+    "id": "pa0072",
+    "review": "Le projet commun est rattaché au Concile de 375. Aucun jour de lancement n’est indiqué."
   },
   {
     "when": "376–400",
@@ -1026,7 +1028,8 @@
     "summary": "Dans le scénario Iter Horribilis II, Aéa Tyss survit à une exposition au Flux qui tue plus de trente personnes.",
     "source": "Iter Horribilis II (PDF 5)",
     "optional": true,
-    "id": "pa0119"
+    "id": "pa0119",
+    "review": "Le préambule du scénario situe l’accident en 556, sans préciser le jour."
   },
   {
     "when": "557–562",
@@ -1035,7 +1038,8 @@
     "summary": "La station du scénario fait l’objet de cinq années de transformations conduites discrètement.",
     "source": "Iter Horribilis II (PDF 5)",
     "optional": true,
-    "id": "pa0120"
+    "id": "pa0120",
+    "review": "Les travaux débutent en 557. L’année 562 est déduite des cinq années de chantier."
   },
   {
     "when": "557",
@@ -1132,11 +1136,12 @@
   {
     "when": "563",
     "date": null,
-    "title": "Werner Wernher prend la direction de la station",
-    "summary": "Dans Iter Horribilis II, il succède deux mois après sa mutation au directeur décédé et commence à recruter son équipe.",
+    "title": "Mutation de Werner Wernher à la station",
+    "summary": "Dans Iter Horribilis II, Werner Wernher rejoint la station. Deux mois plus tard, il succède au directeur décédé et commence à recruter son équipe.",
     "source": "Iter Horribilis II (PDF 5)",
     "optional": true,
-    "id": "pa0132"
+    "id": "pa0132",
+    "review": "563 date la mutation de Werner Wernher. Il prend la direction deux mois plus tard, sans date plus précise."
   },
   {
     "when": "563",
@@ -1191,16 +1196,18 @@
     "date": null,
     "title": "Les navires de l’Alliance Azure",
     "summary": "Plusieurs bâtiments de l’ancienne Alliance réapparaissent sans explication établie.",
-    "source": "LDB1, p. 18",
-    "id": "pa0139"
+    "source": "LDB1, p. 17–18",
+    "id": "pa0139",
+    "review": "La période 566–569 est celle du chapitre. Le jour de la réapparition reste inconnu."
   },
   {
     "when": "566–569",
     "date": null,
     "title": "Les expéditions vers Europe",
     "summary": "Depuis la station martienne, les expéditions vers Jupiter remportent leurs premiers succès dans la reconquête de la base Europe.",
-    "source": "LDB1, p. 18",
-    "id": "pa0140"
+    "source": "LDB1, p. 17–18",
+    "id": "pa0140",
+    "review": "La période 566–569 est celle du chapitre. Aucun jour de départ n’est établi."
   },
   {
     "when": "566",
@@ -1354,7 +1361,8 @@
       "year": 567,
       "month": 6,
       "day": 30
-    }
+    },
+    "review": "Le 23 juin ouvre aussi la trêve avec les Foreurs. Conservez les deux événements."
   },
   {
     "when": "23 juin 567",
@@ -1371,7 +1379,8 @@
       "year": 567,
       "month": 8,
       "day": 24
-    }
+    },
+    "review": "Le Livre de base et Hégémonie retiennent le 23 juin. Univers indique le 24 dans sa rubrique de rumeurs."
   },
   {
     "when": "25 juin 567",
@@ -1696,7 +1705,8 @@
       "year": 567,
       "month": 10,
       "day": 22
-    }
+    },
+    "review": "Le 22 octobre est encore compris dans la fermeture. La période prend fin au passage au 23."
   },
   {
     "when": "13 octobre 567",
@@ -2125,7 +2135,8 @@
       "year": 568,
       "month": 5,
       "day": 31
-    }
+    },
+    "review": "Le récit indique la fin du mois. La borne du 31 mai est calculée à partir de cette indication."
   },
   {
     "when": "18 mai 568",
@@ -2232,8 +2243,9 @@
     "date": null,
     "title": "La baleine de Vrama",
     "summary": "La onzième escadre détourne une baleine Léviathan. La créature percute ensuite Quentis et détruit les niveaux supérieurs du bâtiment principal.",
-    "source": "Ligue Rouge (PDF 29)",
-    "id": "pa0237"
+    "source": "Ligue Rouge (PDF 28–29)",
+    "id": "pa0237",
+    "review": "L’intertitre d’août se trouve à la page précédente. Le récit ne précise aucun jour."
   },
   {
     "when": "Août 568",
@@ -2963,21 +2975,23 @@
     },
     "title": "Début des attaques sur Bermude",
     "summary": "Des chasseurs coralliens frappent les installations de la cité jusqu’au 2 mai.",
-    "source": "Hégémonie (PDF 250)",
+    "source": "Hégémonie (PDF 214, 250)",
     "id": "pa0311",
     "endDate": {
       "year": 569,
       "month": 5,
       "day": 2
-    }
+    },
+    "review": "Les jours figurent en page PDF 250. L’année 569 est déduite de la séquence de l’invasion en page PDF 214."
   },
   {
     "when": "Après mai 569",
     "date": null,
     "title": "Viramis et Vilma Terrastet",
     "summary": "Le mariage du Haut-Amiral et de la baronne permet de préserver l’unité de l’Hégémonie. Viramis amnistie les insurgés et réorganise le Prisme.",
-    "source": "Hégémonie (PDF 215)",
-    "id": "pa0312"
+    "source": "Hégémonie (PDF 214–215)",
+    "id": "pa0312",
+    "review": "La fin de l’invasion situe le contexte du récit. La date exacte du mariage reste inconnue."
   },
   {
     "when": "3 mai 569",
@@ -3188,7 +3202,8 @@
     "nation": "République du Corail",
     "source": "République du Corail (PDF 19)",
     "id": "pa0335",
-    "since": 296
+    "since": 296,
+    "review": "L’année retenue limite la récurrence. L’année du fait commémoré ne prouve pas toujours la création de la fête."
   },
   {
     "title": "République du Corail — Jour de la Mère",
@@ -3202,7 +3217,8 @@
     "nation": "République du Corail",
     "source": "République du Corail (PDF 19)",
     "id": "pa0336",
-    "since": 568
+    "since": 568,
+    "review": "L’année retenue limite la récurrence. L’année du fait commémoré ne prouve pas toujours la création de la fête."
   },
   {
     "title": "République du Corail — Fondation de la République",
@@ -3345,7 +3361,8 @@
     },
     "nation": "République du Corail",
     "source": "République du Corail (PDF 20)",
-    "id": "pa0347"
+    "id": "pa0347",
+    "review": "Date de commémoration choisie. Elle ne date pas la destruction d’Azuria."
   },
   {
     "title": "Alliance Polaire — Fondation de l’Alliance Polaire",
@@ -3383,9 +3400,10 @@
       "day": 6
     },
     "nation": "Alliance Polaire",
-    "source": "Alliance Polaire (PDF 19)",
+    "source": "Alliance Polaire (PDF 19, 23)",
     "id": "pa0350",
-    "since": 460
+    "since": 460,
+    "review": "Le calendrier indique le 6 mai. Le récit date la mort de Paul Quercy de 460."
   },
   {
     "title": "Alliance Polaire — Jour du Primarque",
@@ -3449,9 +3467,10 @@
       "day": 26
     },
     "nation": "Union Méditerranéenne",
-    "source": "Union Méditerranéenne (PDF 29)",
+    "source": "Union Méditerranéenne (PDF 29, 32)",
     "id": "pa0355",
-    "since": 469
+    "since": 469,
+    "review": "Le calendrier donne le 26 mars. Le récit situe la Nuit Hérétique en 469."
   },
   {
     "title": "Union Méditerranéenne — Fête du labeur",
@@ -3476,9 +3495,10 @@
       "day": 12
     },
     "nation": "Union Méditerranéenne",
-    "source": "Union Méditerranéenne (PDF 29)",
+    "source": "Union Méditerranéenne (PDF 29, 32)",
     "id": "pa0357",
-    "since": 478
+    "since": 478,
+    "review": "Le calendrier donne le 12 novembre. La fondation est datée de 478 dans le récit."
   },
   {
     "title": "Union Méditerranéenne — Fêtes des Maisons Marchandes",
@@ -3713,7 +3733,8 @@
     "nation": "Hégémonie",
     "source": "Hégémonie (PDF 32)",
     "id": "pa0375",
-    "since": 280
+    "since": 280,
+    "review": "L’année retenue limite la récurrence. L’année du fait commémoré ne prouve pas toujours la création de la fête."
   },
   {
     "title": "Hégémonie — Victoire de décembre",
@@ -3727,7 +3748,8 @@
     "nation": "Hégémonie",
     "source": "Hégémonie (PDF 32)",
     "id": "pa0376",
-    "since": 362
+    "since": 362,
+    "review": "L’année retenue limite la récurrence. L’année du fait commémoré ne prouve pas toujours la création de la fête."
   },
   {
     "title": "Hégémonie — Ascension",
@@ -3754,7 +3776,8 @@
     "nation": "Ligue Rouge",
     "source": "Ligue Rouge (PDF 31)",
     "id": "pa0378",
-    "since": 302
+    "since": 302,
+    "review": "L’année retenue limite la récurrence. L’année du fait commémoré ne prouve pas toujours la création de la fête."
   },
   {
     "title": "Ligue Rouge — Anniversaire de Khan Urik",
@@ -3781,7 +3804,8 @@
     "nation": "Ligue Rouge",
     "source": "Ligue Rouge (PDF 31)",
     "id": "pa0380",
-    "since": 340
+    "since": 340,
+    "review": "L’année retenue limite la récurrence. L’année du fait commémoré ne prouve pas toujours la création de la fête."
   },
   {
     "title": "Ligue Rouge — Hommage à Paul Devraverit",
@@ -3795,7 +3819,8 @@
     "nation": "Ligue Rouge",
     "source": "Ligue Rouge (PDF 31)",
     "id": "pa0381",
-    "since": 339
+    "since": 339,
+    "review": "L’année retenue limite la récurrence. L’année du fait commémoré ne prouve pas toujours la création de la fête."
   },
   {
     "title": "Ligue Rouge — Armistice de 339",
@@ -3809,7 +3834,8 @@
     "nation": "Ligue Rouge",
     "source": "Ligue Rouge (PDF 31)",
     "id": "pa0382",
-    "since": 339
+    "since": 339,
+    "review": "L’année retenue limite la récurrence. L’année du fait commémoré ne prouve pas toujours la création de la fête."
   },
   {
     "title": "Ligue Rouge — Fête de la fécondité",
@@ -3836,7 +3862,8 @@
     "nation": "Ligue Rouge",
     "source": "Ligue Rouge (PDF 31)",
     "id": "pa0384",
-    "since": 376
+    "since": 376,
+    "review": "L’année retenue limite la récurrence. L’année du fait commémoré ne prouve pas toujours la création de la fête."
   },
   {
     "title": "Ligue Rouge — Grand Conseil de Nazca",
@@ -3902,7 +3929,8 @@
     "nation": "Ligue Rouge",
     "source": "Ligue Rouge (PDF 31)",
     "id": "pa0389",
-    "since": 337
+    "since": 337,
+    "review": "L’année retenue limite la récurrence. L’année du fait commémoré ne prouve pas toujours la création de la fête."
   },
   {
     "title": "Ligue Rouge — Mémoire du massacre de Nazca",
@@ -3916,7 +3944,8 @@
     "nation": "Ligue Rouge",
     "source": "Ligue Rouge (PDF 31)",
     "id": "pa0390",
-    "since": 362
+    "since": 362,
+    "review": "L’année retenue limite la récurrence. L’année du fait commémoré ne prouve pas toujours la création de la fête."
   },
   {
     "title": "Ligue Rouge — Journée du Souvenir",

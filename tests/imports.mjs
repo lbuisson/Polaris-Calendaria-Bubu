@@ -45,6 +45,15 @@ assert.equal(inspect(periods[1],inventory()).state,"protégée");
 await manage(periods,{},undefined,"remove");
 assert.equal(rows.length,3);assert.equal(pages.get("1").text.content,"Annotations du MJ");
 rows.length=0;pages.clear();
+const bermude=periods.find(e=>e.id==="pa0311");
+const previous=await a.createNote(config({...bermude,endDate:null,source:"Hégémonie (PDF 250)"},567));
+const html=previous.text.content;
+previous.text.content+=" Texte du MJ";
+await manage([bermude],{},undefined,"extend");assert(!previous.system.endDate);
+previous.text.content=html;
+await manage([bermude],{},undefined,"extend");assert.equal(previous.system.endDate.day,2);
+assert.equal(previous.text.content,html);
+rows.length=0;pages.clear();
 const create=a.createNote;
 a.createNote=async c=>{
  const p=await create(c);

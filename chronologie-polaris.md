@@ -83,8 +83,8 @@ Les dates en gras correspondent aux notes datées. Les fêtes sont regroupées p
 | 375 | **La flotte envoyée contre Équinoxe** — Piotr Devrac invite les chefs militaires à négocier. La Ligue et l’Hégémonie envoient une armada contre la cité. Le Flux Polaris la détruit. | LDB1, p. 16–17, 30 |
 | 375 | **Destitution de Grœndald** — Les généraux de la Ligue renversent leur dirigeant qui menace le Corail. Ils acceptent de participer aux négociations. | LDB1, p. 30, 38 |
 | 375 | **Le Concile des Amiraux** — Les nations encadrent la guerre sous-marine, protègent les hydrocultures et reconnaissent la neutralité d’Équinoxe. Les personnes capables de manipuler le Flux doivent être confiées au Trident. | LDB1, p. 17, 30 |
-| 375 | **Le Grand Conseil Génétique** — Le Concile confie à un conseil permanent installé sur Équinoxe la mise en commun des avancées génétiques des nations. | LDB1, p. 17 |
-| 375 | **L’espace devient un projet commun** — Les États conviennent d’entretenir ensemble le dernier site de lancement terrestre et de recoloniser les stations orbitales sous statut neutre. | LDB1, p. 17 |
+| 375 | **Le Grand Conseil Génétique** — Le Concile confie à un conseil permanent installé sur Équinoxe la mise en commun des avancées génétiques des nations. | LDB1, p. 16–17 |
+| 375 | **L’espace devient un projet commun** — Les États conviennent d’entretenir ensemble le dernier site de lancement terrestre et de recoloniser les stations orbitales sous statut neutre. | LDB1, p. 16–17 |
 | 376–400 | **La diplomatie d’Équinoxe** — Les conflits reculent. De nouvelles communautés fondées par les grandes puissances s’émancipent rapidement. | LDB1, p. 17 |
 | **2 juin 376** | **Proclamation de la paix** — Après les négociations ouvertes en 375, la Ligue célèbre l’armistice qui clôt la guerre contre l’Hégémonie. | Ligue Rouge (PDF 31, 40) |
 | 397–399 | **L’expédition de Paul Quercy** — Parti avec une mission scientifique en 397, Quercy fonde deux ans plus tard sa propre communauté dans le Nord. | Alliance Polaire (PDF 22) |
@@ -158,8 +158,8 @@ Les dates en gras correspondent aux notes datées. Les fêtes sont regroupées p
 | 565 | **La crise génétique demeure** — Aucun traitement ne résout encore la stérilité ou la dégénérescence. Les dépôts impériaux restent très convoités. | LDB1, p. 17 |
 | 565 | **Batailles du Mississippi et de Wharton** — Des mutants et des Foreurs menacent une usine hégémonienne. Au bassin de Wharton, le Corail et l’Hégémonie affrontent les pirates. | Hégémonie (PDF 31) |
 | 566 | **La Ligue face au déclin** — Les pertes de guerre et la déportation de personnes fécondes menacent la survie de la Ligue Rouge. | LDB1, p. 30 |
-| 566–569 | **Les navires de l’Alliance Azure** — Plusieurs bâtiments de l’ancienne Alliance réapparaissent sans explication établie. | LDB1, p. 18 |
-| 566–569 | **Les expéditions vers Europe** — Depuis la station martienne, les expéditions vers Jupiter remportent leurs premiers succès dans la reconquête de la base Europe. | LDB1, p. 18 |
+| 566–569 | **Les navires de l’Alliance Azure** — Plusieurs bâtiments de l’ancienne Alliance réapparaissent sans explication établie. | LDB1, p. 17–18 |
+| 566–569 | **Les expéditions vers Europe** — Depuis la station martienne, les expéditions vers Jupiter remportent leurs premiers succès dans la reconquête de la base Europe. | LDB1, p. 17–18 |
 | 566 | **Batailles de Miramar et de Gibbs** — L’Hégémonie vise la station pirate de Miramar et affronte aussi des pirates à Gibbs. | Hégémonie (PDF 31) |
 | 566 | **Lancement du programme Élite** — L’Alliance Polaire cherche à établir des implantations durables à la surface. | Alliance Polaire (PDF 24) |
 | **25 février 566** | **Destruction d’Iriscéa** — Le chantier de cette ville de la mer intérieure d’Australie est détruit avant que ses centres de recherche puissent ouvrir. | République du Corail (PDF 26, 88) |
@@ -265,7 +265,7 @@ Les dates en gras correspondent aux notes datées. Les fêtes sont regroupées p
 | Juillet 568 | **L’Enclave de fer en Amérique du Sud** — Les troupes amazoniennes repèrent des éléments de l’organisation dans les montagnes sud-américaines. | Amazonia (PDF 21) |
 | **3 juillet 568** | **Vote de la loi Verend** — Les mineurs de la Ligue obtiennent davantage de droits sur les filons qu’ils découvrent. | Ligue Rouge (PDF 28) |
 | **18 juillet 568** | **Un amiral de la Ligue limogé** — Des versements effectués par plusieurs pirates coûtent son commandement à un amiral. | Ligue Rouge (PDF 28) |
-| Août 568 | **La baleine de Vrama** — La onzième escadre détourne une baleine Léviathan. La créature percute ensuite Quentis et détruit les niveaux supérieurs du bâtiment principal. | Ligue Rouge (PDF 29) |
+| Août 568 | **La baleine de Vrama** — La onzième escadre détourne une baleine Léviathan. La créature percute ensuite Quentis et détruit les niveaux supérieurs du bâtiment principal. | Ligue Rouge (PDF 28–29) |
 | Août 568 | **Combat au pic Orne** — Des pirates s’affrontent près de Cape avant l’arrivée des autorités coralliennes. | République du Corail (PDF 19) |
 | Septembre 568 | **Crise dans le fossé des Tonga** — Après les affrontements pirates, le Corail proteste contre la présence de la flotte hégémonienne. L’Hégémonie invoque la lutte contre la piraterie. | Hégémonie (PDF 31) · République du Corail (PDF 19) |
 | Septembre 568 | **Révolte d’Oursa** — Le Primarque isole la ville. La répression fait plus de 1 200 morts avant la réouverture d’octobre. | Alliance Polaire (PDF 19) |
@@ -346,8 +346,8 @@ Les dates en gras correspondent aux notes datées. Les fêtes sont regroupées p
 | **24 avril 569** | **Débarquement en Amérique du Sud** — Les forces de l’Empire du Corail prennent pied sur les terres émergées sud-américaines. | Hégémonie (PDF 214) |
 | **25 avril 569** | **Coalition contre Oracle** — La Ligue Rouge, l’Hégémonie et l’Alliance Orbitale unissent leurs moyens contre le dépôt azuréen au cœur de la puissance impériale. | Hégémonie (PDF 214) · Ligue Rouge (PDF 202) |
 | **25 avril 569** | **Chute de Parasema et désastre d’Oneral** — Les Coralliens conquièrent Parasema mais perdent leur flotte dans une catastrophe qui dévaste une partie de la province d’Oneral. | Hégémonie (PDF 214) · Ligue Rouge (PDF 202) |
-| **25 avril 569 → 2 mai 569** | **Début des attaques sur Bermude** — Des chasseurs coralliens frappent les installations de la cité jusqu’au 2 mai. | Hégémonie (PDF 250) |
-| Après mai 569 | **Viramis et Vilma Terrastet** — Le mariage du Haut-Amiral et de la baronne permet de préserver l’unité de l’Hégémonie. Viramis amnistie les insurgés et réorganise le Prisme. | Hégémonie (PDF 215) |
+| **25 avril 569 → 2 mai 569** | **Début des attaques sur Bermude** — Des chasseurs coralliens frappent les installations de la cité jusqu’au 2 mai. | Hégémonie (PDF 214, 250) |
+| Après mai 569 | **Viramis et Vilma Terrastet** — Le mariage du Haut-Amiral et de la baronne permet de préserver l’unité de l’Hégémonie. Viramis amnistie les insurgés et réorganise le Prisme. | Hégémonie (PDF 214–215) |
 | **3 mai 569** | **Bataille des Canaries et destruction d’Oracle** — L’Hégémonie défait la flotte amirale du Corail. La destruction du dépôt met fin à l’invasion mais l’Empire subsiste. | Hégémonie (PDF 214) · Ligue Rouge (PDF 202) |
 | Juillet 569 | **Recrudescence des raids à Manag** — La zone tampon subit une nouvelle vague de raids après la campagne corallienne. | Ligue Rouge (PDF 264) |
 | Septembre 569 | **Nisalia rétablit le Parlement** — La dirigeante libère notamment Laelia Trenton et accorde son pardon aux rebelles après la suspension des opérations militaires. | République du Corail (PDF 108) |
@@ -405,7 +405,7 @@ Les dates en gras correspondent aux notes datées. Les fêtes sont regroupées p
 | --- | --- | --- |
 | 26 février · annuel | **Alliance Polaire — Fondation de l’Alliance Polaire** — La nation commémore la naissance de l’Alliance. | Alliance Polaire (PDF 19) |
 | 30 mars · annuel | **Alliance Polaire — Jour de l’Unité** — Le pouvoir appelle la population à faire front contre la dissidence. | Alliance Polaire (PDF 19) |
-| 6 mai · annuel | **Alliance Polaire — Deuil de Paul Quercy** — L’Alliance honore la mémoire de son fondateur. | Alliance Polaire (PDF 19) |
+| 6 mai · annuel | **Alliance Polaire — Deuil de Paul Quercy** — L’Alliance honore la mémoire de son fondateur. | Alliance Polaire (PDF 19, 23) |
 | 12 août · annuel | **Alliance Polaire — Jour du Primarque** — Les cérémonies rendent hommage au dirigeant de l’Alliance. | Alliance Polaire (PDF 19) |
 | 22 novembre · annuel | **Alliance Polaire — Repos du Primarque** — Le Primarque accorde officiellement une journée de repos. | Alliance Polaire (PDF 20) |
 | 24 décembre · annuel | **Alliance Polaire — Jour des élus** — L’Alliance met les élus à l’honneur. | Alliance Polaire (PDF 20) |
@@ -415,9 +415,9 @@ Les dates en gras correspondent aux notes datées. Les fêtes sont regroupées p
 | Date | Événement | Source |
 | --- | --- | --- |
 | 15 janvier · annuel | **Union Méditerranéenne — Fête des mines** — L’Union salue le travail des mineurs. | Union Méditerranéenne (PDF 29) |
-| 26 mars · annuel | **Union Méditerranéenne — Mémoire de la Nuit Hérétique** — Les communautés se recueillent en souvenir des violences de 469. | Union Méditerranéenne (PDF 29) |
+| 26 mars · annuel | **Union Méditerranéenne — Mémoire de la Nuit Hérétique** — Les communautés se recueillent en souvenir des violences de 469. | Union Méditerranéenne (PDF 29, 32) |
 | 15 juillet · annuel | **Union Méditerranéenne — Fête du labeur** — Les travailleurs les plus méritants sont récompensés. | Union Méditerranéenne (PDF 29) |
-| 12 novembre · annuel | **Union Méditerranéenne — Fondation de l’Union** — La plus grande célébration nationale rappelle la naissance de l’Union en 478. | Union Méditerranéenne (PDF 29) |
+| 12 novembre · annuel | **Union Méditerranéenne — Fondation de l’Union** — La plus grande célébration nationale rappelle la naissance de l’Union en 478. | Union Méditerranéenne (PDF 29, 32) |
 | 18 décembre · annuel | **Union Méditerranéenne — Fêtes des Maisons Marchandes** — Les dirigeants des Maisons organisent leurs célébrations annuelles. | Union Méditerranéenne (PDF 29) |
 
 ## Fêtes · Amazonia
@@ -474,5 +474,5 @@ Les dates en gras correspondent aux notes datées. Les fêtes sont regroupées p
 | --- | --- | --- |
 | 556 | **L’accident du département Cassiopée** — Dans le scénario Iter Horribilis II, Aéa Tyss survit à une exposition au Flux qui tue plus de trente personnes. | Iter Horribilis II (PDF 5) |
 | 557–562 | **Travaux clandestins de Cassiopée** — La station du scénario fait l’objet de cinq années de transformations conduites discrètement. | Iter Horribilis II (PDF 5) |
-| 563 | **Werner Wernher prend la direction de la station** — Dans Iter Horribilis II, il succède deux mois après sa mutation au directeur décédé et commence à recruter son équipe. | Iter Horribilis II (PDF 5) |
+| 563 | **Mutation de Werner Wernher à la station** — Dans Iter Horribilis II, Werner Wernher rejoint la station. Deux mois plus tard, il succède au directeur décédé et commence à recruter son équipe. | Iter Horribilis II (PDF 5) |
 | 566 | **Création de la Fraternité des Cétacés** — Dans la campagne de bubu, Kristina Archfellow fonde la fraternité en hommage aux dauphins. | Kristina Archfellow (PDF 2) · Fraternité des Cétacés (PDF 2) · Kristina Archfellow (PNJ) (PDF 2) |

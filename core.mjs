@@ -119,10 +119,43 @@ function stamp(page) {
   const j=page.parent;
   return JSON.stringify([page.name,page.text?.content,page.system?.toObject?.()??page.system,j?.name,j?.ownership]);
 }
+// getAllNotes fournit des dates publiques. Les stubs de getFestivals
+// peuvent conserver les indices internes de Foundry, qui commencent à zéro.
 export function inventory(a=api()) {
-  return (a?.getAllNotes?.()??[]).filter(n=>n.calendarId===CALENDAR).map(n=>{
-    const page=a.getNoteDocument?.(n.id);
-    return {n,page,mark:page?.getFlag?.(MODULE,"origin")};
+  const notes=a?.getAllNotes?.()??[];
+  const linked=new Map();
+  for(const n of a?.getFestivals?.(CALENDAR)??[]){
+    if(n.flagData?.linkedFestival?.calendarId && n.flagData.linkedFestival.calendarId!==CALENDAR)continue;
+    const d=n.flagData?.startDate;
+    const startDate=d?.dayOfMonth!=null?{...d,month:d.month+1,day:d.dayOfMonth+1}:d;
+    linked.set(n.id,{...n,flagData:{...n.flagData,startDate}});
+  }
+  const rows=[];
+  for(const n of notes){
+    const target=n.flagData?.linkedFestival?.calendarId;
+    if(target&&target!==CALENDAR)continue;
+    if(!target&&!linked.has(n.id)&&n.calendarId!==CALENDAR)continue;
+    if(target||linked.has(n.id)){
+      linked.delete(n.id);
+      rows.push({n,native:true});
+    }else{
+      const page=a.getNoteDocument?.(n.id);
+      rows.push({n,page,mark:page?.getFlag?.(MODULE,"origin")});
+    }
+  }
+  for(const n of linked.values())rows.push({n,native:true});
+  return rows;
+}
+const normalizedName=s=>norm(s).replace(/[^a-z0-9]+/g," ").trim();
+function nativeMatches(e,rows){
+  if(!e.annual)return [];
+  const full=normalizedName(e.title), short=normalizedName(e.title.split(" — ").at(-1));
+  return rows.filter(r=>r.native).flatMap(({n})=>{
+    const d=n.flagData?.startDate, name=normalizedName(n.name);
+    const sameName=name===full||name===short;
+    const sameDay=d?.month===e.annual.month&&d.day===e.annual.day;
+    if(!sameName&&!sameDay)return [];
+    return [{id:n.id,label:n.name,date:d,exact:sameName&&sameDay}];
   });
 }
 // Lors du retrait d’une note dédiée, Calendaria supprime aussi son journal.
@@ -147,29 +180,68 @@ export function extendible(e,r){
   const row=r.legacy;
   if(!e.endDate||!row||row.mark||!plain(row.page))return false;
   const d=row.n.flagData;
+  // La référence de Bermude a été complétée en 3.6. Reconnaître uniquement
+  // les deux contenus exacts, sans toucher à une annotation du meneur.
+  const text=row.page.text?.content;
+  const original=e.id==="pa0311"&&text===config({...e,source:"Hégémonie (PDF 250)"},e.date.year).content;
   return !d.endDate&&!d.hasDuration&&!d.conditionTree&&d.allDay&&d.visibility==="secret"&&
-    row.page.text?.content===config(e,e.date.year).content;
+    (original||text===config(e,e.date.year).content);
 }
 export function inspect(e,rows) {
-  const owned=rows.filter(r=>r.mark?.id===e.id);
-  const old=rows.filter(r=>same(r.n,e));
-  if(!owned.length)return {state:old.length?"existante":"nouvelle",legacy:old.length===1?old[0]:null};
+  const owned=rows.filter(r=>!r.native&&r.mark?.id===e.id);
+  const old=rows.filter(r=>!r.native&&same(r.n,e));
+  const matches=nativeMatches(e,rows);
+  if(owned.length>1||old.length>1||owned.length&&old.some(r=>r.n.id!==owned[0].n.id))
+    return {state:"conflit",matches};
+  if(!owned.length){
+    if(old.length)return {state:"existante",legacy:old[0],matches};
+    return {state:matches.some(x=>x.exact)?"fête native":matches.length?"à comparer":"nouvelle",matches};
+  }
   const {n,page,mark}=owned[0];
-  const safe=owned.length===1&&!old.some(r=>r.n.id!==n.id)&&mark.page===page.uuid&&mark.stamp===stamp(page)
+  const safe=!!page&&mark.page===page.uuid&&mark.stamp===stamp(page)
     &&plain(page)&&(!mark.extra||mark.extra===extra(page));
-  return {state:safe?"gérée":"protégée",page,n,safe};
+  return {state:safe?"gérée":"protégée",page,n,safe,matches};
+}
+export function planImports(events,mode,rows,year){
+  const todo=[],groups=new Map(),proof=new Map(),warnings=[];
+  const action={add:"À créer",extend:"À compléter",sync:"À actualiser",remove:"À retirer"}[mode];
+  if(!action)throw Error("Opération inconnue.");
+  for(const e of events){
+    if(!e.annual&&!e.date)continue;
+    const r=inspect(e,rows);
+    const eligible=mode==="add"?["nouvelle","à comparer"].includes(r.state):mode==="extend"?extendible(e,r):r.safe;
+    const ignored=mode==="extend"&&r.legacy&&!eligible?"protégée ou déjà complète":r.state;
+    const category=eligible?action:"Ignorée · "+ignored;
+    if(!groups.has(category))groups.set(category,[]);
+    const day=e.annual?fmt(config(e,year).startDate):fmt(e.date);
+    const line=e.title+" · "+day+(e.endDate?" → "+fmt(e.endDate):"");
+    groups.get(category).push(line);
+    if(r.matches.length)warnings.push(line+" ↔ "+r.matches.map(m=>m.label+" ("+(m.date?fmt(m.date):"date à vérifier")+")").join(", "));
+    if(eligible){
+      todo.push(e);
+      proof.set(e.id,fingerprint(r,year));
+    }
+  }
+  const summary=Array.from(groups,([title,lines])=>title+" · "+lines.length).join(" / ");
+  const detail=Array.from(groups,([title,lines])=>title+" ("+lines.length+")\n"+lines.join("\n")).join("\n\n");
+  const alert=warnings.length?"Fêtes Calendaria à vérifier · "+warnings.length+"\n"+warnings.join("\n")+
+    "\nLes fêtes natives restent intactes. Un même nom au même jour est ignoré. Pour écarter un autre rapprochement, annulez et décochez sa ligne.\n\n":"";
+  return {todo,proof,summary,text:summary+"\n\n"+alert+detail};
+}
+function fingerprint(r,year){
+  return JSON.stringify([year,r.state,r.page?.uuid??r.legacy?.page?.uuid,r.matches]);
 }
 async function track(page,e) {
   check();
   if(page?.setFlag && page.uuid) await page.setFlag(MODULE,"origin",{id:e.id,page:page.uuid,stamp:stamp(page),extra:extra(page)});
 }
 let imports=Promise.resolve();
-export function manage(events,status,stopped=()=>false,mode="add"){
-  const task=imports.then(()=>applyBatch(events,status,stopped,mode));
+export function manage(events,status,stopped=()=>false,mode="add",proof=null){
+  const task=imports.then(()=>applyBatch(events,status,stopped,mode,proof));
   imports=task.catch(()=>{});
   return task;
 }
-async function applyBatch(events,status,stopped,mode) {
+async function applyBatch(events,status,stopped,mode,proof) {
   const a=check(), year=a.getCurrentDateTime().year, rows=inventory(a);
   let done=0,skip=0;
   const conflicts=[];
@@ -179,17 +251,22 @@ async function applyBatch(events,status,stopped,mode) {
     if(!e.annual&&!e.date){skip++;continue;}
     const r=inspect(e,rows);
     status.textContent=`${done+skip+1}/${events.length} · ${e.title}`;
-    if(mode==="add"&&r.state==="nouvelle"&&inspect(e,inventory(a)).state==="nouvelle"){
+    const current=inspect(e,inventory(a));
+    const signature=fingerprint(current,a.getCurrentDateTime().year);
+    if(signature!==(proof?proof.get(e.id):fingerprint(r,year))){
+      conflicts.push(e.title);skip++;continue;
+    }
+    if(mode==="add"&&(current.state==="nouvelle"||proof&&current.state==="à comparer")){
       const page=await a.createNote(config(e,year));
       if(!page)throw Error("Création interrompue sur "+e.title);
       await track(page,e);
     }else if(mode==="extend"&&extendible(e,r)){
-      const fresh=inspect(e,inventory(a));
+      const fresh=current;
       if(!extendible(e,fresh)||fresh.legacy.page.uuid!==r.legacy.page.uuid){conflicts.push(e.title);skip++;continue;}
       const {n}=fresh.legacy;
       if(!await a.updateNote(n.id,{endDate:{...e.endDate,hour:23,minute:59},conditionTree:spanRule(e.date,e.endDate)}))throw Error("Période non appliquée.");
     }else if(r.safe&&["remove","sync"].includes(mode)){
-      const fresh=inspect(e,inventory(a));
+      const fresh=current;
       if(!fresh.safe||fresh.page.uuid!==r.page.uuid){conflicts.push(e.title);skip++;continue;}
       if(mode==="remove"){
         if(!await a.deleteNote(r.n.id))throw Error("Suppression non confirmée.");
@@ -199,7 +276,7 @@ async function applyBatch(events,status,stopped,mode) {
         if(!page)throw Error("Mise à jour interrompue.");
         await track(page,e);
       }
-    }else{if(r.state==="protégée"||mode==="add"&&r.state==="nouvelle"||mode==="extend"&&r.legacy)conflicts.push(e.title);skip++;continue;}
+    }else{if(["protégée","conflit","à comparer","fête native"].includes(r.state)||mode==="add"&&r.state==="nouvelle"||mode==="extend"&&r.legacy)conflicts.push(e.title);skip++;continue;}
     done++;
   }
   return `${done} opération(s) réalisée(s) · ${skip} ignorée(s) · ${events.length-done-skip} restante(s).`+(conflicts.length?" Conflits ou notes protégées · "+conflicts.join(" · "):"");

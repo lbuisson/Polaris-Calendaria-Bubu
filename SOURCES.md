@@ -19,6 +19,17 @@ La sélection privilégie les événements politiques et militaires, les catastr
 | Équinoxe | Histoire du seuil de Rockhall, de la station et du Culte du Trident. |
 | Livre noir | Évolutions après Domination et projections politiques. |
 
+## Révision documentaire 3.6.0
+
+Le catalogue conserve les 393 identifiants. Le contrôle textuel a rapproché les 393 entrées de leurs références dans 17 PDF. Une concordance de mots et de dates aide à retrouver la page. Elle ne valide pas à elle seule chaque interprétation.
+
+- La page PDF 5 d’*Iter Horribilis II* situe l’accident de Cassiopée en 556 et le début du chantier en 557. Sa fin en 562 est déduite de sa durée de cinq ans. L’année 563 date la mutation de Werner Wernher. Sa prise de fonction survient deux mois après. Les trois repères facultatifs restent exclus des imports.
+- Le Livre de base 1 est cité en pages imprimées. Pour les pages de texte utilisées ici, ajoutez quatre pour obtenir le numéro du PDF. La carte porte directement son numéro PDF.
+- Les décisions du Concile et les repères de 566–569 ont été rapprochés des intertitres des pages précédentes. L’intertitre d’août 568 pour Vrama se trouve sur la page PDF 28 de Ligue Rouge et le récit sur la page 29.
+- Le calendrier de l’Alliance Polaire donne le jour du deuil de Paul Quercy. Le récit de la page PDF 23 donne l’année 460. Pour la Nuit Hérétique et la fondation de l’Union, rapprocher les pages PDF 29 et 32 d’Union Méditerranéenne.
+- Parmi les 58 fêtes, 14 ont une borne de début. Une borne tirée du fait commémoré évite une célébration antérieure à ce fait. Elle ne prouve pas que le rite existait déjà cette année-là. Les quatre fêtes d’Amazonia relèvent des renseignements du MJ.
+- Les jours des attaques de Bermude figurent en page PDF 250 d’Hégémonie. L’année est replacée dans la séquence de la page 214. Pour Léis, la fin de mai est convertie au 31 mai inclus. Aucune date partielle n’a été convertie en journée de jeu.
+
 ## Six documents complémentaires
 
 Les deux versions de la fiche de Kristina Archfellow et la présentation de la Fraternité des Cétacés sont regroupées en une entrée de campagne. Trois entrées proviennent du scénario *Iter Horribilis II* de François Menneteau. Elles figurent dans la vue séparée **Scénario et campagne**. Les planches de matériel de la Ligue Rouge et de l’Hégémonie n’ajoutent aucun événement daté.

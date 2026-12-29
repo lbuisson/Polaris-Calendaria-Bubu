@@ -1,6 +1,16 @@
 // Généré depuis le README par .github/journal.py --export.
 export const versions = [
   {
+    "version": "3.6.0",
+    "date": "29 décembre 2026",
+    "paragraphs": [
+      "**Améliorations** — Le catalogue précise les références et les dates déduites. La prévisualisation sépare les opérations prévues, les notes reconnues, les protections et les conflits. Les fêtes natives de même nom au même jour sont ignorées à la création.",
+      "**Pour le MJ** — Dans Chronologie, vérifiez les rapprochements proposés avant de confirmer. Dans Échéances, les nouveaux suivis associés à un équipage suivent ses changements de nom et d’escale. Le nom initial reste consultable.",
+      "**Migration** — Aucune réimportation. Conservez le calendrier et le registre. Pour un ancien suivi sans lien, choisissez l’équipage dans Modèles des ouvrages, puis utilisez Relier au groupe choisi. Les trois repères d’Iter Horribilis II restent facultatifs et consultables sans import. L’année 563 date la mutation de Werner Wernher.",
+      "**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Vérifications des moteurs 1.4.13 et 1.5.0. Les rapprochements de fêtes portent sur la date de départ. Vérifiez les fêtes mobiles séparément."
+    ]
+  },
+  {
     "version": "3.5.0",
     "date": "29 décembre 2026",
     "paragraphs": [

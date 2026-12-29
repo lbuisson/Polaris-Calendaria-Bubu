@@ -8,7 +8,7 @@ import { gazette,initWatch,hooks,processDue,ambience } from "./vigie.mjs";
 import { agenda,time } from "./agenda.mjs";
 import { localEvents } from "./milieu.mjs";
 import { news } from "./reseau.mjs";
-import {key,MODULE,CALENDAR,api,active,readJSON,esc,fmt,btn,options,confirm,areas,selectEvents,inventory,inspect,extendible,manage,addNotes} from "./core.mjs";
+import {key,MODULE,CALENDAR,api,active,readJSON,esc,fmt,btn,options,confirm,areas,selectEvents,inventory,inspect,planImports,manage,addNotes} from "./core.mjs";
 import {regions,readLedger,groupLabel} from "./registre.mjs";
 import {advance,dashboard} from "./seance.mjs";
 const {ApplicationV2}=foundry.applications.api;
@@ -45,7 +45,9 @@ function timeline({panel,events,run,status,zone}){
     const detail=$(".pc-detail");
     detail.innerHTML=e?`<small>${e.annual?"Fête annuelle":e.endDate?"Période inclusive":e.date?"Date précise":"Repère sans jour précis"}</small>
       <h2>${esc(e.title)}</h2><strong>${esc(e.when)}${e.endDate?" → "+fmt(e.endDate):""}</strong>
-      <p>${esc(e.summary)}</p><small>${esc(e.source)}</small>${e.annual&&e.since?"<p>À partir de "+e.since+"</p>":""}`:"";
+      <p>${esc(e.summary)}</p><small>${esc(e.source)}</small>
+      ${e.review?`<p>${esc(e.review)}</p>`:""}
+      ${e.annual&&e.nation==="Amazonia"?"<p>Fête réservée au MJ · vérifiez la confidentialité avant tout partage.</p>":""}${e.annual&&e.since?"<p>Première année retenue · "+e.since+"</p>":""}`:"";
     detail.hidden=!e;
     for(const b of list.querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.fact===selectedId));
   }
@@ -81,17 +83,18 @@ function timeline({panel,events,run,status,zone}){
     const mode=$(".mode").value, chosen=selected(), action=$(".mode").selectedOptions[0].textContent;
     if(!active())throw Error("Sélectionnez Polaris — Alliance Azure dans Calendaria.");
     rows=inventory();
-    const protectedNotes=[];
-    const planned=chosen.filter(e=>{
-      const r=inspect(e,rows);
-      if(r.state==="protégée"||mode==="extend"&&r.legacy&&!extendible(e,r))protectedNotes.push(e.title);
-      return mode==="add"?r.state==="nouvelle":mode==="extend"?extendible(e,r):r.safe;
-    });
-    const risks=protectedNotes.length?"\nNotes protégées · "+protectedNotes.join(" · "):"";
-    if(!planned.length)return "Aucune note éligible. Les doublons et les notes protégées sont ignorés."+risks;
-    const preview=planned.map(e=>e.title).join(" · ");
-    if(!await confirm(action,`${planned.length} sur ${chosen.length} sélectionnées. ${mode==="remove"?"Suppression définitive des notes gérées et de leurs journaux dédiés. ":""}${preview}${risks}`))return "Annulé.";
-    try{return await manage(planned,status,()=>!panel.isConnected,mode);}
+    const plan=planImports(chosen,mode,rows,api().getCurrentDateTime().year);
+    const title=plan.todo.length?action:"Aucune note éligible";
+    const warning=mode==="remove"&&plan.todo.length?"Suppression définitive des notes gérées et de leurs journaux dédiés.\n":"";
+    if(!plan.todo.length){
+      const detail=$(".pc-detail");
+      detail.hidden=false;
+      detail.innerHTML=`<h2>${title}</h2><p style="white-space:pre-line">${esc(plan.text)}</p>`;
+      detail.scrollTop=0;
+      return title+" · "+plan.summary;
+    }
+    if(!await confirm(title,warning+plan.text))return "Annulé.";
+    try{return await manage(plan.todo,status,()=>!panel.isConnected,mode,plan.proof);}
     finally{refresh();}
   });
   const catalog=panel.ownerDocument.createElement("section");

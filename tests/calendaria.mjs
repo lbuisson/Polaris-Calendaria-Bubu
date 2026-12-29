@@ -22,12 +22,19 @@ extract(api,"function toPublic(date)","\n}")+"\n"+extract(api,"function toPublic
 "const NoteManager={createNote:({noteData})=>sanitizeNoteData(noteData)}; const adapter={"+extract(api,"async createNote({","\n  },")+"};({adapter,isRecurringMatch,toPublicStub})";
 const {adapter,isRecurringMatch,toPublicStub}=runInNewContext(selected,{CalendarManager:{getActiveCalendar:()=>({})},game:{user:{isGM:true},time:{components:{}}},canAddNotes:()=>true},{timeout:2000});
 const D=JSON.parse(readFileSync(new URL("../chronologie.json",import.meta.url)));
-let checks=0;
+let checks=0,limits=0;
 for(const e of D.filter(e=>e.annual||e.date)){
  const input=config(e,567), data=await adapter.createNote(input),stub=toPublicStub({flagData:data});
  assert.equal(data.visibility,"secret");
  assert.equal(key(stub.flagData.startDate),key(input.startDate));
  if(e.endDate)assert.equal(key(stub.flagData.endDate),key(e.endDate));
+ if(e.since){
+  const first=await adapter.createNote(config(e,e.since-1));
+  for(const year of [e.since-1,e.since]){
+   assert.equal(isRecurringMatch(first,{year,month:e.annual.month-1,dayOfMonth:e.annual.day-1}),year===e.since,e.title);
+   limits++;
+  }
+ }
  for(const y of [input.startDate.year,input.startDate.year+1]){
   for(let month=1;month<=12;month++){
    for(let day=1;day<=new Date(Date.UTC(y,month,0)).getUTCDate();day++){
@@ -40,7 +47,8 @@ for(const e of D.filter(e=>e.annual||e.date)){
   }
  }
 }
-console.log("Calendaria",JSON.parse(readFileSync(path+"module.json")).version,"·",checks,"dates contrôlées");
+assert.equal(limits,28);
+console.log("Calendaria",JSON.parse(readFileSync(path+"module.json")).version,"·",checks,"dates contrôlées et",limits,"vérifications des bornes annuelles");
 
 // Les échéances emploient l’API publique de conversion de la version fournie.
 // L’adaptateur ci-dessous simule uniquement les primitives du calendrier Foundry.

@@ -1,4 +1,4 @@
-# Polaris-Calendaria-Bubu 3.5.0
+# Polaris-Calendaria-Bubu 3.6.0
 
 <!-- Github-Stats-Bubu · Conserver ce bloc lors des mises à jour. Avant toute suppression de publication, suivre https://github.com/lbuisson/Github-Stats-Bubu/blob/main/MAINTENANCE.md -->
 [![Téléchargements ZIP cumulés](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-total.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Téléchargements ZIP de la version actuelle](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-version.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Nouveaux téléchargements ZIP sur 30 jours](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-30j.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules)
@@ -10,7 +10,7 @@
 
 [💗 Soutenir mon travail sur GitHub Sponsors](https://github.com/sponsors/lbuisson?utm_source=chatgpt.com)
 
-[Manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json) · [ZIP officiel 3.5.0](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v3.5.0/polaris-calendaria-3.5.0.zip) · [Notes de version](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.5.0)
+[Manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json) · [ZIP officiel 3.6.0](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v3.6.0/polaris-calendaria-3.6.0.zip) · [Notes de version](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.6.0)
 
 [Présentation rapide](#présentation-rapide) · [Installation et mise à jour](#installation-et-mise-à-jour) · [Manuel utilisateur](#manuel-utilisateur) · [Journal des modifications](#journal-des-modifications) · [Crédits](#crédits)
 
@@ -18,7 +18,7 @@
 
 **Que se passe-t-il aujourd’hui dans la zone de votre équipage ?** Le tableau du MJ rapproche la date de Calendaria des événements de Polaris, des fêtes locales et des nouvelles déjà connues à cette escale. Les 393 entrées se consultent sans créer de notes dans le monde.
 
-En **3.5.0**, ouvrez le jour joué dans Calendaria depuis **Séance**, retrouvez les rappels selon leur récurrence actuelle et suivez le même groupe d’une escale à l’autre. Calendaria garde la main sur l’horloge et l’édition des notes.
+En **3.6.0**, [comparez les fêtes avec celles de Calendaria](#chronologie-et-imports) avant de créer des notes. Retrouvez vos [permis et concessions](#permis-et-concessions) après un changement de nom ou d’escale de l’équipage. Calendaria garde la main sur l’horloge et l’édition des notes.
 
 | Vous êtes… | Par où commencer ? |
 | --- | --- |
@@ -91,19 +91,19 @@ Les notes sont secrètes par défaut dans l’interface. Lisez la [limite de con
 
 ### Mise à jour
 
-**Depuis la 3.4.1, conservez vos notes et votre calendrier.** Une mise à jour du logiciel ne nécessite aucun nouvel import.
+**Depuis la 3.5.0 ou la 3.4.1, conservez vos notes et votre calendrier.** Une mise à jour du logiciel ne nécessite aucun nouvel import.
 
 #### Actualiser le logiciel dans Foundry
 
 1. Notez la version actuelle et prévenez les joueurs avant de fermer le monde. Depuis la roue dentée, revenez à **Accueil de Foundry VTT** avec les droits d’administration.
 2. Dans **Mondes**, faites un clic droit sur le monde concerné → **Créer une sauvegarde**. Confirmez et attendez la fin de la sauvegarde. Répétez pour les autres mondes concernés.
 3. Ouvrez **Modules**, recherchez **Polaris-Calendaria-Bubu** et cliquez sur les **flèches circulaires** de sa fiche. L’infobulle indique **Effectuer la mise à jour si elle est disponible**. Cette commande cible uniquement le module sélectionné.
-4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette version, la fiche doit indiquer **3.5.0**. Le manifeste stable reste identique.
+4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette version, la fiche doit indiquer **3.6.0**. Le manifeste stable reste identique.
 5. Relancez le monde en MJ. Vérifiez les trois modules dans **Gestion des modules**. Dans **Paramètres de la partie → Polaris-Calendaria-Bubu → Mise à jour**, vérifiez la version, le calendrier actif et la date. Contrôlez une note ou une échéance déjà connue dans Calendaria.
 
-[![Guide de mise à jour avec les trois modules actifs et le calendrier Polaris sélectionné.](docs/350-parametres.jpg)](docs/350-parametres.jpg)
+[![Guide de mise à jour avec les trois modules actifs et le calendrier Polaris sélectionné.](docs/360-guide.jpg)](docs/360-guide.jpg)
 
-*Dans ce monde de démonstration, le guide reconnaît 3DS:ATLAS 1.8.1, Calendaria 1.5.0 et Polaris 3.5.0. Cliquez sur « Vérifier à nouveau » pour relire l’état du monde.*
+*Dans ce monde de démonstration, le guide reconnaît 3DS:ATLAS 1.8.1, Calendaria 1.5.0 et Polaris 3.6.0. Cliquez sur « Vérifier à nouveau » pour relire l’état du monde.*
 
 #### Affichage du journal en jeu
 
@@ -112,6 +112,8 @@ Après la mise à jour, entrez dans le monde comme MJ. Le journal s’ouvre une 
 Pour le relire, ouvrez **Roue dentée → Paramètres de la partie → Polaris-Calendaria-Bubu → Journal des modifications**. Le texte embarqué est généré à partir du README de la version publiée et reste disponible hors ligne.
 
 #### Que faire de mes notes existantes ?
+
+**Depuis la 3.5.0** — Gardez le calendrier, le registre et les notes. Les nouvelles références apparaissent dès la consultation du catalogue. Vous pouvez [relier les anciens suivis](#permis-et-concessions) un à un. Les anciens noms sont conservés sans rattachement automatique.
 
 **Depuis la 3.4.1** — Conservez le calendrier et les notes. Si votre registre a déjà été repris, vous pouvez jouer immédiatement. Sinon, suivez la procédure ci-dessous. Les anciens noms de groupe restent intacts. Renseignez l’escale lors de la prochaine modification. Les anciens réglages de l’horloge ne sont plus utilisés.
 
@@ -144,7 +146,7 @@ Pour le relire, ouvrez **Roue dentée → Paramètres de la partie → Polaris-C
 
 ### Manuel du tableau de bord
 
-Les douze captures proviennent de mondes de démonstration sous **Foundry VTT 14.371, Calendaria 1.5.0 et Polaris-Calendaria-Bubu 3.5.0**. Cliquez sur une image pour l’agrandir. Les comptes, les missions et les traversées illustrent une partie fictive.
+Les captures proviennent de mondes de démonstration sous **Foundry VTT 14.371 et Calendaria 1.5.0**. Le guide, le suivi après renommage, la fiche de source et les bilans d’import montrent la 3.6.0. Les vues inchangées conservent leurs captures de la 3.5.0. Cliquez sur une image pour l’agrandir. Les comptes, les missions et les traversées illustrent une partie fictive.
 
 [Ouvrir le tableau](#ouvrir-le-tableau-de-bord) · [Les cinq onglets](#les-cinq-onglets-du-mj) · [Deuxième écran](#utiliser-un-deuxième-écran)
 
@@ -255,13 +257,13 @@ Pour enregistrer l’arrivée, vérifiez l’horaire, cochez **Rappel MJ** si vo
 3. Vérifiez le véhicule et l’horaire dans **Notes et rappels**. Sélectionnez à nouveau le pont si nécessaire et cochez **Rappel MJ** si vous le souhaitez. Ces deux choix sont réinitialisés lors de la reprise.
 4. Cliquez sur **Ajouter à Calendaria** puis sur **Confirmer** pour enregistrer l’échéance.
 
-> **Confidentialité** — Dans les versions antérieures, un joueur peut recevoir les données du registre même si son interface masque le journal. Reprenez le registre hors présence des joueurs. En 3.5.0, le module enregistre les listes sans diffuser les documents aux autres clients. Les autres MJ relisent les données avec leurs propres droits. Gardez les informations sensibles hors des textes diffusés et des documents du monde.
+> **Confidentialité** — Dans les versions antérieures, un joueur peut recevoir les données du registre même si son interface masque le journal. Reprenez le registre hors présence des joueurs. Depuis la 3.5.0, le module enregistre les listes sans diffuser les documents aux autres clients. Les autres MJ relisent les données avec leurs propres droits. Gardez les informations sensibles hors des textes diffusés et des documents du monde.
 
 </details>
 
 ### Permis et concessions
 
-1. Dans **Échéances**, choisissez un sujet si nécessaire. Dépliez **Modèles des ouvrages**. Gardez **Sans groupe** ou sélectionnez un groupe créé dans **Dépêches**. Le suivi conserve le nom choisi à sa création, même si vous renommez ensuite le groupe. Seuls les MJ voient les alertes dans le chat.
+1. Dans **Échéances**, choisissez un sujet si nécessaire. Dépliez **Modèles des ouvrages**. Gardez **Sans groupe** ou sélectionnez un groupe créé dans **Dépêches**. Le suivi affiche le nom et l’escale actuels. La ligne **À la création** conserve le nom d’origine. Seuls les MJ voient les alertes dans le chat.
 2. Pour un **permis de séjour ordinaire**, partez de l’arrivée au port. Gardez les 15 jours habituels ou saisissez la durée délivrée. Le permis spécial annuel reste un modèle distinct. Aucun suivi ne s’impose pour un permis permanent.
 3. Pour une **demande de concession**, partez de la date de dépôt. Les deux bornes à 6 et 24 semaines sont indicatives. Le MJ décide de l’issue du dossier. Les enchères mensuelles se suivent séparément.
 4. Choisissez **Depuis maintenant** ou renseignez la date dans la partie supérieure, puis choisissez **Arrivée à la date saisie** pour le permis ou **Dépôt à la date saisie** pour la concession. Pour recevoir une alerte un jour avant l’expiration, saisissez **24** dans **Préavis (heures)**. Zéro désactive le préavis. Cliquez sur **Activer le rappel** et vérifiez la confirmation.
@@ -270,6 +272,12 @@ Pour enregistrer l’arrivée, vérifiez l’horaire, cochez **Rappel MJ** si vo
 [![Modèles des ouvrages · Permis ordinaire de 15 jours avec un préavis de 24 heures, avant activation.](docs/350-permis.jpg)](docs/350-permis.jpg)
 
 *Pour le permis, « Depuis maintenant » part de 18 h. L’heure de 20 h 30 du formulaire supérieur ne sert que si vous choisissez « Arrivée à la date saisie ».*
+
+**Relier un ancien suivi.** Dans **Groupe ou escale**, choisissez l’équipage actuel. Sur la ligne qui porte la mention **ancien suivi sans lien**, cliquez sur **Relier au groupe choisi**. Vérifiez les deux noms et l’escale avant de confirmer. Une simple ressemblance entre les noms ne crée aucun lien. Si l’équipage est trop ancien pour apparaître dans la liste, sélectionnez-le dans **Dépêches → Groupes et escales**, vérifiez ses membres et enregistrez-le.
+
+[![Permis de l’Orca à Horn avec le nom de l’équipage lors de la création du suivi.](docs/360-suivi.jpg)](docs/360-suivi.jpg)
+
+*L’équipage du Léviathan est devenu celui de l’Orca. La ligne conserve le nom d’origine, l’échéance du 17 juin à 8 h 30 et le préavis de 24 heures.*
 
 ### Frise et dossiers de renseignement
 
@@ -304,9 +312,36 @@ Les 45 dépêches et 12 fiches maritimes complètent ces entrées. Les années f
 
 **Essai sur une seule période.** Dans **Chronologie → Catalogue et imports**, choisissez **Périodes datées** et recherchez **Horn**. Vérifiez qu’une seule ligne correspond, puis cliquez sur **Tout cocher**. Choisissez **Importer les nouvelles notes → Prévisualiser**. Arrêtez-vous à l’aperçu pour un essai sans écriture.
 
-[![Catalogue filtré sur Horn avec une période cochée, du 6 au 22 octobre 567 inclus.](docs/350-imports.jpg)](docs/350-imports.jpg)
+[![Les cinq périodes du catalogue et la justification du 31 mai pour les tunnels de Léis.](docs/360-source.jpg)](docs/360-source.jpg)
 
-*Le compteur indique un résultat et une case cochée. Après confirmation, la mention « nouvelle » devient « gérée ». Une seconde tentative avec la même note intacte indique « Aucune note éligible ».*
+*Ici, le MJ a déjà importé Horn. Il a effacé la recherche, coché les cinq périodes et ouvert la fiche de Léis. Le récit indique la fin du mois, ce qui explique le 31 mai.*
+
+#### Lire le bilan avant de confirmer
+
+La fiche ouvre la référence et signale les dates déduites ou discutées. Pour les fêtes, la première année retenue peut correspondre à l’événement commémoré. Elle ne prouve pas toujours la date de création de la fête.
+
+| Indication | Décision du MJ |
+| --- | --- |
+| À créer, à compléter, à actualiser ou à retirer | Relisez le nombre, les titres et les dates. Seules ces lignes seront traitées. |
+| Existante ou gérée | Un import identique laisse cette note en place. |
+| Protégée ou conflit | Vérifiez les annotations, les doublons et les pages du journal. Aucune fusion automatique. |
+| Fête native | Calendaria possède déjà une fête de même nom et de même jour. Le module ignore la création. |
+| À comparer | Un autre nom tombe le même jour ou le même nom apparaît à une autre date. Comparez les deux avant de confirmer. Annulez puis décochez la ligne pour l’exclure. |
+
+Le rapprochement compare le nom et la date de départ des fêtes natives. Vérifiez à la main les règles mobiles ou complexes. Une fête native ne sera ni modifiée ni retirée. Si aucune ligne n’est éligible, le bilan apparaît dans la fiche de droite.
+
+[![Aperçu de quatre créations et d’une note gérée pour Horn.](docs/360-comparaison.jpg)](docs/360-comparaison.jpg)
+
+*Quatre notes seront créées. Les deux événements du 23 juin 567 sont distincts. La note de Horn reste intacte.*
+
+<details>
+<summary>Que montre un second import identique ?</summary>
+
+[![Aucune note éligible après un second aperçu des cinq périodes.](docs/360-bilan.jpg)](docs/360-bilan.jpg)
+
+Les cinq notes sont reconnues. Le bilan indique « Aucune note éligible ». Vous pouvez fermer la fenêtre.
+
+</details>
 
 **Importer** ignore les notes déjà reconnues. **Actualiser** et **Retirer** ciblent uniquement les notes identifiées comme gérées par Polaris. Le module protège les notes modifiées, les doublons ambigus et les journaux à plusieurs pages. Le retrait est définitif dans Calendaria. Les échéances personnelles restent séparées. Fermer la fenêtre suspend un import après la note en cours.
 
@@ -419,6 +454,16 @@ Le MJ indique les durées. Le module ne change ni stocks, ni santé, ni expérie
 [Documentation Foundry sur les modules](https://foundryvtt.com/article/modules/) · [Sauvegardes Foundry](https://foundryvtt.com/article/backups/) · [Signaler un problème](https://github.com/lbuisson/Polaris-Calendaria-Bubu/issues)
 
 ## Journal des modifications
+
+### 3.6.0 · 29 décembre 2026
+
+**Améliorations** — Le catalogue précise les références et les dates déduites. La prévisualisation sépare les opérations prévues, les notes reconnues, les protections et les conflits. Les fêtes natives de même nom au même jour sont ignorées à la création.
+
+**Pour le MJ** — Dans Chronologie, vérifiez les rapprochements proposés avant de confirmer. Dans Échéances, les nouveaux suivis associés à un équipage suivent ses changements de nom et d’escale. Le nom initial reste consultable.
+
+**Migration** — Aucune réimportation. Conservez le calendrier et le registre. Pour un ancien suivi sans lien, choisissez l’équipage dans Modèles des ouvrages, puis utilisez Relier au groupe choisi. Les trois repères d’Iter Horribilis II restent facultatifs et consultables sans import. L’année 563 date la mutation de Werner Wernher.
+
+**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Vérifications des moteurs 1.4.13 et 1.5.0. Les rapprochements de fêtes portent sur la date de départ. Vérifiez les fêtes mobiles séparément.
 
 ### 3.5.0 · 29 décembre 2026
 
