@@ -12,6 +12,8 @@ const users=[gm,{id:"a",name:"A",character:pj},{id:"b",name:"B"}];users.activeGM
 const scene={documentName:"Scene",name:"Pont",uuid:"Scene.station",getFlag:()=>({level:"N1"})};
 globalThis.game={user:gm,actors:[pj,{uuid:"Actor.ship",type:"vehicle",name:"Navire",system:{vehicleInfo:{speed:"12"}}}],users,scenes:[scene],
  messages:[],settings:{register:(m,k,o)=>settings.set(k,o.default),registerMenu:()=>{},get:(m,k)=>settings.get(k),set:(m,k,v)=>settings.set(k,v)}};
+let shortcut;
+game.keybindings={register:(mod,id,config)=>{if(id==="openBoard")shortcut=config;}};
 game.journal=[];
 const startup={};
 globalThis.Hooks={once:(k,f)=>k==="init"?f():(startup[k]??=[]).push(f),on:(k,f)=>listeners[k]=f};
@@ -23,6 +25,7 @@ class ApplicationMock{
    this.options=options;this.window={};this.element=document.createElement("section");document.body.append(this.element);
  }
  async render(){this._replaceHTML(await this._renderHTML(),this.element);await this._onRender();}
+ bringToFront(){this.focused=true;} maximize(){}
  async _onRender(){} _onDetach(){} _onAttach(){} _onClose(){}
  async detachWindow(){this.window.windowId=this.options.id;detached.window.document.body.append(this.element);this._onDetach();}
  async attachWindow(){this.window.windowId=null;document.body.append(this.element);this._onAttach();}
@@ -33,6 +36,7 @@ globalThis.foundry={applications:{instances:new Map(),api:{ApplicationV2:Applica
 }}}};
 const d={year:567,month:9,day:12,hour:15,minute:0};
 const a={getCurrentDateTime:()=>d,getActiveCalendar:()=>({metadata:{id:"custom-polaris"}}),
+ getNoteOccurrencesInRange:(id,start,end)=>[notes.find(n=>n.id===id).flagData.startDate],
  getAllNotes:()=>notes,getNoteDocument:id=>pages.get(id),
  dateToTimestamp:x=>Date.UTC(x.year,x.month-1,x.day,x.hour??0,x.minute??0)/1000,
  timestampToDate:t=>{const x=new Date(t*1000);return {year:x.getUTCFullYear(),month:x.getUTCMonth()+1,day:x.getUTCDate(),hour:x.getUTCHours(),minute:x.getUTCMinutes()};},
@@ -53,7 +57,27 @@ const go=async id=>$(`[data-pc="${id}"]`).onclick();
 const choose=(s,v)=>{const el=$(s);el.value=v;return (el.onchange??el.oninput)();};
 assert.equal(all("nav button").length,5);
 assert($(".pc-hero"));assert($(".pc-date").textContent.includes("12 septembre 567"));
+assert(!$('[data-pc="today"]'));
+d.month=6;await go("0");
+assert.match($(".pc-panel").textContent,/Jour inconnu/);
+assert.match($(".pc-panel").textContent,/Préparatifs d’Exeter/);
+assert(!$(".pc-hero").textContent.includes("Préparatifs d’Exeter"));
+d.month=10;d.day=1;await go("0");
+assert.match($(".pc-panel").textContent,/6 octobre 567 · Fermeture de la route de Horn/);
+d.month=9;d.day=12;await go("0");
+assert(shortcut.restricted);assert.deepEqual(shortcut.editable,[]);
+assert(shortcut.onDown());assert(dialog.focused);await new Promise(r=>setImmediate(r));
+const viewed=[];
+a.navigateToDate=(...args)=>viewed.push(args);
+await go("0");
+assert($(".pc-panel").textContent.includes("Repères du mois"));
 await go("move");assert.equal(dialog.element.ownerDocument,detached.window.document);
+await go("today");assert.deepEqual(viewed,[[567,9,12]]);
+assert.equal(notes.length,0);assert.equal(d.day,12);
+d.day=13;await go("today");d.day=12;
+assert.equal(viewed.length,1);assert.match($("output").textContent,/modifié/);
+game.user=users[1];assert.equal(shortcut.onDown(),false);await go("today");game.user=gm;
+assert.equal(viewed.length,1);
 assert.equal($('[data-pc="move"]').textContent,"Rattacher");
 accept=false;await go("day");accept=true;
 assert.equal(confirm.at(-1).renderOptions.window.windowId,dialog.options.id);
@@ -73,7 +97,9 @@ assert.equal($('input[type="search"]').value,"Oursa");
 assert.equal($(".kind").value,"all");
 await go("2");choose(".wire","fil10");choose(".audience","region");await go("send");
 assert.deepEqual(sent[0].whisper,["gm","a"]);assert(!sent[0].content.includes("confirmées"));
-await go("4");choose(".kind","sea");choose(".zone","Amazonia");await go("draw");
+await go("4");choose(".kind","sea");choose(".zone","Amazonia");
+assert(!$('[data-pc="draw"]'));assert.equal(all(".pc-scroll input").length,2);
+assert.equal(all(".pc-scroll input:checked").length,0);$(".pc-scroll input").checked=true;
 assert.equal(all(".pc-scroll input:checked").length,1);await go("share");assert.deepEqual(sent[1].whisper,["gm"]);
 // Une mise à jour réutilise le registre du monde. Les trajets ont été créés par la 3.3.0.
 const previousTrips=JSON.parse(readFileSync("tests/fixtures/carnet-330.json"));
@@ -99,13 +125,13 @@ assert.equal($(".port").value,"");assert.equal($(".day").value,"19");assert.equa
 assert.equal(notes.length,6);
 assert.deepEqual(readLedger("voyages"),previousTrips);
 await go("logTab");await go("trip-depart0");
-$(".note0").value="<svg>";await go("trip-note0");
-assert(!$(".pc-panel svg"));assert($(".pc-panel").textContent.includes("<svg>"));
+assert(!$('.note0,[data-pc="trip-note0"]'));
+assert($(".pc-panel").textContent.includes("Archives du MJ"));
 await go("trip-pause0");await go("trip-resume0");await go("trip-arrive0");
 assert.equal(readLedger("voyages")[1].state,"arrived");
 assert.deepEqual(readLedger("voyages")[0],previousTrips[0]);
 assert.deepEqual(readLedger("voyages")[1].rows,previousTrips[1].rows);
-assert.equal(readLedger("voyages")[1].log.length,5);
+assert.equal(readLedger("voyages")[1].log.length,4);
 await go("notesTab");
 choose(".type","Anniversaire");assert($(".destination").hidden);$(".month").value="9";$(".day").value="12";$(".hour").value="20:30";choose(".subject",pj.uuid);$(".year").value=545;await go("save");
 assert($(".pc-scroll").textContent.includes("22 ans"));
@@ -155,8 +181,24 @@ assert($(".history").textContent.includes("Nazca"));
 await go("0");
 choose(".pc-received select","a");assert($(".pc-sent").textContent.includes("essai"));assert(!$(".pc-sent").textContent.includes("septembre"));
 choose(".pc-received select","b");assert(!$(".pc-sent").textContent.includes("essai"));
+const prior=structuredClone(readLedger("deliveries")),groupId=readLedger("groups")[0].id;
+await go("2");$(".place").value="Groupe A";$(".stop").value="Horn";await go("saveGroup");
+assert.equal(readLedger("groups")[0].id,groupId);assert($(".history").textContent.includes("Nazca"));
+assert.equal($(".audience").value,"secret");
+await go("0");choose(".pc-received select","a");assert($(".pc-sent").textContent.includes("Nazca"));
+assert.deepEqual(readLedger("deliveries"),prior);
+// Simuler la relecture du registre chez le second MJ, tableau déjà ouvert.
+await go("2");choose(".audience","group");
+await record("groups",rows=>rows.map(g=>({...g,name:"Léviathan",stop:"Orca"})));
+dialog.refresh();
+assert.equal($(".pc-port").value,"g:Léviathan");
+assert.equal($(".stop").value,"Orca");
+assert.equal($(".audience").value,"secret");
+assert($(".history").textContent.includes("Nazca"));
+assert.deepEqual(readLedger("deliveries"),prior);
+await go("2");$(".place").value="Groupe A · Nazca";$(".stop").value="";await go("saveGroup");
 await go("4");
-assert($(".briefing").textContent.includes("Seyar"));
+assert(!$(".briefing"));
 choose(".zone","Amazonia");choose(".kind","days");
 assert.equal(all(".pc-scroll input").length,0);
 $(".reveal").checked=true;$(".reveal").onchange();
@@ -207,25 +249,25 @@ await go("shift0");assert.equal(saved().anchor.day,13);await go("end0");
 choose(".pattern","concession");await go("begin");
 assert($(".cycleList").textContent.includes("Délai indicatif"));assert(!$('[data-pc="shift0"]'));
 await go("end0");
-const {clock}=await import("../vigie.mjs");
-settings.set("clock",true);
+for(const k of ["clock","compact","clockFrame"])assert(!settings.has(k));
+settings.set("clock",true);settings.set("profile","equinoxe");
 const calendar=globalThis.CALENDARIA;
 globalThis.CALENDARIA=undefined;
 for(const f of startup.ready)await f();
 assert(!document.getElementById("pc-clock"));
 globalThis.CALENDARIA=calendar;
 for(const f of startup["calendaria.ready"])await f();
-assert.equal(document.querySelectorAll("#pc-clock").length,1);
-assert(document.getElementById("pc-clock").textContent.includes("Navire"));
-clock();assert.equal(document.querySelectorAll("#pc-clock").length,1);
-settings.set("compact",true);clock();
-assert(!document.querySelector("#pc-clock [data-pc=board]"));
-assert(document.querySelector("#pc-clock .pc-grip").textContent.includes("567"));
-settings.set("compact",false);
-settings.set("clockFrame",{left:100,top:50,width:260});clock();
-assert.equal(document.getElementById("pc-clock").style.width,"260px");
-assert.equal(document.getElementById("pc-clock").style.left,"100px");
-game.user=users[1];clock();assert(!document.getElementById("pc-clock").textContent.includes("Navire"));
-assert(!document.querySelector("#pc-clock [data-pc=h]"));
-console.log("OK · 5 onglets, voyage, station, anniversaire, gazette, horloge MJ/joueur et messages ciblés");
+await go("0");
+assert($(".pc-hero").textContent.includes("Équinoxe · activité continue"));
+assert(!document.getElementById("pc-clock"));
+settings.set("alerts",true);
+const beforeWatch=sent.length;
+const midnight=a.dateToTimestamp({year:568,month:1,day:3});
+game.user=users[1];await assert.rejects(jump(midnight,86400),/MJ/);await listeners.updateWorldTime(midnight,86400,{},gm.id);assert.equal(sent.length,beforeWatch);
+game.user=gm;await jump(midnight,86400);await jump(midnight,86400);
+assert.equal(sent.length,beforeWatch+1);assert.deepEqual(sent.at(-1).whisper,["gm"]);
+assert.deepEqual([...readLedger("alerts")].sort(),["fil10","fil25"]);
+game.user=users[1];await listeners.updateWorldTime(t+600,600,{},gm.id);
+assert(!document.getElementById("pc-clock"));assert.equal(settings.get("clock"),true);
+console.log("OK · tableau MJ, date Calendaria, rythme local, carnet, Atlas, messages et absence d’horloge doublon");
 detached.window.close();dom.window.close();

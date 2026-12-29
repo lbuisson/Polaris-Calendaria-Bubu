@@ -46,9 +46,9 @@ Les 29 dépêches sont des reformulations de rumeurs d’Univers (PDF 17, 87–8
 
 Les 58 fêtes proviennent des calendriers nationaux. Les usages complémentaires reprennent République du Corail (PDF 19–20), Alliance Polaire (19–20), Union Méditerranéenne (29), Amazonia (73), Hégémonie (32) et Ligue Rouge (31). Lorsque la création de la fête ou le fait commémoré est explicitement daté, une borne empêche un nouvel import antérieur à ce repère. Ce garde-fou ne précise pas l’année de la première célébration. Les fêtes déjà installées ne sont pas décalées.
 
-Chaque fiche de navigation indique sa page PDF. Les profondeurs ne sont filtrées que si une plage ou la surface sont indiquées. Le tirage uniforme est un choix de consultation, sans fréquence officielle. Aucun malus n’est appliqué automatiquement.
+Chaque fiche de navigation indique sa page PDF. Les profondeurs ne sont filtrées que si une plage ou la surface sont indiquées. La sélection est manuelle. Aucune fréquence n’est déduite des ouvrages. Aucun malus n’est appliqué automatiquement.
 
-## Horloge et temps de campagne
+## Rythme des communautés et temps de campagne
 
 Le Livre de base 1 (PDF 93) décrit l’éclairage réduit des grandes cités, le rythme particulier de la capitale corallienne et les tours de service des stations. Équinoxe (PDF 9) distingue la vie générale de la station des niveaux des ambassades. Aucune heure de relève ou de nuit universelle n’est fixée. Les réglages de la table sont facultatifs.
 

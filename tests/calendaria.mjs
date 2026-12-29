@@ -61,3 +61,28 @@ assert.equal(key(conversions.timestampToDate(first)),5680229);
 assert.equal(key(conversions.timestampToDate(next)),5680331);
 assert.equal(crossings(monthly,first-1,next,conversions).count,2);
 console.log("OK · conversions Calendaria et échéances mensuelles");
+
+// Navigation native en lecture seule. Les fenêtres sont simulées, la conversion
+// de la date et le choix de la vue sont ceux de l’API officielle installée.
+if(api.includes("async navigateToDate(")){
+  const navigate=extract(api,"async navigateToDate(","\n  },");
+  for(const [pref,mini,big,expected] of [
+    ["auto",false,false,"big"],["auto",true,false,"mini"],["auto",true,true,"big"],
+    ["minical",false,true,"mini"],["bigcal",true,false,"big"]
+  ]){
+    const calls=[];
+    const widget=(id,rendered)=>({instance:{rendered},show:()=>({
+      selectDate:({year,month,dayOfMonth})=>calls.push([id,year,month,dayOfMonth]),
+      render:async({force})=>assert(force)
+    })});
+    const {navigateToDate}=runInNewContext("({"+navigate+"})",{
+      CalendarManager:{getActiveCalendar:()=>({years:{yearZero:0}})},
+      game:{settings:{get:()=>pref}},MODULE:{},SETTINGS:{},
+      MiniCal:widget("mini",mini),BigCal:widget("big",big)
+    },{timeout:2000});
+    await navigateToDate(567,10,22);
+    await navigateToDate(0,1,1);
+    assert.deepEqual(calls,[[expected,567,9,21],[expected,0,0,0]]);
+  }
+  console.log("OK · navigateToDate natif, 5 choix de vue, Horn et an 0");
+}

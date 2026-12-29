@@ -6,11 +6,11 @@ export const sectors=[["","Sans secteur"],["pa0185","Sud de Horn"],["pa0226","L�
 const stamp=d=>fmt(d)+" · "+pad(d.hour)+":"+pad(d.minute);
 const span=min=>[Math.floor(min/1440)+" j",Math.floor(min%1440/60)+" h",min%60+" min"].filter(s=>!s.startsWith("0 ")).join(" ")||"0 min";
 const now=a=>a.dateToTimestamp(a.getCurrentDateTime());
-export function logEvent(v,action,t,note){
+export function logEvent(v,action,t){
   if(v.state==="arrived"||!Number.isFinite(t)||v.log.at(-1)?.t>t)throw Error("Vérifiez l’ordre des événements de bord.");
   const state={planned:{depart:"sailing"},sailing:{pause:"paused",arrive:"arrived"},paused:{resume:"sailing"}}[v.state]?.[action];
-  if(!state&&(action!=="note"||!note.trim()))throw Error("Saisissez une observation ou vérifiez l’état du voyage.");
-  return {...v,state:state??v.state,log:[...v.log,{action,t,note:note.trim()}]};
+  if(!actions[v.state]?.includes(action)||!state)throw Error("Vérifiez l’état du voyage.");
+  return {...v,state,log:[...v.log,{action,t,note:""}]};
 }
 const labels={depart:"Départ réel",pause:"Interruption",resume:"Reprise",arrive:"Arrivée réelle",note:"Observation"};
 const states={planned:"Prévu",sailing:"En mer",paused:"Interrompu",arrived:"Arrivé"};
@@ -34,11 +34,11 @@ export function mountVoyages({panel,run,transfer}){
   const $=s=>panel.querySelector(s),button=id=>$(`[data-pc="${id}"]`);
   function paintLog(focus){
     const trips=[...readLedger("voyages")].reverse();
-    book.innerHTML=`<p>Voyages enregistrés · Les étapes et horaires prévus restent ceux du carnet d’origine. Vous pouvez terminer un voyage en cours.</p>` + (trips.map((v,i)=>`<details ${(focus==null?i===0:v.id===focus)?"open":""}><summary>${esc(v.title)} · ${states[v.state]}</summary>
+    book.innerHTML=`<p>Voyages enregistrés · Les étapes et horaires prévus restent ceux du carnet d’origine. Vous pouvez terminer un voyage en cours. Les anciennes observations restent consultables. Vérifiez la date affichée avant de préparer une arrivée.</p>` + (trips.map((v,i)=>`<details ${(focus==null?i===0:v.id===focus)?"open":""}><summary>${esc(v.title)} · ${states[v.state]}</summary>
       <p>Départ prévu · ${stamp(a.timestampToDate(v.start))}</p>${summary(v,a)}
       ${v.log.map(x=>`<p>${stamp(a.timestampToDate(x.t))} · <strong>${labels[x.action]}</strong> ${esc(x.note)}</p>`).join("")}
-      ${v.state==="arrived"?"":`<div class="pc-row">${btn("toNotes"+i,"Préparer l’échéance d’arrivée")}<input class="pc-grow note${i}" maxlength="500" aria-label="Observation" placeholder="Observation du MJ">
-      ${[...actions[v.state],"note"].map(action=>btn("trip-"+action+i,labels[action])).join("")}</div>`}</details>`).join("")||"Aucun trajet enregistré.");
+      ${v.state==="arrived"?"":`<div class="pc-row">${btn("toNotes"+i,"Préparer l’échéance d’arrivée")}
+      ${actions[v.state].map(action=>btn("trip-"+action+i,labels[action])).join("")}</div>`}</details>`).join("")||"Aucun trajet enregistré.");
     trips.forEach((v,i)=>{
       if(v.state==="arrived")return;
       button("toNotes"+i).onclick=()=>run(async()=>{
@@ -50,10 +50,10 @@ export function mountVoyages({panel,run,transfer}){
         transfer(current);show(0);
         return "Vérifiez l’arrivée puis cliquez sur Ajouter à Calendaria.";
       });
-      for(const action of [...actions[v.state],"note"])button("trip-"+action+i).onclick=()=>run(async()=>{
-        const t=now(check()),note=$(".note"+i).value;
-        const updated=logEvent(v,action,t,note);
-        if(!await confirm(labels[action]+" · "+stamp(a.timestampToDate(t)),v.title+"\n"+note))return "Annulé.";
+      for(const action of actions[v.state])button("trip-"+action+i).onclick=()=>run(async()=>{
+        const t=now(check());
+        const updated=logEvent(v,action,t);
+        if(!await confirm(labels[action]+" · "+stamp(a.timestampToDate(t)),v.title))return "Annulé.";
         if(now(check())!==t)throw Error("Heure modifiée. Reprenez la saisie.");
         await record("voyages",all=>{
           const current=all.find(x=>x.id===v.id);

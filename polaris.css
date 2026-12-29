@@ -1,12 +1,12 @@
-.pc-app,.pc-hud,.pc-card{--deep:#081d2b;--steel:#194158;--ice:#7de6dd;--paper:#eef8fc;--salt:#b0d0dd;color:var(--paper);background:var(--deep);font:14px/1.45 Verdana,sans-serif;border:1px solid #487283;border-radius:7px;padding:12px}
+.pc-app,.pc-card{--deep:#081d2b;--steel:#194158;--ice:#7de6dd;--paper:#eef8fc;--salt:#b0d0dd;color:var(--paper);background:var(--deep);font:14px/1.45 Verdana,sans-serif;border:1px solid #487283;border-radius:7px;padding:12px}
 .pc-app [hidden]{display:none!important}
 .pc-app .pc-row{display:flex;flex-flow:row wrap;align-items:center;gap:7px;margin:6px 0}
 .pc-app .pc-grow{flex:1 1 165px}
-.pc-app :is(input:not([type=checkbox]),select,textarea,button),.pc-hud button{width:auto;min-width:0;max-width:100%;margin:0;background:#102e41;color:var(--paper);border:1px solid #47778b;border-radius:5px;font:inherit;padding:5px 8px;height:auto;line-height:1.4}
+.pc-app :is(input:not([type=checkbox]),select,textarea,button){width:auto;min-width:0;max-width:100%;margin:0;background:#102e41;color:var(--paper);border:1px solid #47778b;border-radius:5px;font:inherit;padding:5px 8px;height:auto;line-height:1.4}
 .pc-app input[type=number]{width:75px}
 .pc-app :is(input,textarea)::placeholder{color:var(--salt)}
 .pc-app select option{background:#102e41;color:white}
-.pc-app button[aria-pressed=true],.pc-app .pc-main,.pc-app button:hover,.pc-hud button:hover{background:#186367;color:white;border-color:var(--ice)}
+.pc-app button[aria-pressed=true],.pc-app .pc-main,.pc-app button:hover{background:#186367;color:white;border-color:var(--ice)}
 .pc-app button:disabled{opacity:.5}
 .pc-app .pc-scroll{max-height:clamp(125px,43vh,560px);overflow:auto;scrollbar-color:#578d9a var(--deep);padding-right:6px}
 .pc-app .pc-line{display:flex;align-items:start;gap:8px;border-top:1px solid #345365;padding:10px 6px;overflow-wrap:anywhere}
@@ -21,16 +21,11 @@
 .pc-app label{color:inherit}
 .pc-app button{white-space:normal}
 .pc-app .pc-row input.pc-grow{width:auto}
-.pc-hud{position:fixed;bottom:85px;left:85px;z-index:65;width:214px;box-shadow:0 6px 24px #0007;border-left:3px solid var(--ice);background:linear-gradient(130deg,#113951,#061923)}
-.pc-hud small,.pc-hud span{display:block;color:var(--salt);overflow-wrap:anywhere}
-.pc-hud strong{display:block;color:var(--ice);font:32px/1.3 monospace;font-variant-numeric:tabular-nums}
-.pc-hud button{font-size:12px;padding:2px 6px;margin:6px 4px 0 0}
-.pc-hud [data-pc="hide"]{position:absolute;top:2px;right:4px}
 .pc-card p{color:var(--paper)}
 .pc-app .pc-line .pc-grow{flex:1}
 .pc-app .pc-row select.pc-grow{width:0}
 .pc-app :is(input,textarea,select,button):focus-visible{outline:2px solid var(--ice)}
-@media(max-width:700px){.pc-app{padding:6px;font-size:12px}.pc-hud{bottom:8px;left:8px;width:180px}}
+@media(max-width:700px){.pc-app{padding:6px;font-size:12px}}
 
 .pc-app.pc-guide .pc-panel{padding-right:7px;max-height:min(58vh,610px);scrollbar-color:#578d9a var(--deep)}
 .pc-guide .pc-deps{display:flex;flex-flow:row wrap;gap:4px 14px;list-style:none;padding:0;margin:6px 0;color:var(--salt);font-size:12px}
@@ -92,12 +87,6 @@
 .pc-board .pc-detail strong{color:var(--gold)}
 @container polaris (width < 700px){.pc-board .pc-catalog{grid-template-columns:1fr}.pc-board .pc-catalog .pc-scroll{max-height:26vh}}
 
-.pc-hud{box-sizing:border-box;max-width:100vw;max-height:100vh;overflow:auto;user-select:none;overflow-wrap:anywhere}
-.pc-hud .pc-grip{touch-action:none;cursor:grab}
-.pc-hud .pc-grip:active{cursor:grabbing}
-.pc-hud .pc-grip small{padding-right:36px;font-size:10px}
-.pc-hud .pc-size{touch-action:none;position:absolute;bottom:0;right:2px;color:var(--ice);cursor:ew-resize}
-.pc-hud button[data-pc="compact"]{position:absolute;top:2px;right:31px}
 .pc-board .pc-past{border-left:3px solid #e08b7c}
 .pc-board .pc-soon{border-left:3px solid var(--gold)}
 .pc-board .pc-past small:first-child{color:#ffb6ab}
@@ -107,8 +96,6 @@
 .pc-board textarea,.pc-board .pc-brief{overflow-wrap:anywhere}
 .pc-card p{white-space:pre-wrap;overflow-wrap:anywhere}
 
-.pc-hud .pc-time-actions{display:flex;flex-flow:row wrap;gap:4px;padding-top:6px;padding-right:6px}
-.pc-hud .pc-time-actions button{margin:0;min-width:0;white-space:nowrap;display:inline-flex}
 
 .pc-board .pc-follow{border:1px solid #335c70;border-left:3px solid #4fc4bc;background:#102334;border-radius:6px;padding:4px 12px;margin:9px 0}
 .pc-board .pc-follow small,.pc-board .rule{margin:6px 0;line-height:1.45}

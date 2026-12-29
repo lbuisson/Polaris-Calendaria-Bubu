@@ -17,18 +17,50 @@ export function annualNext(birth,d,a=api()){
   }
   throw Error("Aucune occurrence dans les huit prochaines années.");
 }
-export function upcoming(a=api()){
+// Une occurrence Calendaria est un jour civil. L’heure de départ de la
+// note s’applique à chaque occurrence. La plage officielle est limitée à
+// 366 jours inclusifs par appel. Ne jamais modifier les règles du MJ.
+function nextDate(n,a,now){
+  const data=n.flagData,start=data.startDate;
+  if(!data.conditionTree?.type)return {target:start};
+  const clock=data.allDay?{hour:0,minute:0,second:0}:
+    {hour:start.hour??0,minute:start.minute??0,second:start.second??0};
+  const civil=({year,month,day})=>({year,month,day});
+  const day=t=>civil(a.timestampToDate(t));
+  let from=day(now);
+  if(a.dateToTimestamp({...from,...clock})<now)from=day(now+86400);
+  if(key(start)>key(from))from=civil(start);
+  const end=data.repeatEndDate;
+  if(end&&key(from)>key(end))return {status:"Série terminée"};
+  if(typeof a.getNoteOccurrencesInRange!=="function")return {status:"Vérifier la récurrence dans Calendaria"};
+  // Commencer par une courte fenêtre pour les rappels quotidiens et mensuels.
+  for(const days of [32,...Array(8).fill(366)]){
+    let until=day(a.dateToTimestamp(from)+(days-1)*86400);
+    if(end&&key(end)<key(until))until=civil(end);
+    const hits=a.getNoteOccurrencesInRange(n.id,from,until,days);
+    for(const hit of hits){
+      if(key(hit)<key(from)||key(hit)>key(until))continue;
+      const target={...civil(hit),...clock};
+      if(a.dateToTimestamp(target)>=now)return {target};
+    }
+    if(end&&key(end)<=key(until))return {status:"Série terminée"};
+    from=day(a.dateToTimestamp(until)+86400);
+  }
+  return {status:"Aucune occurrence trouvée sur la période examinée · vérifier dans Calendaria"};
+}
+export function upcoming(a=api(),after=null){
   if(!active()||!game.user.isGM)return [];
-  const d=a.getCurrentDateTime(),now=a.dateToTimestamp(d);
+  const d=a.getCurrentDateTime(),now=after??a.dateToTimestamp(d);
   return inventory(a).flatMap(({n,page})=>{
     const mark=page?.getFlag?.(MODULE,"plan");
     if(!mark||!n.flagData?.startDate)return [];
-    const start=n.flagData.startDate;
-    const target=mark.annual&&n.flagData.conditionTree?annualNext(start,d,a):start;
-    const at=a.dateToTimestamp(target);
-    return [{title:n.name,id:n.id,subject:mark.subject,port:mark.port,target,at,delta:at-now,
+    let occurrence;
+    try{occurrence=nextDate(n,a,now);}
+    catch{occurrence={status:"Récurrence indisponible · vérifier dans Calendaria"};}
+    const {target,status}=occurrence,at=target?a.dateToTimestamp(target):null;
+    return [{title:n.name,id:n.id,subject:mark.subject,port:mark.port,target,status,at,delta:target?at-now:null,
       age:mark.birth?age(mark.birth,d):null,annual:mark.annual,kind:mark.kind}];
-  }).sort((x,y)=>x.at-y.at);
+  }).sort((x,y)=>(x.at??Infinity)-(y.at??Infinity));
 }
 export function remaining(delta){
   if(delta<0)return "Passée";
@@ -69,8 +101,8 @@ export function agenda({panel,run}){
   }
   function draw(){
     const items=upcoming().filter(e=>!$(".filter").checked||[e.subject,e.port].includes($(".subject").value)),list=$(".pc-scroll");
-    items.sort((x,y)=>Number(x.delta<0)-Number(y.delta<0)||(x.delta<0?y.at-x.at:x.at-y.at));
-    list.innerHTML=items.map((e,i)=>`<div class="pc-line ${e.delta<0?"pc-past":e.delta<3600?"pc-soon":""}"><span class="pc-grow"><small>${fmt(e.target)} · ${time(e.target)} · ${remaining(e.delta)}</small>
+    items.sort((x,y)=>!x.target||!y.target?Number(!x.target)-Number(!y.target):Number(x.delta<0)-Number(y.delta<0)||(x.delta<0?y.at-x.at:x.at-y.at));
+    list.innerHTML=items.map((e,i)=>`<div class="pc-line ${e.delta<0?"pc-past":e.delta<3600?"pc-soon":""}"><span class="pc-grow"><small>${e.status??[fmt(e.target),time(e.target),remaining(e.delta)].join(" · ")}</small>
       <strong>${esc(e.title)}</strong>${e.age==null?"":"Âge actuel · "+e.age+" ans"} </span>${btn("open"+i,"Note")}</div>`).join("")||"Aucune échéance enregistrée par le module.";
     items.forEach((e,i)=>{list.querySelector(`[data-pc="open${i}"]`).onclick=()=>run(()=>consult().openNote(e.id).then(()=>"Note ouverte."));});
   }

@@ -1,6 +1,17 @@
 // Généré depuis le README par .github/journal.py --export.
 export const versions = [
   {
+    "version": "3.5.0",
+    "date": "29 décembre 2026",
+    "paragraphs": [
+      "**Nouveautés** — Séance présente les prochains repères du mois, les dates imprécises et le rythme de la communauté. Voir ce jour dans Calendaria ouvre la date jouée. Un raccourci facultatif ouvre le tableau du MJ.",
+      "**Corrections** — Les rappels et les aperçus suivent la règle en vigueur dans Calendaria. Les groupes conservent leur historique après un changement de nom ou d’escale.",
+      "**Pour le MJ** — Utilisez les horloges natives de Calendaria. Le résumé en double, le tirage aléatoire de l’Atlas et la saisie libre du carnet ont été retirés. Les anciens voyages restent consultables et peuvent être terminés. Les chuchotements et les notes secrètes peuvent rester accessibles dans les données des clients joueurs.",
+      "**Migration** — Sauvegardez le monde. Aucune réimportation des notes. Si le bandeau Ancien registre apparaît, déconnectez les joueurs puis utilisez Reprendre le registre avec le MJ principal et rechargez les sessions. Renseignez les escales lors de la prochaine modification des groupes.",
+      "**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Polaris-Voyages-Bubu reste facultatif. Report manuel des arrivées."
+    ]
+  },
+  {
     "version": "3.4.1",
     "date": "29 décembre 2026",
     "paragraphs": [

@@ -4,12 +4,12 @@ import {primary} from "./core.mjs";
 import {mountFrise} from "./frise.mjs";
 import { registerNews, showNews } from "./nouveautes.mjs";
 import { registerGuides } from "./guide.mjs";
-import { gazette,initWatch,hooks,processDue } from "./vigie.mjs";
+import { gazette,initWatch,hooks,processDue,ambience } from "./vigie.mjs";
 import { agenda,time } from "./agenda.mjs";
 import { localEvents } from "./milieu.mjs";
 import { news } from "./reseau.mjs";
 import {key,MODULE,CALENDAR,api,active,readJSON,esc,fmt,btn,options,confirm,areas,selectEvents,inventory,inspect,extendible,manage,addNotes} from "./core.mjs";
-import {regions,readLedger} from "./registre.mjs";
+import {regions,readLedger,groupLabel} from "./registre.mjs";
 import {advance,dashboard} from "./seance.mjs";
 const {ApplicationV2}=foundry.applications.api;
 let busy=false;
@@ -179,9 +179,11 @@ class Timeline extends ApplicationV2 {
       return result;
     });
     button("dismiss").onclick=()=>{discardReview();$(".pc-review").hidden=true;};
+    let knownGroups=[];
     const zones=()=>{
       const groups=readLedger("groups");
-      port.innerHTML=options([["","Toutes les zones"],...groups.map(g=>["g:"+g.name,g.name+" · "+g.zone]),
+      knownGroups=JSON.parse(JSON.stringify(groups));
+      port.innerHTML=options([["","Toutes les zones"],...groups.map(g=>["g:"+g.name,groupLabel(g)]),
         ...regions.map(r=>["z:"+r,r])],place?"g:"+place:zone?"z:"+zone:"");
     };
     const header=()=>{
@@ -209,9 +211,11 @@ class Timeline extends ApplicationV2 {
       let entry=cache.get(i);
       if(!entry||i===0){
         const panel=root.ownerDocument.createElement("div");
-        panel.className="pc-panel";panel.dataset.area=zone;
+        panel.className="pc-panel";panel.dataset.area=zone;panel.dataset.place=place;
         entry={panel};
-        const refresh=tabs[i][1]({panel,events,run,status,zone,place,drafts,
+        const setting=k=>game.settings.get(MODULE,k);
+        const rhythm=i===0&&active()?ambience(api().getCurrentDateTime(),setting("profile"),setting("day"),setting("night")):"";
+        const refresh=tabs[i][1]({panel,events,run,status,zone,place,drafts,rhythm,
           changed:(name,area)=>{setPlace(name,area);cache.set(i,entry);},
           open:(to,id)=>run(()=>open(to,id))});
         entry.refresh=refresh;
@@ -219,7 +223,7 @@ class Timeline extends ApplicationV2 {
       }else if(i!==1)entry.refresh?.();
       if(host.firstChild!==entry.panel){
         const old=host.firstChild;
-        if(i===0&&old?.querySelector(".pc-received")&&sameDay&&old.dataset.area===zone){
+        if(i===0&&old?.querySelector(".pc-received")&&sameDay&&old.dataset.area===zone&&old.dataset.place===place){
           const viewer=old.querySelector(".pc-received select");
           const next=entry.panel.querySelector(".pc-received select");
           if(next&&viewer){
@@ -274,8 +278,21 @@ class Timeline extends ApplicationV2 {
             const now=api().getCurrentDateTime();
             if(String(key(now))===last&&time(now)===lastMinute)return;
           }
+          // Après relecture du registre par un autre MJ, suivre l'identité
+          // et non l'ancien libellé. Ne jamais associer un nom réutilisé.
+          let changedPlace=false;
+          if(!timeOnly){
+            const groups=readLedger("groups");
+            if(JSON.stringify(groups)!==JSON.stringify(knownGroups)){
+              const prev=knownGroups.find(g=>g.name===place);
+              const next=prev&&groups.find(g=>prev.id?g.id===prev.id:(g.id?g.legacyName:g.name)===prev.name);
+              changedPlace=!!prev&&JSON.stringify(prev)!==JSON.stringify(next);
+              if(changedPlace)setPlace(next?.name??"",next?.zone??"");
+              else zones();
+            }
+          }
           const day=header();
-          if(day!==last||index===0)open(index);
+          if(day!==last||index===0||changedPlace&&[2,4,5].includes(index))open(index);
           else if(index===3)cache.get(3)?.refresh?.();
         }catch(e){status.textContent=e.message;}
       };
@@ -293,7 +310,15 @@ function showBoard(){
 }
 export {Timeline};
 Hooks.once("init",()=>{
-  initWatch(showBoard);
+  initWatch(refreshBoard);
+  game.keybindings?.register(MODULE,"openBoard",{
+    name:"Polaris · Ouvrir le tableau de bord",restricted:true,editable:[],
+    onDown:()=>{
+      if(!game.user?.isGM)return false;
+      Promise.resolve(showBoard()).catch(e=>ui.notifications.error(e.message));
+      return true;
+    }
+  });
   registerGuides();
   registerNews();
   game.settings.registerMenu(MODULE,"timeline",{name:"Calendrier et chronologie de Polaris",label:"Ouvrir le tableau de bord",

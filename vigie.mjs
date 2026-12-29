@@ -1,12 +1,10 @@
 import {primary} from "./core.mjs";
 import {loadLedger,legacy,writable} from "./coffre.mjs";
 import {consider,played,discardReview} from "./temps.mjs";
-import {advance} from "./seance.mjs";
-import {alertCycles,upcomingCycles} from "./cycles.mjs";
+import {alertCycles} from "./cycles.mjs";
 import {readLedger,record,places,bindPlaces} from "./registre.mjs";
-import {active,api,check,btn,esc,fmt,key,options,readJSON,MODULE,restrictedFeast} from "./core.mjs";
+import {active,api,check,btn,esc,fmt,key,options,MODULE,restrictedFeast} from "./core.mjs";
 import {wires,regional,period,available,permissions,reveal,delivery,destinations,transmit,audience} from "./reseau.mjs";
-import {upcoming,remaining,time} from "./agenda.mjs";
 import {holiday,usages} from "./milieu.mjs";
 
 export function edition(events,d,mode,a=api(),release=false,secrets=false,zone=""){
@@ -46,86 +44,14 @@ export function gazette({events,panel,run,place,zone,changed}){
   bindPlaces(panel,run,refresh,{place,zone,changed});
 }
 const get=k=>game.settings.get(MODULE,k);
-let previous="",dispatch=Promise.resolve();
-let openBoard,manipulating=false;
-function hudFrame(hud){
-  const view=hud.ownerDocument.defaultView;
-  const initial=get("clockFrame")||{};
-  const clamp=(n,max)=>Math.round(Math.max(0,Math.min(n,max)));
-  const place=(left,top,width)=>{
-    hud.style.width=Math.min(view.innerWidth,Math.max(190,Math.min(460,width)))+"px";
-    hud.style.left=clamp(left,view.innerWidth-hud.offsetWidth)+"px";
-    hud.style.top=clamp(top,view.innerHeight-hud.offsetHeight)+"px";
-    hud.style.bottom="auto";
-  };
-  if([initial.left,initial.top,initial.width].every(Number.isFinite))place(initial.left,initial.top,initial.width);
-  else place(85,view.innerHeight-hud.offsetHeight-85,214);
-  const control=id=>hud.querySelector(`[data-pc="${id}"]`);
-  control("hide").onclick=()=>game.settings.set(MODULE,"clock",false);
-  control("compact").onclick=()=>game.settings.set(MODULE,"compact",!get("compact"));
-  control("hide").title="Masquer l’horloge";
-  control("compact").title=get("compact")?"Déployer l’horloge":"Réduire à la date et à l’heure";
-  for(const [handle,resize] of [[hud.querySelector(".pc-grip"),false],[hud.querySelector(".pc-size"),true]]){
-    handle.onpointerdown=e=>{
-      if(e.button!==0||manipulating)return;
-      e.preventDefault();e.stopPropagation();
-      handle.setPointerCapture(e.pointerId);
-      manipulating=true;
-      const {left,top,width}=hud.getBoundingClientRect();
-      handle.onpointermove=p=>{
-        if(p.pointerId!==e.pointerId)return;
-        const x=p.clientX-e.clientX,y=p.clientY-e.clientY;
-        if(resize)place(left,top,width+x);
-        else place(left+x,top+y,width);
-      };
-      handle.onlostpointercapture=()=>{
-        manipulating=false;
-        handle.onpointermove=handle.onlostpointercapture=null;
-        const {left,top,width}=hud.getBoundingClientRect();
-        game.settings.set(MODULE,"clockFrame",{left,top,width}).then(clock).catch(err=>ui.notifications.error(err.message));
-      };
-    };
-  }
-}
-function clock(){
-  if(manipulating)return;
-  document.getElementById("pc-clock")?.remove();
-  if(!active()||!get("clock"))return;
-  const gm=game.user.isGM,d=api().getCurrentDateTime();
-  const hud=document.createElement("aside");
-  hud.id="pc-clock";hud.className="pc-hud";
-  hud.innerHTML=`<div class="pc-grip" title="Déplacer l’horloge"><small>⠿ ALLIANCE AZURE</small><strong>${time(d)}</strong><span>${fmt(d)}</span></div>
-    ${btn("compact",get("compact")?"+":"−")}${btn("hide","×")}<div class="pc-size" title="Régler la largeur">◢</div>`;
-  const cycle=ambience(d,get("profile"),get("day"),get("night"));
-  if(!get("compact")){
-    if(cycle)hud.insertAdjacentHTML("beforeend",`<small>${esc(cycle)}</small>`);
-    if(gm){
-      const future=[...upcoming(),...upcomingCycles()].filter(e=>e.delta>=0).sort((a,b)=>a.at-b.at);
-      const next=future[0],watch=future.find(e=>e.kind==="Quart de service");
-      if(watch&&watch!==next)hud.insertAdjacentHTML("beforeend",`<small>Relève · ${esc(watch.title)} · ${time(watch.target)}</small>`);
-      if(next)hud.insertAdjacentHTML("beforeend",`<small>MJ · ${esc(next.title)} · ${remaining(next.delta)}</small>`);
-      const count=wires.filter(w=>w.day&&key(w)===key(d)).length;
-      if(count)hud.insertAdjacentHTML("beforeend",`<small>${count} dépêche(s) datée(s)</small>`);
-      hud.insertAdjacentHTML("beforeend",`<div class="pc-time-actions">${btn("board","Séance")}${btn("h","+1 h")}${btn("d","+1 j")}</div>`);
-      hud.querySelector('[data-pc="board"]').onclick=()=>openBoard?.();
-      for(const [id,n] of [["h",3600],["d",86400]])hud.querySelector(`[data-pc="${id}"]`).onclick=async()=>{
-        try{await advance(await readJSON("chronologie.json"),"",n);}
-        catch(e){ui.notifications.error(e.message);}
-      };
-    }
-  }
-  document.body.append(hud);
-  hudFrame(hud);
-}
-export {clock};
+let dispatch=Promise.resolve();
 export function crossed(start,end){
   return wires.filter(w=>w.day&&w.auto&&key(start)<key(w)&&key(w)<=key(end));
 }
 async function tick(t,delta,approved){
-  if(!active()){discardReview();return clock();}
+  if(!active()){discardReview();return;}
   await loadLedger(primary()&&delta>0&&game.users?.some?.(u=>u.active&&u.isGM&&u!==game.user));
-  const a=api(),now=a.timestampToDate(t),minute=key(now)+":"+time(now);
-  if(previous!==minute){previous=minute;clock();}
+  const a=api();
   if(!primary()||delta<=0||legacy()){discardReview();return;}
   if(!approved){
     consider(t,delta,(start,end)=>get("alerts")&&crossed(a.timestampToDate(start),a.timestampToDate(end)).some(w=>!readLedger("alerts").includes(w.id)));
@@ -147,22 +73,17 @@ export async function processDue(t,delta){
   const sent=await transmit("Veille MJ · Dépêches à relire",unseen.map(w=>({label:period(w),text:w.text})),audience("secret"),{wireIds:unseen.map(w=>w.id)});
   if(sent)await record("alerts",ids=>[...new Set([...ids,...unseen.map(w=>w.id)])]);
 }
-export function initWatch(showBoard){
-  openBoard=showBoard;
-  game.settings.register(MODULE,"clockFrame",{scope:"client",config:false,type:Object,default:{}});
-  game.settings.register(MODULE,"compact",{scope:"client",config:false,type:Boolean,default:false,onChange:()=>clock()});
-  globalThis.addEventListener?.("resize",()=>{if(document.getElementById("pc-clock"))clock();});
-  initCycle();
-  game.settings.register(MODULE,"clock",{name:"Horloge de l’Alliance Azure",hint:"Affichage individuel. Seul le MJ voit les échéances et les commandes.",scope:"client",config:true,type:Boolean,default:false,onChange:()=>clock()});
+export function initWatch(refresh){
+  initCycle(refresh);
   game.settings.register(MODULE,"alerts",{name:"Veille automatique des dépêches datées",hint:"Après une avance Polaris ou un bilan confirmé, les MJ reçoivent les nouvelles dont le jour de diffusion est connu.",scope:"world",config:true,type:Boolean,default:false,restricted:true});
 }
 export function hooks(refresh=()=>{}){
   // Foundry ne bloque pas son hook ready pendant l’initialisation asynchrone de Calendaria.
   // Le rendu est idempotent, y compris si le calendrier est déjà disponible.
-  Hooks.once("ready",async()=>{try{await loadLedger();clock();}catch(e){ui.notifications.error(e.message);}});
-  Hooks.once("calendaria.ready",()=>{clock();refresh();});
+  Hooks.once("ready",async()=>{try{await loadLedger();refresh();}catch(e){ui.notifications.error(e.message);}});
+  Hooks.once("calendaria.ready",()=>{refresh();});
   Hooks.on("updateJournalEntry",(doc,fields)=>{
-    if(game.user.isGM&&fields?.flags?.[MODULE]?.cycles){clock();refresh();}
+    if(game.user.isGM&&fields?.flags?.[MODULE]?.cycles){refresh();}
   });
   Hooks.on("updateWorldTime",(t,delta,options,user)=>{
     const approved=played(t,delta,user);
@@ -172,7 +93,7 @@ export function hooks(refresh=()=>{}){
   });
   for(const name of ["createJournalEntryPage","updateJournalEntryPage","deleteJournalEntryPage"]){
     Hooks.on(name,page=>{
-      if(game.user.isGM&&page.getFlag?.(MODULE,"plan")){clock();refresh();}
+      if(game.user.isGM&&page.getFlag?.(MODULE,"plan"))refresh();
     });
   }
 }
@@ -188,11 +109,11 @@ export function ambience(d,profile,day,night){
   if(profile==="ambassades")return light?"Ambassades · journée":"Ambassades · éclairage tamisé";
   return light?"Cité · éclairage diurne":"Cité · éclairage réduit";
 }
-export function initCycle(){
-  const schedule={scope:"world",config:true,restricted:true,onChange:()=>clock()};
+export function initCycle(refresh=()=>{}){
+  const schedule={scope:"world",config:true,restricted:true,onChange:()=>refresh()};
   game.settings.register(MODULE,"profile",{...schedule,name:"Rythme de la communauté",type:String,default:"",
     choices:{"":"Désactivé",station:"Station · tours de service",city:"Grande cité",equinoxe:"Équinoxe",ambassades:"Équinoxe · ambassades",corail:"Capitale du Corail"},
-    hint:"Livre de base 1, PDF 93 et Équinoxe, PDF 9. Indication sur l’horloge uniquement. Ne modifie pas les scènes."});
+    hint:"Livre de base 1, PDF 93 et Équinoxe, PDF 9. Indication dans Séance pour le MJ. Ne modifie pas les scènes."});
   for(const [k,name] of [["day","Début du jour"],["night","Début de la nuit"]]){
     game.settings.register(MODULE,k,{...schedule,name,type:Number,default:-1,hint:"Heure de campagne de 0 à 23. Laissez −1 pour ne pas imposer d’horaire."});
   }

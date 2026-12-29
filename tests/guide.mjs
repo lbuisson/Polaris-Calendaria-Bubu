@@ -66,7 +66,11 @@ assert.equal(update('[data-pc="update"]').getAttribute("aria-pressed"),"true");
 for(const phrase of ["Échéances → Carnet de bord","Créer une sauvegarde","2.0.0","Compléter les périodes 1.0.x","flèches circulaires"]){
   assert(update(".pc-steps").textContent.includes(phrase)&&md.includes(phrase));
 }
-await press("setup");assert.equal($(".pc-steps ol").children.length,6);
+assert.match(update(".pc-steps").textContent,/observations restent lisibles/);
+await press("setup");assert.equal($(".pc-steps ol").children.length,7);
+for(const label of ["Voir ce jour dans Calendaria","Polaris · Ouvrir le tableau de bord"]){
+  assert($(".pc-steps").textContent.includes(label)&&md.includes(label));
+}
 assert.equal(opened.length,2);
 dom.window.close();
 console.log("OK · guides MJ, dépendances, calendrier, liens, accès directs et mise à jour sans import");

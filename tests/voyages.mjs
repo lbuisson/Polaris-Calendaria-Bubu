@@ -10,6 +10,9 @@ const [archived,plan]=JSON.parse(readFileSync("tests/fixtures/carnet-330.json"))
 assert.throws(()=>logEvent(archived,"note",archived.arrival,"Test"));
 assert.throws(()=>logEvent(plan,"resume",plan.start,""));
 const sailing=logEvent(plan,"depart",plan.start,"Essai");
+assert.equal(sailing.log[0].note,"");
+assert.throws(()=>logEvent(sailing,"note",plan.start,"Test"));
+assert.deepEqual(archived.log.map(x=>x.note),["Départ","Archives du MJ"]);
 assert.throws(()=>logEvent(sailing,"note",plan.start-1,"Retour"));
 assert.deepEqual(plan.log,[]);
 const dom=new JSDOM("<!DOCTYPE html><body></body>");

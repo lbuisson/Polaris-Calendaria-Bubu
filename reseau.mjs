@@ -134,8 +134,8 @@ export function delivery(panel,run) {
     if(mode.value==="group"&&!group)throw Error("Sélectionnez une escale.");
     const to=mode.value==="group"?audience("private",group.ids):audience(mode.value,Array.from(panel.querySelectorAll(".targets :checked"),x=>x.value),$(".country").value);
     const recipients=to.whisper.length?to.whisper:Array.from(game.users,u=>u.id);
-    const place=group?.name??"";
-    const rows=items.filter(x=>x.id).map(x=>({date,id:x.id,text:x.text,label:x.label,place,to:to.names,ids:recipients}));
+    const place=group?[group.name,group.stop].filter(Boolean).join(" · "):"";
+    const rows=items.filter(x=>x.id).map(x=>({date,id:x.id,text:x.text,label:x.label,place,...(group?.id?{groupId:group.id,stop:group.stop,zone:group.zone}:{}),to:to.names,ids:recipients}));
     const prior=readLedger("deliveries");
     const repeated=rows.filter(x=>prior.some(r=>!r.voided&&r.id===x.id&&r.ids.some(id=>x.ids.includes(id)&&!game.users.find(u=>u.id===id)?.isGM)));
     if(repeated.length&&!await confirm("Nouvel envoi volontaire",repeated.length+" sujet(s) déjà transmis à au moins un de ces joueurs. Répéter ?"))return "Annulé.";
@@ -147,6 +147,7 @@ export function delivery(panel,run) {
     if(!preview)return "Envoi annulé.";
     if(items.some(x=>x.restricted)&&mode.value!=="secret"&&!await confirm("Secret d’Amazonia","Ces fêtes sont réservées au MJ. Confirmer leur révélation ?"))return "Envoi annulé.";
     if(key(date)!==key(check().getCurrentDateTime()))throw Error("Date modifiée. Relisez la sélection.");
+    if(JSON.stringify(group)!==JSON.stringify(groupAt(panel)))throw Error("Groupe modifié. Relisez la sélection.");
     const verified=mode.value==="group"?audience("private",groupAt(panel)?.ids??[]):audience(mode.value,Array.from(panel.querySelectorAll(".targets :checked"),x=>x.value),$(".country").value);
     if(JSON.stringify(verified)!==JSON.stringify(to))throw Error("Destinataires modifiés. Vérifiez le nouvel aperçu.");
     if(rows.length)await writable();
@@ -171,7 +172,7 @@ export function news({panel,events,run,place,zone,changed,drafts=new Map()}){
   <details class="history"></details><details><summary>Repères MJ sans diffusion automatique</summary>${editorial.map(t=>"<p>"+esc(t)+"</p>").join("")}</details>`;
   const wire=$(".wire"), edit=$("textarea"), send=delivery(panel,run);
   const local=()=>regional(panel.dataset.zone);
-  const draftKey=()=>JSON.stringify([panel.dataset.zone,groupAt(panel)?.name,wire.value]);
+  const draftKey=()=>JSON.stringify([panel.dataset.zone,groupAt(panel)?.name,groupAt(panel)?.stop,wire.value]);
   const hint=()=>$(".pc-draft").textContent=drafts.has(draftKey())?"Brouillon privé · conservé jusqu’à la fermeture du tableau":"Texte d’origine";
   edit.oninput=()=>{drafts.set(draftKey(),edit.value);hint();};
   $('[data-pc="original"]').onclick=()=>{drafts.delete(draftKey());display();};

@@ -1,7 +1,5 @@
-import {active,api,esc,fmt,btn,options,months,key,matchesArea,contextMonth,restrictedFeast} from "./core.mjs";
-import {upcoming,time} from "./agenda.mjs";
-import {upcomingCycles} from "./cycles.mjs";
-import {regional,destinations,delivery,reveal} from "./reseau.mjs";
+import {active,api,esc,btn,options,months,key,matchesArea,contextMonth,restrictedFeast} from "./core.mjs";
+import {destinations,delivery,reveal} from "./reseau.mjs";
 // Les numéros restent attachés aux entrées du catalogue, pas à l'ordre de tri.
 export const usages={
  pa0335:"Les jeunes reçoivent traditionnellement leurs premiers implants de corail lors des cérémonies.",
@@ -80,24 +78,13 @@ export const eligibleWaters=(zone,depth)=>waters.filter(w=>(!zone||w.nation===zo
 export function holiday(e,year){
   return e.annual&&year>=(e.since??0)?{...e.annual,year}:null;
 }
-function briefing(zone,d){
-  const messages=regional(zone).filter(w=>w.month===d.month&&w.year===d.year&&(!w.day||w.day<=d.day));
-  const next=[...upcoming(),...upcomingCycles()].filter(e=>e.delta>=0).sort((a,b)=>a.at-b.at).slice(0,3);
-  const items=messages.map(w=>"<li>"+esc(w.text)+(w.day?"":" · à dater par le MJ")+"</li>").join("");
-  const deadlines=next.map(e=>"<li>"+esc(e.title)+" · "+fmt(e.target)+" à "+time(e.target)+"</li>").join("");
-  return '<summary>Préparation MJ · '+fmt(d)+' · '+messages.length+' nouvelle(s) du mois</summary>'+
-    (items?"<strong>À préparer dans Dépêches</strong><ul>"+items+"</ul>":"")+
-    (deadlines?"<strong>Prochaines échéances du monde</strong><ul>"+deadlines+"</ul>":"")+
-    "<small>Ce résumé privé ne fait pas partie des fiches transmises.</small>";
-}
 export function localEvents({panel,events,run,zone:area=""}){
   const $=s=>panel.querySelector(s), nations=[...new Set([...waters.map(w=>w.nation),...(area?[area]:[])])];
   panel.innerHTML=`<div class="pc-row"><select class="zone" aria-label="Nation">${options([["","Toutes les zones"],...nations.map(n=>[n,n])])}</select>
    <select class="kind" aria-label="Thème">${options([["today","En cours dans la partie"],["days","Fêtes et usages"],["sea","Navigation"]])}</select>
    <input type="number" min="0" placeholder="Prof. m" title="Profondeur en mètres, 0 pour la surface" hidden>
-   ${btn("draw","Tirer une fiche")}${reveal()}</div>
-   <small>Le tirage propose une fiche au MJ. Il ne déclenche aucun incident et ne représente aucune probabilité du jeu.</small>
-   <details class="briefing"></details><div class="pc-scroll"></div>${destinations()}${btn("share","Prévisualiser la fiche choisie","pc-main")}`;
+   ${reveal()}</div>
+   <div class="pc-scroll"></div>${destinations()}${btn("share","Prévisualiser la fiche choisie","pc-main")}`;
   const list=$(".pc-scroll"),share=delivery(panel),depth=$("input[type=number]"),kind=$(".kind");
   $(".zone").value=area;
   let items=[];
@@ -107,8 +94,6 @@ export function localEvents({panel,events,run,zone:area=""}){
   }
   function refresh(){
     const zone=$(".zone").value,d=active()?api().getCurrentDateTime():null;
-    $(".briefing").hidden=kind.value!=="today"||!d;
-    if(!$(".briefing").hidden)$(".briefing").innerHTML=briefing(zone,d);
     depth.hidden=kind.value!=="sea";
     if(!depth.hidden)items=eligibleWaters(zone,depth.value===""?null:depth.valueAsNumber);
     else items=events.filter(e=>{
@@ -124,7 +109,6 @@ export function localEvents({panel,events,run,zone:area=""}){
     render();
   }
   $(".reveal").onchange=$(".zone").onchange=kind.onchange=depth.oninput=refresh;
-  $('[data-pc="draw"]').onclick=()=>{refresh();if(items.length){items=[items[Math.floor(Math.random()*items.length)]];render();list.querySelector("input").checked=true;}};
   $('[data-pc="share"]').onclick=()=>run(()=>{
     const e=items[list.querySelector("input:checked")?.value];
     if(!e)throw Error("Choisissez une fiche.");
