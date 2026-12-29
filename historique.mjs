@@ -1,6 +1,16 @@
 // Généré depuis le README par .github/journal.py --export.
 export const versions = [
   {
+    "version": "3.7.0",
+    "date": "29 décembre 2026",
+    "paragraphs": [
+      "**Nouveautés** — Avant une avance, le tableau classe les notes Calendaria, les échéances Polaris et les changements de période par ordre chronologique. Les bilans des avances externes restent disponibles après reconnexion ou changement de MJ.",
+      "**Pour le MJ** — Consultez Séance. Le MJ principal traite les alertes ou ignore une correction. Si la mention Envoi à vérifier apparaît, relisez le chat et les suivis avant de clore sans renvoi. Les effets du système déjà appliqués restent en place.",
+      "**Migration** — Aucune réimportation. Traitez le bilan éventuel de la 3.6.1 avant de quitter le monde. Seuls les nouveaux bilans sont enregistrés durablement. Conservez les notes et le registre existants.",
+      "**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Moteurs contrôlés en 1.4.13 et 1.5.0. Si une récurrence ne peut pas être lue, vérifiez-la dans la Chronique."
+    ]
+  },
+  {
     "version": "3.6.1",
     "date": "29 décembre 2026",
     "paragraphs": [

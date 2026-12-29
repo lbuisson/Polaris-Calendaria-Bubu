@@ -1,6 +1,6 @@
 import {loadLedger} from "./coffre.mjs";
 import {playAdvance,pendingReview} from "./temps.mjs";
-import {active,api,btn,esc,fmt,key,contextMonth,matchesArea,restrictedFeast,check,confirm,options} from "./core.mjs";
+import {inventory,inspect,MODULE,active,api,btn,esc,fmt,key,contextMonth,matchesArea,restrictedFeast,check,confirm,options} from "./core.mjs";
 import {time,remaining,upcoming} from "./agenda.mjs";
 import {crossings,upcomingCycles,advanceWarning,milestone} from "./cycles.mjs";
 import {readLedger,belongs} from "./registre.mjs";
@@ -14,26 +14,60 @@ function local(events,d,zone){
     return e.date&&key(e.date)<=key(d)&&key(d)<=key(e.endDate??e.date);
   });
 }
+// Les commandes de Séance couvrent une heure ou un jour. L’instant de
+// départ est exclu et celui d’arrivée inclus, même à minuit.
 function changes(events,zone,t,delta,a){
-  const before=a.timestampToDate(t),after=a.timestampToDate(t+delta);
+  const end=t+delta,before=a.timestampToDate(t),after=a.timestampToDate(end);
   const old=local(events,before,zone),next=local(events,after,zone);
-  const plans=upcoming(a,t+1).filter(x=>x.target?x.at>t&&x.at<=t+delta:x.status!=="Série terminée");
-  const proof=plans.map(x=>[x.id,x.at,x.subjects,x.title,x.status]);
-  const lines=[
-    ...old.filter(x=>!next.includes(x)).map(e=>"Fin de période · "+e.title),
-    ...next.filter(x=>!old.includes(x)).map(e=>"Début · "+e.title),
-    ...regional(zone).filter(w=>w.day&&key(before)<key(w)&&key(w)<=key(after)).map(w=>"Dépêche à relire · "+w.text),
-    ...plans
-      .map(x=>(x.status??stamp(x.target))+" · "+x.title)
-  ];
-  for(const c of readLedger("cycles")){
-    const hit=crossings(c,t,t+delta,a);
-    const early=advanceWarning(c,t,t+delta,a);
-    if(hit||early)proof.push([c.id,c.groupId,c.anchor,c.name,hit,early]);
-    if(early)lines.push("Préavis · "+milestone(c,early.n)+" · échéance "+stamp(early.when));
-    if(hit)lines.push(`${stamp(hit.when)} · ${milestone(c,hit.n)}${hit.count>1?" · "+hit.count+" occurrences":""}`);
+  const timeline=[],seen=new Set(),warnings=new Set();
+  const add=(when,label,id,extra=null)=>{
+    if(!Number.isFinite(when)||when<=t||when>end||seen.has(id))return;
+    seen.add(id);
+    timeline.push({when,label,id,extra});
+  };
+  if(key(before)!==key(after)){
+    const midnight=a.dateToTimestamp({...after,hour:0,minute:0,second:0});
+    for(const e of old.filter(x=>!next.includes(x)))add(midnight,"Fin de période · "+e.title,"end:"+e.id);
+    for(const e of next.filter(x=>!old.includes(x)))add(midnight,"Début · "+e.title,"start:"+e.id);
+    for(const w of regional(zone).filter(w=>w.day&&key(before)<key(w)&&key(w)<=key(after)))
+      add(midnight,"Dépêche à relire · "+w.text,"wire:"+w.id);
   }
-  return {after,lines,signature:JSON.stringify([lines,proof])};
+  const day=d=>({year:d.year,month:d.month,day:d.day});
+  let rows=[];
+  try{
+    if(!a.getAllNotes)throw Error();
+    rows=inventory(a);
+  }catch{warnings.add("Notes indisponibles. Vérifiez la Chronique.");}
+  for(const {n,page,mark} of rows){
+    const data=n.flagData,start=data?.startDate,plan=page?.getFlag?.(MODULE,"plan");
+    // Les faits importés intacts sont déjà traités par le filtre régional.
+    if(mark&&events.some(e=>e.id===mark.id&&e.title===n.name)&&inspect(events.find(e=>e.id===mark.id),rows).safe)continue;
+    if(!start||key(start)>key(after)||data.repeatEndDate&&key(data.repeatEndDate)<key(before))continue;
+    const label=(plan?"Polaris":"Calendaria")+" · "+n.name;
+    const recurring=data.conditionTree?.type;
+    const clock=data.allDay?{hour:0,minute:0,second:0}:
+      {hour:start.hour??0,minute:start.minute??0,second:start.second??0};
+    try{
+      const dates=recurring?a.getNoteOccurrencesInRange(n.id,day(before),day(after),3):[start];
+      if(!Array.isArray(dates))throw Error();
+      for(const d of dates){
+        if(!Number.isFinite(key(d)))throw Error();
+        const at=a.dateToTimestamp({...day(d),...clock});
+        if(!Number.isFinite(at))throw Error();
+        add(at,label,"note:"+n.id+":"+at,data.subjects??[plan?.subject,plan?.port]);
+      }
+    }catch{warnings.add("Occurrence à vérifier · "+n.name);}
+  }
+  for(const c of readLedger("cycles")){
+    const hit=crossings(c,t,end,a),early=advanceWarning(c,t,end,a);
+    if(early)add(early.target-c.lead,"Préavis · "+milestone(c,early.n)+" · échéance "+stamp(early.when),"warning:"+c.id,[c.groupId,c.anchor]);
+    if(hit)add(a.dateToTimestamp(hit.when),"Suivi · "+milestone(c,hit.n)+(hit.count>1?" · "+hit.count+" occurrences":""),"cycle:"+(c.id??c.name),[c.groupId,c.anchor]);
+  }
+  timeline.sort((x,y)=>x.when-y.when||x.id.localeCompare(y.id));
+  const caution=[...warnings].sort();
+  const lines=timeline.map(x=>stamp(a.timestampToDate(x.when))+" · "+x.label);
+  if(caution.length)lines.push("Lecture incomplète",...caution);
+  return {after,lines,signature:JSON.stringify([timeline,caution])};
 }
 let advancing=false;
 async function advance(events,zone,delta){
@@ -46,9 +80,9 @@ async function advance(events,zone,delta){
     for(let retry=false;;retry=true){
       const {after,lines}=preview;
       const message=[retry?"Le bilan a changé. Relisez-le avant de confirmer.":"",
-        "Toute la table passera au "+stamp(after)+".","Événements · "+(zone||"Toutes les zones")+". Rappels Polaris du monde entier.",
-        ...(lines.length?lines:["Aucun rappel Polaris détecté sur cette période."]),
-        "Consultez les autres notes dans Calendaria. Le système peut appliquer des effets liés au temps.",
+        "Toute la table passera au "+stamp(after)+".","Événements · "+(zone||"Toutes les zones")+". Notes et suivis du monde entier.",
+        ...(lines.length?lines:["Aucun changement détecté dans les éléments consultés."]),
+        "Le système peut appliquer des traitements et des effets temporisés dès l’avance.",
         "Les nouvelles du mois restent à l’appréciation du MJ."].filter(Boolean).join("\n");
       if(!await confirm("Avancer de "+delta/3600+" h ?",message))return "Avance annulée.";
       await loadLedger(true);

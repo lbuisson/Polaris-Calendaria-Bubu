@@ -96,7 +96,8 @@ export async function alertCycles(t,delta,a=api()){
     if(early)messages.push({label:"Préavis · "+milestone(generic,early.n),text:"Échéance le "+stamp(early.when)});
     due.push({c,hit,early});
   }
-  if(!due.length||!await transmit("Échéances Polaris · MJ",messages,audience("secret")))return;
+  if(!due.length)return;
+  if(!await transmit("Échéances Polaris · MJ",messages,audience("secret")))throw Error("Envoi des échéances non confirmé.");
   await record("cycles",all=>all.map(c=>{
     const row=due.find(x=>x.c.id===c.id&&JSON.stringify(x.c)===JSON.stringify(c));
     if(!row)return c;

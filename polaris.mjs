@@ -1,4 +1,4 @@
-import {pendingReview,reviewTime,discardReview} from "./temps.mjs";
+import {currentReview,reviewLabel,reviewTime,discardReview} from "./temps.mjs";
 import {legacy,loadLedger,migrateLedger,watchLedger} from "./coffre.mjs";
 import {primary} from "./core.mjs";
 import {mountFrise} from "./frise.mjs";
@@ -134,7 +134,7 @@ class Timeline extends ApplicationV2 {
     const root=document.createElement("section");
     root.className="pc-app pc-board";
     root.innerHTML=`<div class="pc-row pc-legacy" hidden><span>Ancien registre lisible par les clients joueurs. Écritures suspendues.</span>${btn("migrate","Reprendre le registre")}</div>
-      <div class="pc-row pc-review" hidden>Changement d’heure externe · alertes à vérifier ${btn("review","Traiter le bilan")}${btn("dismiss","Ignorer")}</div>
+      <div class="pc-row pc-review" hidden><span class="pc-review-label pc-grow"></span> ${btn("review","Traiter le bilan")}${btn("dismiss","Ignorer")}</div>
       <div class="pc-rail"><div class="pc-date"></div>
       <select class="pc-port" aria-label="Zone ou escale"></select>
       ${btn("hour","+1 h")}${btn("day","+1 j")}${btn("move","Détacher")}</div>
@@ -176,12 +176,18 @@ class Timeline extends ApplicationV2 {
       $(".pc-legacy").hidden=!legacy();
       return result;
     });
-    button("review").onclick=()=>run(async()=>{
-      const result=await reviewTime(processDue);
-      $(".pc-review").hidden=!pendingReview();
-      return result;
-    });
-    button("dismiss").onclick=()=>{discardReview();$(".pc-review").hidden=true;};
+    const showReview=()=>{
+      const r=currentReview(),box=$(".pc-review");
+      box.hidden=!r;
+      if(!r)return;
+      const owner=primary(),verify=r.state==="verify";
+      $(".pc-review-label").textContent=reviewLabel(r)+(owner?"":" · Décision du MJ principal");
+      button("review").hidden=!owner||verify;
+      button("dismiss").hidden=!owner;
+      button("dismiss").textContent=verify?"Vérification terminée":"Ignorer";
+    };
+    button("review").onclick=()=>run(()=>reviewTime(processDue).finally(showReview));
+    button("dismiss").onclick=()=>run(()=>discardReview().finally(showReview));
     let knownGroups=[];
     const zones=()=>{
       const groups=readLedger("groups");
@@ -191,7 +197,7 @@ class Timeline extends ApplicationV2 {
     };
     const header=()=>{
       const d=active()?api().getCurrentDateTime():null;
-      $(".pc-review").hidden=!pendingReview();
+      showReview();
       lastMinute=d?time(d):"";
       $(".pc-date").innerHTML=d?`<strong>${time(d)}</strong> ${fmt(d)}`:"Calendrier inactif";
       button("hour").disabled=button("day").disabled=!d;
@@ -274,7 +280,7 @@ class Timeline extends ApplicationV2 {
         if(!root.isConnected||!game.user.isGM)return;
         if(busy){tickPending=true;return;}
         try{
-          $(".pc-review").hidden=!pendingReview();
+          showReview();
           $(".pc-legacy").hidden=!legacy();
           button("migrate").disabled=!primary();
           if(timeOnly&&active()){

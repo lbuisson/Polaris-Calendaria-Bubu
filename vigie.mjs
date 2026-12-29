@@ -1,6 +1,6 @@
 import {primary} from "./core.mjs";
 import {loadLedger,legacy,writable} from "./coffre.mjs";
-import {consider,played,discardReview} from "./temps.mjs";
+import {consider,played,rewind,reviewTime} from "./temps.mjs";
 import {alertCycles} from "./cycles.mjs";
 import {readLedger,record,places,bindPlaces} from "./registre.mjs";
 import {active,api,check,btn,esc,fmt,key,options,MODULE,restrictedFeast} from "./core.mjs";
@@ -49,29 +49,29 @@ export function crossed(start,end){
   return wires.filter(w=>w.day&&w.auto&&key(start)<key(w)&&key(w)<=key(end));
 }
 async function tick(t,delta,approved){
-  if(!active()){discardReview();return;}
-  await loadLedger(primary()&&delta>0&&game.users?.some?.(u=>u.active&&u.isGM&&u!==game.user));
+  if(!active()||!primary()||!delta)return;
+  await loadLedger(!!game.users?.some?.(u=>u.active&&u.isGM&&u!==game.user));
+  if(!primary()||!active()||legacy())return;
+  if(delta<0)return rewind(t);
   const a=api();
-  if(!primary()||delta<=0||legacy()){discardReview();return;}
-  if(!approved){
-    consider(t,delta,(start,end)=>get("alerts")&&crossed(a.timestampToDate(start),a.timestampToDate(end)).some(w=>!readLedger("alerts").includes(w.id)));
-    return;
-  }
-  await processDue(t,delta);
+  const queued=await consider(t,delta,(start,end)=>get("alerts")?
+    crossed(a.timestampToDate(start),a.timestampToDate(end)).filter(w=>!readLedger("alerts").includes(w.id)).map(w=>w.id):[],approved);
+  if(approved&&queued)await reviewTime(processDue,true);
 }
-export async function processDue(t,delta){
+export async function processDue(t,delta,wireIds){
   await writable();
   const a=api(),now=a.timestampToDate(t);
   await alertCycles(t,delta,a);
   if(!get("alerts"))return;
   const before=a.timestampToDate(t-delta);
   if(!before||key(before)===key(now))return;
-  const due=crossed(before,now);
+  const due=crossed(before,now).filter(w=>!wireIds||wireIds.includes(w.id));
   const saved=readLedger("alerts");
   const unseen=due.filter(w=>!saved.includes(w.id)&&!game.messages.some(m=>m.getFlag(MODULE,"wireIds")?.includes(w.id)));
   if(!unseen.length)return;
   const sent=await transmit("Veille MJ · Dépêches à relire",unseen.map(w=>({label:period(w),text:w.text})),audience("secret"),{wireIds:unseen.map(w=>w.id)});
-  if(sent)await record("alerts",ids=>[...new Set([...ids,...unseen.map(w=>w.id)])]);
+  if(!sent)throw Error("Envoi des dépêches non confirmé.");
+  await record("alerts",ids=>[...new Set([...ids,...unseen.map(w=>w.id)])]);
 }
 export function initWatch(refresh){
   initCycle(refresh);
@@ -85,9 +85,12 @@ export function hooks(refresh=()=>{}){
   Hooks.on("updateJournalEntry",(doc,fields)=>{
     if(game.user.isGM&&fields?.flags?.[MODULE]?.cycles){refresh();}
   });
+  Hooks.on("userConnected",()=>{
+    if(game.user?.isGM)loadLedger(true).then(()=>refresh()).catch(e=>ui.notifications.warn(e.message));
+  });
   Hooks.on("updateWorldTime",(t,delta,options,user)=>{
     const approved=played(t,delta,user);
-    if(!primary())discardReview();
+
     dispatch=dispatch.then(()=>tick(t,delta,approved)).finally(()=>refresh(true)).catch(e=>{console.warn(MODULE,e);if(game.user.isGM)ui.notifications?.warn?.(e.message);});
     return dispatch;
   });

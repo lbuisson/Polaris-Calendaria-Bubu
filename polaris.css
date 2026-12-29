@@ -122,3 +122,6 @@
 .pc-board :is(.pc-stage,.pc-v-summary) small{margin-top:4px}
 .pc-board .pc-hazard{margin-top:8px;color:#ffe0aa;background:#32291f;border-left:3px solid #ecb458;padding:8px 12px}
 .pc-board .pc-hazard small{color:#f4cd94}
+.pc-board .pc-review{margin:0;padding:9px 14px;background:#302a22;color:#ffe1b3;border-bottom:1px solid #876842}
+.pc-board .pc-review-label{font-size:13px;font-weight:bold}
+.pc-board .pc-review [data-pc="review"]{background:var(--gold);color:#182430;font-weight:bold}

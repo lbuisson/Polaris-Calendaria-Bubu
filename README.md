@@ -1,4 +1,4 @@
-# Polaris-Calendaria-Bubu 3.6.1
+# Polaris-Calendaria-Bubu 3.7.0
 
 <!-- Github-Stats-Bubu · Conserver ce bloc lors des mises à jour. Avant toute suppression de publication, suivre https://github.com/lbuisson/Github-Stats-Bubu/blob/main/MAINTENANCE.md -->
 [![Téléchargements ZIP cumulés](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-total.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Téléchargements ZIP de la version actuelle](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-version.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Nouveaux téléchargements ZIP sur 30 jours](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-30j.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules)
@@ -10,7 +10,7 @@
 
 [💗 Soutenir mon travail sur GitHub Sponsors](https://github.com/sponsors/lbuisson?utm_source=chatgpt.com)
 
-[Manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json) · [ZIP officiel 3.6.1](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v3.6.1/polaris-calendaria-3.6.1.zip) · [Notes de version](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.6.1)
+[Manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json) · [ZIP officiel 3.7.0](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v3.7.0/polaris-calendaria-3.7.0.zip) · [Notes de version](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.7.0)
 
 [Présentation rapide](#présentation-rapide) · [Installation et mise à jour](#installation-et-mise-à-jour) · [Manuel utilisateur](#manuel-utilisateur) · [Journal des modifications](#journal-des-modifications) · [Crédits](#crédits)
 
@@ -18,7 +18,7 @@
 
 **Que se passe-t-il aujourd’hui dans la zone de votre équipage ?** Le tableau du MJ rapproche la date de Calendaria des événements de Polaris, des fêtes locales et des nouvelles déjà connues à cette escale. Les 393 entrées se consultent sans créer de notes dans le monde.
 
-En **3.6.1**, les [échéances](#programmer-un-rappel-de-mission) suivent les liens modifiés dans Calendaria. Avant une [avance du temps](#vérifier-une-avance-du-temps), le MJ peut relire les changements survenus pendant la confirmation.
+En **3.7.0**, [vérifiez les événements avant une ellipse](#vérifier-une-avance-du-temps) et [reprenez le bilan avec un autre MJ](#reprendre-la-séance). Les notes de Calendaria et les suivis Polaris apparaissent par ordre chronologique.
 
 | Vous êtes… | Par où commencer ? |
 | --- | --- |
@@ -98,12 +98,14 @@ Les notes sont secrètes par défaut dans l’interface. Lisez la [limite de con
 1. Notez la version actuelle et prévenez les joueurs avant de fermer le monde. Depuis la roue dentée, revenez à **Accueil de Foundry VTT** avec les droits d’administration.
 2. Dans **Mondes**, faites un clic droit sur le monde concerné → **Créer une sauvegarde**. Confirmez et attendez la fin de la sauvegarde. Répétez pour les autres mondes concernés.
 3. Ouvrez **Modules**, recherchez **Polaris-Calendaria-Bubu** et cliquez sur les **flèches circulaires** de sa fiche. L’infobulle indique **Effectuer la mise à jour si elle est disponible**. Cette commande cible uniquement le module sélectionné.
-4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette version, la fiche doit indiquer **3.6.1**. Le manifeste stable reste identique.
+4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette version, la fiche doit indiquer **3.7.0**. Le manifeste stable reste identique.
 5. Relancez le monde en MJ. Vérifiez les trois modules dans **Gestion des modules**. Dans **Paramètres de la partie → Polaris-Calendaria-Bubu → Mise à jour**, vérifiez la version, le calendrier actif et la date. Contrôlez une note ou une échéance déjà connue dans Calendaria.
 
 [![Guide de mise à jour avec les trois modules actifs et le calendrier Polaris sélectionné.](docs/360-guide.jpg)](docs/360-guide.jpg)
 
 *Dans ce monde de démonstration, le guide reconnaît 3DS:ATLAS 1.8.1, Calendaria 1.5.0 et Polaris 3.6.0. Cliquez sur « Vérifier à nouveau » pour relire l’état du monde.*
+
+**Passage à la 3.7.0.** Avant de quitter la version précédente, traitez les éventuels bilans en attente. Ils dépendaient de la session du MJ. Les nouvelles alertes à vérifier seront conservées dans le registre.
 
 #### Affichage du journal en jeu
 
@@ -146,7 +148,7 @@ Pour le relire, ouvrez **Roue dentée → Paramètres de la partie → Polaris-C
 
 ### Manuel du tableau de bord
 
-Les captures proviennent de mondes de démonstration sous **Foundry VTT 14.371 et Calendaria 1.5.0**. Le guide, le suivi après renommage, la fiche de source et les bilans d’import montrent la 3.6.0. Les vues inchangées conservent leurs captures de la 3.5.0. Cliquez sur une image pour l’agrandir. Les comptes, les missions et les traversées illustrent une partie fictive.
+Les captures proviennent de mondes de démonstration sous **Foundry VTT 14.371 et Calendaria 1.5.0**. L’aperçu d’une avance et le bilan de reprise montrent la 3.7.0. Le guide, le suivi après renommage, la fiche de source et les bilans d’import montrent la 3.6.0. Les vues inchangées conservent leurs captures de la 3.5.0. Cliquez sur une image pour l’agrandir. Les comptes, les missions et les traversées illustrent une partie fictive.
 
 [Ouvrir le tableau](#ouvrir-le-tableau-de-bord) · [Les cinq onglets](#les-cinq-onglets-du-mj) · [Deuxième écran](#utiliser-un-deuxième-écran)
 
@@ -216,17 +218,17 @@ Exemple de campagne — Le 11 octobre à 15 h, une relève annuelle du 12 septem
 
 ### Vérifier une avance du temps
 
-Dans **Séance**, **Aujourd’hui et demain dans Calendaria** ouvre la Chronique sans déplacer l’horloge. Vérifiez les rendez-vous saisis directement dans Calendaria. L’aperçu Polaris se limite à ses propres rappels et au contexte de la région. Le système peut appliquer des effets liés au temps.
+Dans **Séance**, **Aujourd’hui et demain dans Calendaria** ouvre la Chronique sans déplacer l’horloge. Vérifiez les rendez-vous saisis directement dans Calendaria. L’aperçu classe les notes Calendaria accessibles, les échéances Polaris, les préavis et les changements de période par heure. Les suivis répétés sont regroupés à leur dernière occurrence. Les faits historiques intacts du catalogue restent filtrés par zone. Une note sans heure est placée à minuit. Si le bilan indique **Lecture incomplète**, ouvrez la Chronique avant de décider. Le système peut appliquer des soins et des effets temporisés dès l’avance.
 
 Si une échéance pertinente change pendant la confirmation, un nouvel aperçu remplace le précédent. Relisez-le ou annulez. Si l’heure ou le MJ principal a changé, recommencez depuis le tableau.
 
 Dans la barre du haut, cliquez sur **+1 h** ou **+1 j**. Lisez la date d’arrivée, les changements de période de la zone et les échéances reconnues par Polaris pour l’ensemble du monde.
 
-Dans l’exemple, **+1 j** propose de passer au **23 octobre à 18 h**. La route de Horn arrive en fin de période et le briefing de 20 h serait dépassé. Pour jouer le briefing, cliquez sur **Annuler**, puis avancez deux fois de **+1 h** en confirmant chaque étape.
+Dans l’exemple, **+1 j** propose de passer du **22 octobre à 18 h** au **23 octobre à 18 h**. La mission de 20 h précède le rendez-vous saisi dans Calendaria à 21 h, le préavis du permis à 23 h et la fin de la fermeture de la route de Horn à minuit.
 
-[![Aperçu de 24 heures · Le briefing de 20 h et la fin de la fermeture de Horn sont signalés avant confirmation.](docs/350-avance.jpg)](docs/350-avance.jpg)
+[![Les quatre événements de la journée dans la fenêtre de confirmation de la 3.7.0.](docs/370-avance.jpg)](docs/370-avance.jpg)
 
-*Le briefing est prévu avant la fin de la fermeture. Annulez pour jouer cette scène avant de passer au lendemain.*
+*Pour jouer la mission, cliquez sur **Annuler**, puis avancez deux fois de **+1 h** en confirmant chaque étape. Si l’horloge tourne en continu, mettez-la en pause avant de relire l’aperçu.*
 
 **Annuler** laisse l’horloge à son heure de départ et conserve la note de mission. **Confirmer** avance l’heure pour toute la table via Calendaria.
 
@@ -415,7 +417,7 @@ Après confirmation de l’avance ou du bilan, les MJ voient les alertes dans le
 
 Le canal initial est **Secret · MJ** et inclut les MJ du monde, même hors connexion. **Confidentiel** cible les comptes cochés. **Origine** utilise le pays d’origine du personnage affecté au compte, avec correspondance du libellé. Les MJ reçoivent aussi les envois ciblés. Sans destinataire valide, l’envoi est annulé. **Public** concerne toute la table. Relisez le message et les destinataires avant confirmation, notamment si vous partagez un événement historique.
 
-**Attention aux secrets de campagne.** Dans Foundry 14.371 et Calendaria 1.5.0, les clients joueurs peuvent recevoir le contenu brut des chuchotements et des notes secrètes, même quand leur interface ne les affiche pas. Cette limite vaut aussi pour les gazettes et les alertes du chat. Utilisez des libellés neutres et vérifiez le texte avant envoi. Les fichiers installés et le dépôt public contiennent les résumés historiques et révèlent des éléments de *Domination*. Pour les secrets de campagne qui doivent rester exclusivement sur la machine du MJ, utilisez un support local séparé.
+**Attention aux secrets de campagne.** Dans Foundry 14.371 et Calendaria 1.5.0, les clients joueurs peuvent recevoir le contenu brut des chuchotements et des notes secrètes, même quand leur interface ne les affiche pas. Cette limite vaut aussi pour les gazettes et les alertes du chat. Dans le test à deux joueurs, les clients ont reçu l’alerte de préavis avec son intitulé générique. Le nom personnalisé du suivi est resté dans le registre MJ. Utilisez des libellés neutres et vérifiez le texte avant envoi. Les fichiers installés et le dépôt public contiennent les résumés historiques et révèlent des éléments de *Domination*. Pour les secrets de campagne qui doivent rester exclusivement sur la machine du MJ, utilisez un support local séparé.
 
 ### Horloge et rappels
 
@@ -432,11 +434,26 @@ Dans **Paramètres de la partie → Polaris-Calendaria-Bubu**, quatre réglages 
 
 Le MJ peut choisir le rythme d’une station, d’une grande cité, d’Équinoxe, de ses ambassades ou de la capitale du Corail. Renseignez les horaires de campagne pour les profils avec alternance. Le module ne modifie aucun éclairage de scène.
 
-Utilisez **+1 h** ou **+1 j** dans Polaris pour confirmer une avance jouée. L’aperçu porte sur les événements et les échéances reconnus par Polaris. Calendaria garde la main sur les rappels natifs de ses notes. Le MJ principal désigné par Calendaria conduit les opérations. Si cette fonction est indisponible, le MJ actif de Foundry prend le relais.
+Utilisez **+1 h** ou **+1 j** dans Polaris pour confirmer une avance jouée. L’aperçu inclut les rendez-vous de Calendaria. Calendaria garde la main sur les rappels natifs de ses notes. Le MJ principal désigné par Calendaria conduit les opérations. Si cette fonction est indisponible, le MJ actif de Foundry prend le relais.
 
 Les commandes **+1 h** et **+1 j** affichent les changements datés de la zone sélectionnée et les rappels du monde entier. Pour inclure toutes les régions, choisissez **Toutes les zones**. Vérifiez les occurrences multiples avant de confirmer. Une heure modifiée pendant la confirmation exige une nouvelle lecture. Seule la confirmation transmet l’avance à Calendaria pour toute la table.
 
-Après une avance externe qui franchit un suivi ou une dépêche surveillée, ouvrez le tableau du MJ principal. Choisissez **Traiter le bilan** pour envoyer et enregistrer les alertes, ou **Ignorer** pour une correction silencieuse. Les sauts externes ne déclenchent plus seuls ces alertes. Le bilan reste dans la session courante. Vérifiez-le avant une déconnexion, une nouvelle avance ou un changement de MJ. Un retour en arrière écarte le bilan en attente. Il ne réactive pas les alertes déjà traitées.
+### Reprendre la séance
+
+Si le temps avance en dehors des commandes Polaris et franchit un préavis, un suivi ou une dépêche surveillée, une bande apparaît en haut du tableau. Les MJ peuvent la consulter. Le MJ principal désigné par Calendaria prend la décision. Les rappels ordinaires de Calendaria restent gérés par Calendaria.
+
+[![Séance en 3.7.0 après une avance de 24 h dans Calendaria. Le MJ principal peut traiter le bilan ou ignorer la correction.](docs/370-reprise.jpg)](docs/370-reprise.jpg)
+
+*Le bandeau indique la période écoulée. Dans cet exemple, le préavis a été franchi, mais le permis reste valable jusqu’au 23 octobre à 23 h.*
+
+| Situation | Action du MJ principal |
+| --- | --- |
+| La durée a été jouée | Cliquez sur **Traiter le bilan**, relisez la période et confirmez les alertes réservées aux MJ. |
+| La partie s’interrompt | Laissez le bilan en attente ou cliquez sur **Annuler** dans sa confirmation. Il reste dans le registre du monde pour la prochaine connexion, y compris si un autre MJ prend le relais. |
+| La date était une correction | Cliquez sur **Ignorer** puis confirmez. Cela ne remet pas l’horloge en arrière et ne révoque pas les effets du système. |
+| **Envoi à vérifier** | Contrôlez le chat et les suivis. Une interruption a pu se produire avant ou après l’envoi. Relayez manuellement les informations manquantes si nécessaire, puis cliquez sur **Vérification terminée**. Cette action clôt les alertes concernées sans les renvoyer. |
+
+Une nouvelle avance depuis Polaris attend votre décision. Une correction vers le passé écarte les bilans en attente qui dépassent la nouvelle heure. Les envois incertains restent à vérifier. Les alertes déjà traitées ne sont pas réactivées. Gardez un MJ connecté lorsque le temps avance. Un intervalle sans MJ actif ne peut pas être reconstitué automatiquement.
 
 La **veille automatique** est facultative. Lors d’une avance confirmée dans Polaris ou du traitement du bilan, les MJ reçoivent les nouvelles dont le jour de diffusion est explicite. Le contrôle des doublons consulte le registre MJ et les anciens messages encore présents. Une rumeur datée seulement au mois reste au choix du MJ. Le chat des joueurs n’affiche aucune diffusion automatique.
 
@@ -462,6 +479,16 @@ Le MJ indique les durées. Le module ne change ni stocks, ni santé, ni expérie
 [Documentation Foundry sur les modules](https://foundryvtt.com/article/modules/) · [Sauvegardes Foundry](https://foundryvtt.com/article/backups/) · [Signaler un problème](https://github.com/lbuisson/Polaris-Calendaria-Bubu/issues)
 
 ## Journal des modifications
+
+### 3.7.0 · 29 décembre 2026
+
+**Nouveautés** — Avant une avance, le tableau classe les notes Calendaria, les échéances Polaris et les changements de période par ordre chronologique. Les bilans des avances externes restent disponibles après reconnexion ou changement de MJ.
+
+**Pour le MJ** — Consultez Séance. Le MJ principal traite les alertes ou ignore une correction. Si la mention Envoi à vérifier apparaît, relisez le chat et les suivis avant de clore sans renvoi. Les effets du système déjà appliqués restent en place.
+
+**Migration** — Aucune réimportation. Traitez le bilan éventuel de la 3.6.1 avant de quitter le monde. Seuls les nouveaux bilans sont enregistrés durablement. Conservez les notes et le registre existants.
+
+**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Moteurs contrôlés en 1.4.13 et 1.5.0. Si une récurrence ne peut pas être lue, vérifiez-la dans la Chronique.
 
 ### 3.6.1 · 29 décembre 2026
 

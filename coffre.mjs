@@ -80,7 +80,7 @@ export async function writable(){
 }
 export function record(field,modify){
   return serialize(async()=>{
-    if(!fields.includes(field))throw error();
+    if(field!=="reviews"&&!fields.includes(field))throw error();
     await loadLedger(true);
     await writable();
     const next=modify(readLedger(field));
