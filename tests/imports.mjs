@@ -24,7 +24,19 @@ const periods=data.filter(e=>e.endDate);
 const legacy=await a.createNote(config({...periods[0],endDate:null},567));
 await manage(periods,{});await manage(periods,{});
 assert.equal(rows.length,5);
+const original=legacy.text.content;
+legacy.text.content+="Annotations";
+await manage(periods,{},undefined,"extend");assert(!legacy.system.endDate);
+legacy.text.content=original;legacy.parent.pages.size=2;
+await manage(periods,{},undefined,"extend");assert(!legacy.system.endDate);
+legacy.parent.pages.size=1;
 await manage(periods,{},undefined,"extend");assert.equal(legacy.system.endDate.day,30);
+for(const target of [pages.get("1"),pages.get("1").parent]){
+  target.flags={autre:{note:"Ne pas déplacer"}};
+  assert.equal(inspect(periods[1],inventory()).state,"protégée");
+  await manage([periods[1]],{},undefined,"remove");assert(pages.has("1"));
+  delete target.flags;
+}
 assert.equal(pages.get("1").system.endDate.month,8);
 pages.get("1").text.content="Annotations du MJ";
 pages.get("2").parent.pages.size=2;
@@ -32,5 +44,15 @@ await manage(periods,{},undefined,"sync");
 assert.equal(inspect(periods[1],inventory()).state,"protégée");
 await manage(periods,{},undefined,"remove");
 assert.equal(rows.length,3);assert.equal(pages.get("1").text.content,"Annotations du MJ");
+rows.length=0;pages.clear();
+const create=a.createNote;
+a.createNote=async c=>{
+ const p=await create(c);
+ if(rows.length===1)await create(config(periods[1],567));
+ return p;
+};
+const [result]=await Promise.all([manage(periods,{}),manage(periods,{})]);
+assert.equal(rows.length,5);assert.match(result,/Conflits/);
+assert.equal(inspect(periods[1],inventory()).state,"existante");
 game.user.isGM=false;await assert.rejects(manage(periods,{}),/MJ/);
 console.log("OK · périodes, filtres, migration, protection des notes et journaux");

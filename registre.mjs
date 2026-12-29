@@ -1,32 +1,6 @@
 import {MODULE,check,fmt,esc,btn,options,confirm} from "./core.mjs";
-// Un journal distinct par monde. Aucune donnée narrative dans les paramètres publics.
-const marker="registre2";
-function ledger(){
-  if(!game.user.isGM)return;
-  const docs=Array.from(game.journal??[]).filter(j=>j.getFlag(MODULE,marker));
-  if(docs.length>1)throw Error("Deux registres Polaris détectés. Vérifiez les journaux du monde.");
-  const doc=docs[0];
-  if(doc&&Object.entries(doc.ownership).some(([id,v])=>v>0&&!game.users.find(u=>u.id===id)?.isGM))throw Error("Rétablissez les droits privés du registre Polaris avant utilisation.");
-  return doc;
-}
-export function readLedger(field){
-  return ledger()?.getFlag(MODULE,field)??[];
-}
-let queue=Promise.resolve();
-export function record(field,modify){
-  const task=queue.then(async()=>{
-    check();
-    let doc=ledger();
-    const next=modify(readLedger(field));
-    if(!doc){
-      doc=await (globalThis.foundry?.documents?.JournalEntry??globalThis.JournalEntry).create({name:"Polaris · Registre du MJ",ownership:{default:0},
-        flags:{[MODULE]:{[marker]:true,[field]:next}}});
-      if(!doc)throw Error("Création du registre refusée.");
-    }else if(!await doc.setFlag(MODULE,field,next))throw Error("Enregistrement du registre refusé.");
-  });
-  queue=task.catch(()=>{});
-  return task;
-}
+import {readLedger,record} from "./coffre.mjs";
+export {readLedger,record};
 
 export const regions=["Hégémonie","Ligue Rouge","République du Corail","Alliance Polaire","Union Méditerranéenne","Amazonia","Équinoxe","Autre"];
 export function places(){

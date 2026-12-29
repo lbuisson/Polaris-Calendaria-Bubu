@@ -1,11 +1,14 @@
+import {pendingReview,reviewTime,discardReview} from "./temps.mjs";
+import {legacy,loadLedger,migrateLedger,watchLedger} from "./coffre.mjs";
+import {primary} from "./core.mjs";
 import {mountFrise} from "./frise.mjs";
 import { registerNews, showNews } from "./nouveautes.mjs";
 import { registerGuides } from "./guide.mjs";
-import { gazette,initWatch,hooks } from "./vigie.mjs";
+import { gazette,initWatch,hooks,processDue } from "./vigie.mjs";
 import { agenda,time } from "./agenda.mjs";
 import { localEvents } from "./milieu.mjs";
 import { news } from "./reseau.mjs";
-import {key,MODULE,CALENDAR,api,active,readJSON,esc,fmt,btn,options,confirm,areas,selectEvents,inventory,inspect,manage,addNotes} from "./core.mjs";
+import {key,MODULE,CALENDAR,api,active,readJSON,esc,fmt,btn,options,confirm,areas,selectEvents,inventory,inspect,extendible,manage,addNotes} from "./core.mjs";
 import {regions,readLedger} from "./registre.mjs";
 import {advance,dashboard} from "./seance.mjs";
 const {ApplicationV2}=foundry.applications.api;
@@ -78,13 +81,16 @@ function timeline({panel,events,run,status,zone}){
     const mode=$(".mode").value, chosen=selected(), action=$(".mode").selectedOptions[0].textContent;
     if(!active())throw Error("Sélectionnez Polaris — Alliance Azure dans Calendaria.");
     rows=inventory();
+    const protectedNotes=[];
     const planned=chosen.filter(e=>{
       const r=inspect(e,rows);
-      return mode==="add"?r.state==="nouvelle":mode==="extend"?e.endDate&&r.legacy&&!r.legacy.mark&&!r.legacy.n.flagData.endDate:r.safe;
+      if(r.state==="protégée"||mode==="extend"&&r.legacy&&!extendible(e,r))protectedNotes.push(e.title);
+      return mode==="add"?r.state==="nouvelle":mode==="extend"?extendible(e,r):r.safe;
     });
-    if(!planned.length)return "Aucune note éligible. Les doublons et les notes protégées sont ignorés.";
+    const risks=protectedNotes.length?"\nNotes protégées · "+protectedNotes.join(" · "):"";
+    if(!planned.length)return "Aucune note éligible. Les doublons et les notes protégées sont ignorés."+risks;
     const preview=planned.map(e=>e.title).join(" · ");
-    if(!await confirm(action,`${planned.length} sur ${chosen.length} sélectionnées. ${mode==="remove"?"Suppression définitive des notes gérées et de leurs journaux dédiés. ":""}${preview}`))return "Annulé.";
+    if(!await confirm(action,`${planned.length} sur ${chosen.length} sélectionnées. ${mode==="remove"?"Suppression définitive des notes gérées et de leurs journaux dédiés. ":""}${preview}${risks}`))return "Annulé.";
     try{return await manage(planned,status,()=>!panel.isConnected,mode);}
     finally{refresh();}
   });
@@ -124,7 +130,9 @@ class Timeline extends ApplicationV2 {
     if(this.board)return this.board;
     const root=document.createElement("section");
     root.className="pc-app pc-board";
-    root.innerHTML=`<div class="pc-rail"><div class="pc-date"></div>
+    root.innerHTML=`<div class="pc-row pc-legacy" hidden><span>Ancien registre lisible par les clients joueurs. Écritures suspendues.</span>${btn("migrate","Reprendre le registre")}</div>
+      <div class="pc-row pc-review" hidden>Changement d’heure externe · alertes à vérifier ${btn("review","Traiter le bilan")}${btn("dismiss","Ignorer")}</div>
+      <div class="pc-rail"><div class="pc-date"></div>
       <select class="pc-port" aria-label="Zone ou escale"></select>
       ${btn("hour","+1 h")}${btn("day","+1 j")}${btn("move","Détacher")}</div>
       <nav class="pc-tabs">${tabs.slice(0,5).map(([t],i)=>btn(i,t)).join("")}</nav>
@@ -160,6 +168,17 @@ class Timeline extends ApplicationV2 {
         if(tickPending){tickPending=false;this.refresh?.();}
       }
     };
+    button("migrate").onclick=()=>run(async()=>{
+      const result=await migrateLedger();
+      $(".pc-legacy").hidden=!legacy();
+      return result;
+    });
+    button("review").onclick=()=>run(async()=>{
+      const result=await reviewTime(processDue);
+      $(".pc-review").hidden=!pendingReview();
+      return result;
+    });
+    button("dismiss").onclick=()=>{discardReview();$(".pc-review").hidden=true;};
     const zones=()=>{
       const groups=readLedger("groups");
       port.innerHTML=options([["","Toutes les zones"],...groups.map(g=>["g:"+g.name,g.name+" · "+g.zone]),
@@ -167,6 +186,7 @@ class Timeline extends ApplicationV2 {
     };
     const header=()=>{
       const d=active()?api().getCurrentDateTime():null;
+      $(".pc-review").hidden=!pendingReview();
       lastMinute=d?time(d):"";
       $(".pc-date").innerHTML=d?`<strong>${time(d)}</strong> ${fmt(d)}`:"Calendrier inactif";
       button("hour").disabled=button("day").disabled=!d;
@@ -237,6 +257,9 @@ class Timeline extends ApplicationV2 {
     button("wireTab").onclick=()=>run(()=>open(2));
     button("paper").onclick=()=>run(()=>open(5));
     await run(async()=>{
+      await loadLedger(true);
+      $(".pc-legacy").hidden=!legacy();
+      button("migrate").disabled=!primary();
       events=await readJSON("chronologie.json");
       if(!root.isConnected)return;
       zones();
@@ -244,6 +267,9 @@ class Timeline extends ApplicationV2 {
         if(!root.isConnected||!game.user.isGM)return;
         if(busy){tickPending=true;return;}
         try{
+          $(".pc-review").hidden=!pendingReview();
+          $(".pc-legacy").hidden=!legacy();
+          button("migrate").disabled=!primary();
           if(timeOnly&&active()){
             const now=api().getCurrentDateTime();
             if(String(key(now))===last&&time(now)===lastMinute)return;
@@ -274,5 +300,6 @@ Hooks.once("init",()=>{
     hint:"Après activation du calendrier, importez les dates précises et les fêtes annuelles séparément. Vérifiez la sélection avant de confirmer.",icon:"fas fa-anchor",type:Timeline,restricted:true});
 });
 Hooks.once("ready",showNews);
+watchLedger(refreshBoard);
 hooks(refreshBoard);
 export { installCalendar,addNotes,selectEvents };

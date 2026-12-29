@@ -1,7 +1,7 @@
 import {mountVoyages} from "./voyages.mjs";
 import {cycleForm,bindCycles} from "./cycles.mjs";
 import {links,info,destinationForm} from "./liaisons.mjs";
-import {api,active,check,MODULE,fmt,key,esc,btn,options,months,config,confirm,pad,inventory} from "./core.mjs";
+import {api,active,check,consult,MODULE,fmt,key,esc,btn,options,months,config,confirm,pad,inventory} from "./core.mjs";
 export const kinds=["Anniversaire","Commémoration","Voyage","Réparation","Hospitalisation","Traitement","Formation","Construction","Contrat","Mission","Ressources","Quart de service","Autre"];
 export const time=d=>pad(d.hour??0)+":"+pad(d.minute??0);
 export const age=(birth,d)=>d.year-birth.year-Number(d.month*100+d.day<birth.month*100+birth.day);
@@ -72,7 +72,7 @@ export function agenda({panel,run}){
     items.sort((x,y)=>Number(x.delta<0)-Number(y.delta<0)||(x.delta<0?y.at-x.at:x.at-y.at));
     list.innerHTML=items.map((e,i)=>`<div class="pc-line ${e.delta<0?"pc-past":e.delta<3600?"pc-soon":""}"><span class="pc-grow"><small>${fmt(e.target)} · ${time(e.target)} · ${remaining(e.delta)}</small>
       <strong>${esc(e.title)}</strong>${e.age==null?"":"Âge actuel · "+e.age+" ans"} </span>${btn("open"+i,"Note")}</div>`).join("")||"Aucune échéance enregistrée par le module.";
-    items.forEach((e,i)=>{list.querySelector(`[data-pc="open${i}"]`).onclick=()=>run(()=>check().openNote(e.id).then(()=>"Note ouverte."));});
+    items.forEach((e,i)=>{list.querySelector(`[data-pc="open${i}"]`).onclick=()=>run(()=>consult().openNote(e.id).then(()=>"Note ouverte."));});
   }
   $(".filter").onchange=draw;
   $('[data-pc="sheet"]').onclick=()=>run(async()=>{
@@ -84,7 +84,7 @@ export function agenda({panel,run}){
   $(".type").onchange=$(".subject").onchange=refresh;
   $('[data-pc="compute"]').onclick=()=>run(calculate);
   function calculate(){
-    const a=check(),delta=$(".duration").valueAsNumber*Number($(".unit").value);
+    const a=consult(),delta=$(".duration").valueAsNumber*Number($(".unit").value);
     if(!Number.isSafeInteger(delta)||delta<=0||delta>315576000)throw Error("Précisez une durée positive de dix ans au plus ou saisissez la date.");
     const d=a.timestampToDate(a.dateToTimestamp(a.getCurrentDateTime())+delta);
     for(const f of ["day","month","year"]) $("."+f).value=d[f];

@@ -1,3 +1,4 @@
+import {playAdvance,pendingReview} from "./temps.mjs";
 import {active,api,btn,esc,fmt,key,matchesArea,restrictedFeast,check,confirm,options} from "./core.mjs";
 import {time,remaining,upcoming} from "./agenda.mjs";
 import {crossings,upcomingCycles,advanceWarning,milestone} from "./cycles.mjs";
@@ -34,13 +35,14 @@ async function advance(events,zone,delta){
   if(advancing||![3600,86400].includes(delta))return "Avance déjà en cours ou durée invalide.";
   advancing=true;
   try{
+    if(pendingReview())throw Error("Traitez ou ignorez le bilan du tableau avant une nouvelle avance.");
     const a=check(),now=()=>game.time?.worldTime??a.dateToTimestamp(a.getCurrentDateTime()),t=now();
     const {after,lines}=changes(events,zone,t,delta,a);
     const message=[`Toute la table passera au ${stamp(after)}.`, `Événements · ${zone||"Toutes les zones"}. Rappels du monde entier.`,
       ...(lines.length?lines:["Aucun changement daté ni rappel identifié."]),"Les nouvelles du mois restent à l’appréciation du MJ."].join("\n");
     if(!await confirm("Avancer de "+delta/3600+" h ?",message))return "Avance annulée.";
     if(check()!==a||now()!==t)throw Error("L’heure a changé. Vérifiez à nouveau les échéances.");
-    const result=await a.advanceTime(delta);
+    const result=await playAdvance(a,t,delta);
     if(result===t&&now()===t)throw Error("Temps inchangé. Vérifiez les permissions de Calendaria.");
     return "Avance transmise à Calendaria.";
   }finally{advancing=false;}

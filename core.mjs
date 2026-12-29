@@ -7,9 +7,19 @@ export const fmt = d => d ? `${d.day===1?"1er":d.day} ${months[d.month-1]} ${d.y
 export const key = d => (d.year*100+d.month)*100+d.day;
 export const pad = n => String(n).padStart(2,"0");
 export const active = () => api()?.getActiveCalendar()?.metadata?.id===CALENDAR;
-export function check() {
+export function primary(){
+  if(!game.user?.isGM)return false;
+  const a=api();
+  if(typeof a?.isPrimaryGM==="function")return a.isPrimaryGM()===true;
+  return !game.users?.activeGM||game.users.activeGM.id===game.user.id;
+}
+export function consult() {
   if(!game.user.isGM || !active()) throw Error("Sélectionnez Polaris — Alliance Azure dans Calendaria avec un compte MJ.");
-  if(game.users?.activeGM && game.users.activeGM.id!==game.user.id) throw Error("Lancez cette opération depuis le compte du MJ actif.");
+  return api();
+}
+export function check() {
+  consult();
+  if(!primary())throw Error("Utilisez le MJ principal de Calendaria (à défaut, le MJ actif de Foundry).");
   return api();
 }
 export async function readJSON(path) {
@@ -115,39 +125,72 @@ export function inventory(a=api()) {
     return {n,page,mark:page?.getFlag?.(MODULE,"origin")};
   });
 }
+// Lors du retrait d’une note dédiée, Calendaria supprime aussi son journal.
+function plain(page){
+  const journal=page?.parent;
+  if(!journal||journal.pages?.size!==1||journal.getFlag?.("calendaria","isCalendarNote")!==true)return false;
+  if(journal.name&&journal.name!==page.name)return false;
+  for(const doc of [page,journal]){
+    for(const [scope,data] of Object.entries(doc.flags??{})){
+      if(scope==="calendaria")continue;
+      if(doc===page&&scope===MODULE&&Object.keys(data??{}).every(k=>k==="origin"))continue;
+      return false;
+    }
+  }
+  return !page.categories?.size&&!page.categories?.length&&!journal.categories?.size;
+}
+function extra(page){
+  return JSON.stringify([page.ownership,page.sort,page.parent.folder?.id??page.parent.folder,page.parent.sort,
+    page.flags?.calendaria,page.parent.flags?.calendaria,page.title,page.image,page.src]);
+}
+export function extendible(e,r){
+  const row=r.legacy;
+  if(!e.endDate||!row||row.mark||!plain(row.page))return false;
+  const d=row.n.flagData;
+  return !d.endDate&&!d.hasDuration&&!d.conditionTree&&d.allDay&&d.visibility==="secret"&&
+    row.page.text?.content===config(e,e.date.year).content;
+}
 export function inspect(e,rows) {
   const owned=rows.filter(r=>r.mark?.id===e.id);
   const old=rows.filter(r=>same(r.n,e));
   if(!owned.length)return {state:old.length?"existante":"nouvelle",legacy:old.length===1?old[0]:null};
   const {n,page,mark}=owned[0];
   const safe=owned.length===1&&!old.some(r=>r.n.id!==n.id)&&mark.page===page.uuid&&mark.stamp===stamp(page)
-    &&page.parent?.pages?.size===1&&page.parent.getFlag?.("calendaria","isCalendarNote")===true;
+    &&plain(page)&&(!mark.extra||mark.extra===extra(page));
   return {state:safe?"gérée":"protégée",page,n,safe};
 }
 async function track(page,e) {
-  if(page?.setFlag && page.uuid) await page.setFlag(MODULE,"origin",{id:e.id,page:page.uuid,stamp:stamp(page)});
+  check();
+  if(page?.setFlag && page.uuid) await page.setFlag(MODULE,"origin",{id:e.id,page:page.uuid,stamp:stamp(page),extra:extra(page)});
 }
-export async function manage(events,status,stopped=()=>false,mode="add") {
+let imports=Promise.resolve();
+export function manage(events,status,stopped=()=>false,mode="add"){
+  const task=imports.then(()=>applyBatch(events,status,stopped,mode));
+  imports=task.catch(()=>{});
+  return task;
+}
+async function applyBatch(events,status,stopped,mode) {
   const a=check(), year=a.getCurrentDateTime().year, rows=inventory(a);
   let done=0,skip=0;
+  const conflicts=[];
   for(const e of events) {
     if(stopped())break;
-    check();
+    if(check()!==a)throw Error("Calendaria a changé. Reprenez la prévisualisation.");
     if(!e.annual&&!e.date){skip++;continue;}
     const r=inspect(e,rows);
     status.textContent=`${done+skip+1}/${events.length} · ${e.title}`;
-    if(mode==="add"&&r.state==="nouvelle"){
+    if(mode==="add"&&r.state==="nouvelle"&&inspect(e,inventory(a)).state==="nouvelle"){
       const page=await a.createNote(config(e,year));
       if(!page)throw Error("Création interrompue sur "+e.title);
       await track(page,e);
-    }else if(mode==="extend"&&e.endDate&&r.legacy&&!r.legacy.mark){
-      const {n,page}=r.legacy;
-      if(!page||n.flagData.endDate||n.flagData.hasDuration||n.flagData.conditionTree||!n.flagData.allDay||n.flagData.visibility!=="secret"
-        ||!page.text?.content?.includes(esc(e.summary))){skip++;continue;}
+    }else if(mode==="extend"&&extendible(e,r)){
+      const fresh=inspect(e,inventory(a));
+      if(!extendible(e,fresh)||fresh.legacy.page.uuid!==r.legacy.page.uuid){conflicts.push(e.title);skip++;continue;}
+      const {n}=fresh.legacy;
       if(!await a.updateNote(n.id,{endDate:{...e.endDate,hour:23,minute:59},conditionTree:spanRule(e.date,e.endDate)}))throw Error("Période non appliquée.");
     }else if(r.safe&&["remove","sync"].includes(mode)){
       const fresh=inspect(e,inventory(a));
-      if(!fresh.safe||fresh.page.uuid!==r.page.uuid){skip++;continue;}
+      if(!fresh.safe||fresh.page.uuid!==r.page.uuid){conflicts.push(e.title);skip++;continue;}
       if(mode==="remove"){
         if(!await a.deleteNote(r.n.id))throw Error("Suppression non confirmée.");
       }else{
@@ -156,10 +199,10 @@ export async function manage(events,status,stopped=()=>false,mode="add") {
         if(!page)throw Error("Mise à jour interrompue.");
         await track(page,e);
       }
-    }else{skip++;continue;}
+    }else{if(r.state==="protégée"||mode==="add"&&r.state==="nouvelle"||mode==="extend"&&r.legacy)conflicts.push(e.title);skip++;continue;}
     done++;
   }
-  return `${done} opération(s) réalisée(s) · ${skip} ignorée(s) · ${events.length-done-skip} restante(s).`;
+  return `${done} opération(s) réalisée(s) · ${skip} ignorée(s) · ${events.length-done-skip} restante(s).`+(conflicts.length?" Conflits ou notes protégées · "+conflicts.join(" · "):"");
 }
 export const addNotes=(events,status,stopped)=>manage(events,status,stopped,"add");
 

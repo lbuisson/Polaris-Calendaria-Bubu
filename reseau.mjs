@@ -1,3 +1,4 @@
+import {writable} from "./coffre.mjs";
 import {readLedger,record,places,groupAt,bindPlaces,history} from "./registre.mjs";
 import {dialogOptions,check,active,api,esc,fmt,months,key,options,confirm,btn,norm,MODULE} from "./core.mjs";
 // La date de diffusion et la date du fait sont deux informations distinctes.
@@ -140,7 +141,7 @@ export function delivery(panel,run) {
     if(repeated.length&&!await confirm("Nouvel envoi volontaire",repeated.length+" sujet(s) déjà transmis à au moins un de ces joueurs. Répéter ?"))return "Annulé.";
     const preview=await foundry.applications.api.DialogV2.confirm({
       renderOptions:dialogOptions(),window:{title:mode.value==="secret"?"Aperçu privé du MJ":"Aperçu joueur"},
-      content:`<div style="max-height:52vh;overflow:auto">${card(title,items)}</div><p>Destinataires · <strong>${esc(to.names)}</strong></p>`,
+      content:`<div style="max-height:52vh;overflow:auto">${card(title,items)}</div><p>Destinataires · <strong>${esc(to.names)}</strong></p><p>Le chat peut transmettre le contenu aux clients hors sélection, même si le message leur est masqué. Retirez les secrets du MJ avant envoi.</p>`,
       yes:{label:"Transmettre"},no:{label:"Annuler",default:true},rejectClose:false
     });
     if(!preview)return "Envoi annulé.";
@@ -148,6 +149,7 @@ export function delivery(panel,run) {
     if(key(date)!==key(check().getCurrentDateTime()))throw Error("Date modifiée. Relisez la sélection.");
     const verified=mode.value==="group"?audience("private",groupAt(panel)?.ids??[]):audience(mode.value,Array.from(panel.querySelectorAll(".targets :checked"),x=>x.value),$(".country").value);
     if(JSON.stringify(verified)!==JSON.stringify(to))throw Error("Destinataires modifiés. Vérifiez le nouvel aperçu.");
+    if(rows.length)await writable();
     if(!await transmit(title,items,to))throw Error("Envoi non confirmé.");
     if(rows.length){
       try{await record("deliveries",all=>all.concat(rows));paint?.();}

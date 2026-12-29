@@ -1,3 +1,6 @@
+import {primary} from "./core.mjs";
+import {loadLedger,legacy,writable} from "./coffre.mjs";
+import {consider,played,discardReview} from "./temps.mjs";
 import {advance} from "./seance.mjs";
 import {alertCycles,upcomingCycles} from "./cycles.mjs";
 import {readLedger,record,places,bindPlaces} from "./registre.mjs";
@@ -118,11 +121,21 @@ export {clock};
 export function crossed(start,end){
   return wires.filter(w=>w.day&&w.auto&&key(start)<key(w)&&key(w)<=key(end));
 }
-async function tick(t,delta){
-  if(!active())return clock();
+async function tick(t,delta,approved){
+  if(!active()){discardReview();return clock();}
+  await loadLedger(primary()&&delta>0&&game.users?.some?.(u=>u.active&&u.isGM&&u!==game.user));
   const a=api(),now=a.timestampToDate(t),minute=key(now)+":"+time(now);
   if(previous!==minute){previous=minute;clock();}
-  if(!game.user.isGM||game.users.activeGM?.id!==game.user.id||delta<=0)return;
+  if(!primary()||delta<=0||legacy()){discardReview();return;}
+  if(!approved){
+    consider(t,delta,(start,end)=>get("alerts")&&crossed(a.timestampToDate(start),a.timestampToDate(end)).some(w=>!readLedger("alerts").includes(w.id)));
+    return;
+  }
+  await processDue(t,delta);
+}
+export async function processDue(t,delta){
+  await writable();
+  const a=api(),now=a.timestampToDate(t);
   await alertCycles(t,delta,a);
   if(!get("alerts"))return;
   const before=a.timestampToDate(t-delta);
@@ -141,17 +154,22 @@ export function initWatch(showBoard){
   globalThis.addEventListener?.("resize",()=>{if(document.getElementById("pc-clock"))clock();});
   initCycle();
   game.settings.register(MODULE,"clock",{name:"Horloge de l’Alliance Azure",hint:"Affichage individuel. Seul le MJ voit les échéances et les commandes.",scope:"client",config:true,type:Boolean,default:false,onChange:()=>clock()});
-  game.settings.register(MODULE,"alerts",{name:"Veille automatique des dépêches datées",hint:"À l’avancée du temps, les MJ reçoivent les nouvelles dont le jour de diffusion est connu.",scope:"world",config:true,type:Boolean,default:false,restricted:true});
+  game.settings.register(MODULE,"alerts",{name:"Veille automatique des dépêches datées",hint:"Après une avance Polaris ou un bilan confirmé, les MJ reçoivent les nouvelles dont le jour de diffusion est connu.",scope:"world",config:true,type:Boolean,default:false,restricted:true});
 }
 export function hooks(refresh=()=>{}){
   // Foundry ne bloque pas son hook ready pendant l’initialisation asynchrone de Calendaria.
   // Le rendu est idempotent, y compris si le calendrier est déjà disponible.
-  Hooks.once("ready",()=>clock());
+  Hooks.once("ready",async()=>{try{await loadLedger();clock();}catch(e){ui.notifications.error(e.message);}});
   Hooks.once("calendaria.ready",()=>{clock();refresh();});
   Hooks.on("updateJournalEntry",(doc,fields)=>{
-    if(game.user.isGM&&fields.flags?.[MODULE]?.cycles){clock();refresh();}
+    if(game.user.isGM&&fields?.flags?.[MODULE]?.cycles){clock();refresh();}
   });
-  Hooks.on("updateWorldTime",(t,delta)=>{dispatch=dispatch.then(()=>tick(t,delta)).finally(()=>refresh(true)).catch(e=>console.warn(MODULE,e));});
+  Hooks.on("updateWorldTime",(t,delta,options,user)=>{
+    const approved=played(t,delta,user);
+    if(!primary())discardReview();
+    dispatch=dispatch.then(()=>tick(t,delta,approved)).finally(()=>refresh(true)).catch(e=>{console.warn(MODULE,e);if(game.user.isGM)ui.notifications?.warn?.(e.message);});
+    return dispatch;
+  });
   for(const name of ["createJournalEntryPage","updateJournalEntryPage","deleteJournalEntryPage"]){
     Hooks.on(name,page=>{
       if(game.user.isGM&&page.getFlag?.(MODULE,"plan")){clock();refresh();}

@@ -71,9 +71,11 @@ export async function alertCycles(t,delta,a=api()){
   for(const c of readLedger("cycles")){
     const hit=crossings(c,t-delta,t,a),early=advanceWarning(c,t-delta,t,a);
     if(!hit&&!early)continue;
-    if(hit)messages.push({label:milestone(c,hit.n)+" · "+stamp(hit.when),
+    // Aucun intitulé, groupe ou sujet de campagne dans les données du chat.
+    const generic={model:c.model,name:model(c.model).title};
+    if(hit)messages.push({label:milestone(generic,hit.n)+" · "+stamp(hit.when),
       text:(hit.count>1?hit.count+" occurrences franchies. ":"")+model(c.model).hint});
-    if(early)messages.push({label:"Préavis · "+milestone(c,early.n),text:"Échéance le "+stamp(early.when)});
+    if(early)messages.push({label:"Préavis · "+milestone(generic,early.n),text:"Échéance le "+stamp(early.when)});
     due.push({c,hit,early});
   }
   if(!due.length||!await transmit("Échéances Polaris · MJ",messages,audience("secret")))return;

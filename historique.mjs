@@ -1,6 +1,16 @@
 // Généré depuis le README par .github/journal.py --export.
 export const versions = [
   {
+    "version": "3.4.1",
+    "date": "29 décembre 2026",
+    "paragraphs": [
+      "**Corrections** — Une correction de date externe ne clôt plus automatiquement un suivi Polaris. Le MJ principal de Calendaria traite les alertes. Les imports revérifient les notes avant écriture et signalent les conflits. Le registre est écrit sans diffuser son contenu aux clients joueurs.",
+      "**Pour le MJ** — Depuis le tableau, choisissez Traiter le bilan ou Ignorer après un changement d’heure externe. Les avances confirmées dans Polaris conservent leurs alertes. Le bilan en attente est limité à la session en cours. Les alertes du chat omettent les intitulés personnalisés. Un client joueur peut recevoir les textes des chuchotements et des notes secrètes même si son interface les masque.",
+      "**Migration** — Sauvegardez le monde et déconnectez les joueurs. Si le tableau le propose, utilisez Reprendre le registre puis rechargez les sessions. La reprise vérifie la copie dans le compendium réservé aux MJ avant de retirer les listes de l’ancien journal. Aucune réimportation des notes. Les données déjà reçues par les joueurs ne peuvent pas être rappelées.",
+      "**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Polaris-Voyages-Bubu reste facultatif."
+    ]
+  },
+  {
     "version": "3.4.0",
     "date": "28 décembre 2026",
     "paragraphs": [
