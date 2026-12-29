@@ -48,6 +48,14 @@ function nextDate(n,a,now){
   }
   return {status:"Aucune occurrence trouvée sur la période examinée · vérifier dans Calendaria"};
 }
+// Une liste vide signifie que le MJ a retiré tous les liens dans Calendaria.
+function currentLinks(data,mark){
+  const subjects=[...new Set((Array.isArray(data.subjects)?data.subjects:[mark.subject,mark.port])
+    .filter(id=>typeof id==="string"&&id))];
+  const unique=ids=>ids.length===1?ids[0]:"";
+  return {subjects,subject:unique(subjects.filter(id=>!id.startsWith("Scene."))),
+    port:unique(subjects.filter(id=>id.startsWith("Scene.")))};
+}
 export function upcoming(a=api(),after=null){
   if(!active()||!game.user.isGM)return [];
   const d=a.getCurrentDateTime(),now=after??a.dateToTimestamp(d);
@@ -58,7 +66,7 @@ export function upcoming(a=api(),after=null){
     try{occurrence=nextDate(n,a,now);}
     catch{occurrence={status:"Récurrence indisponible · vérifier dans Calendaria"};}
     const {target,status}=occurrence,at=target?a.dateToTimestamp(target):null;
-    return [{title:n.name,id:n.id,subject:mark.subject,port:mark.port,target,status,at,delta:target?at-now:null,
+    return [{title:n.name,id:n.id,...currentLinks(n.flagData,mark),target,status,at,delta:target?at-now:null,
       age:mark.birth?age(mark.birth,d):null,annual:mark.annual,kind:mark.kind}];
   }).sort((x,y)=>(x.at??Infinity)-(y.at??Infinity));
 }
@@ -100,10 +108,11 @@ export function agenda({panel,run}){
       "Aucune modification de la fiche. Notes secrètes.";
   }
   function draw(){
-    const items=upcoming().filter(e=>!$(".filter").checked||[e.subject,e.port].includes($(".subject").value)),list=$(".pc-scroll");
+    const items=upcoming().filter(e=>!$(".filter").checked||($(".subject").value?e.subjects.includes($(".subject").value):!e.subjects.length)),list=$(".pc-scroll");
     items.sort((x,y)=>!x.target||!y.target?Number(!x.target)-Number(!y.target):Number(x.delta<0)-Number(y.delta<0)||(x.delta<0?y.at-x.at:x.at-y.at));
     list.innerHTML=items.map((e,i)=>`<div class="pc-line ${e.delta<0?"pc-past":e.delta<3600?"pc-soon":""}"><span class="pc-grow"><small>${e.status??[fmt(e.target),time(e.target),remaining(e.delta)].join(" · ")}</small>
-      <strong>${esc(e.title)}</strong>${e.age==null?"":"Âge actuel · "+e.age+" ans"} </span>${btn("open"+i,"Note")}</div>`).join("")||"Aucune échéance enregistrée par le module.";
+      <strong>${esc(e.title)}</strong>
+      ${e.subjects.length?"<small>"+e.subjects.map(id=>esc(docs.find(d=>d[0]===id)?.[1]??"Autre lien · "+id)).join(" / ")+"</small>":""}${e.age==null?"":"Âge actuel · "+e.age+" ans"} </span>${btn("open"+i,"Note")}</div>`).join("")||"Aucune échéance enregistrée par le module.";
     items.forEach((e,i)=>{list.querySelector(`[data-pc="open${i}"]`).onclick=()=>run(()=>consult().openNote(e.id).then(()=>"Note ouverte."));});
   }
   $(".filter").onchange=draw;
@@ -133,14 +142,33 @@ export function agenda({panel,run}){
     if(!name)throw Error("Indiquez un intitulé ou liez une fiche.");
     const title=kind()+" · "+name;
     if(!annual()&&a.dateToTimestamp(start)<a.dateToTimestamp(now))throw Error("Choisissez une échéance à venir.");
-    if(upcoming().some(e=>e.title===title&&e.at===a.dateToTimestamp(start)&&e.subject===subjectId))throw Error("Échéance déjà enregistrée.");
+    const subjects=[...new Set([subjectId,port?.[0]].filter(Boolean))];
+    const similar=()=>inventory(a).find(({n,native})=>{
+      const data=n.flagData;
+      return !native&&n.name===title&&data?.startDate&&a.dateToTimestamp(data.startDate)===a.dateToTimestamp(start);
+    });
+    const inspectExisting=async row=>{
+      if(!row.page?.getFlag?.(MODULE,"plan")&&a.openNote)await a.openNote(row.n.id);
+      return "Note déjà présente à cette heure. Vérifiez ses liens dans Calendaria avant tout nouvel ajout.";
+    };
+    const prior=similar();
+    if(prior)return inspectExisting(prior);
     if(!await confirm("Ajouter une note secrète",title+" · "+fmt(start)+" à "+time(start)+(annual()?" · chaque année":"")))return "Annulé.";
+    if(check()!==a)throw Error("Calendrier modifié. Recommencez.");
+    const concurrent=similar();
+    if(concurrent)return inspectExisting(concurrent);
     const rule=annual()?config({annual:{month:d.month,day:d.day},title},start.year).conditionTree:null;
     const page=await check().createNote({name:title,content:`<p>${esc(title)}</p>`+(annual()?"<p>Origine · "+fmt(d)+"</p>":""),startDate:start,
-      subjects:[...new Set([subjectId,port?.[0]].filter(Boolean))],conditionTree:rule,allDay:false,openSheet:false,visibility:"secret",
+      subjects,conditionTree:rule,allDay:false,openSheet:false,visibility:"secret",
       reminderType:$(".remind").checked?"toast":"none",reminderTargets:"gm",icon:"fas fa-clock",color:"#2698a8"});
     if(!page)throw Error("Échéance non créée.");
-    await page.setFlag(MODULE,"plan",{subject:subjectId,port:port?.[0]??"",kind:kind(),annual:annual(),birth:kind()==="Anniversaire"?d:null});
+    try{
+      await page.setFlag(MODULE,"plan",{subject:subjectId,port:port?.[0]??"",kind:kind(),annual:annual(),birth:kind()==="Anniversaire"?d:null});
+      if(!page.getFlag?.(MODULE,"plan"))throw Error("Lien absent");
+    }catch{
+      try{await a.openNote?.(page.id);}catch{}
+      return "Note créée dans Calendaria, association Polaris non confirmée. Vérifiez la note avant de réessayer.";
+    }
     draw();return "Note créée. Les modifications se font dans Calendaria.";
   });
   const cycles=bindCycles({panel,run,read,valid,subject});

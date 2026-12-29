@@ -1,4 +1,4 @@
-# Polaris-Calendaria-Bubu 3.6.0
+# Polaris-Calendaria-Bubu 3.6.1
 
 <!-- Github-Stats-Bubu · Conserver ce bloc lors des mises à jour. Avant toute suppression de publication, suivre https://github.com/lbuisson/Github-Stats-Bubu/blob/main/MAINTENANCE.md -->
 [![Téléchargements ZIP cumulés](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-total.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Téléchargements ZIP de la version actuelle](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-version.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Nouveaux téléchargements ZIP sur 30 jours](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-30j.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules)
@@ -10,7 +10,7 @@
 
 [💗 Soutenir mon travail sur GitHub Sponsors](https://github.com/sponsors/lbuisson?utm_source=chatgpt.com)
 
-[Manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json) · [ZIP officiel 3.6.0](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v3.6.0/polaris-calendaria-3.6.0.zip) · [Notes de version](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.6.0)
+[Manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json) · [ZIP officiel 3.6.1](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v3.6.1/polaris-calendaria-3.6.1.zip) · [Notes de version](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.6.1)
 
 [Présentation rapide](#présentation-rapide) · [Installation et mise à jour](#installation-et-mise-à-jour) · [Manuel utilisateur](#manuel-utilisateur) · [Journal des modifications](#journal-des-modifications) · [Crédits](#crédits)
 
@@ -18,7 +18,7 @@
 
 **Que se passe-t-il aujourd’hui dans la zone de votre équipage ?** Le tableau du MJ rapproche la date de Calendaria des événements de Polaris, des fêtes locales et des nouvelles déjà connues à cette escale. Les 393 entrées se consultent sans créer de notes dans le monde.
 
-En **3.6.0**, [comparez les fêtes avec celles de Calendaria](#chronologie-et-imports) avant de créer des notes. Retrouvez vos [permis et concessions](#permis-et-concessions) après un changement de nom ou d’escale de l’équipage. Calendaria garde la main sur l’horloge et l’édition des notes.
+En **3.6.1**, les [échéances](#programmer-un-rappel-de-mission) suivent les liens modifiés dans Calendaria. Avant une [avance du temps](#vérifier-une-avance-du-temps), le MJ peut relire les changements survenus pendant la confirmation.
 
 | Vous êtes… | Par où commencer ? |
 | --- | --- |
@@ -98,7 +98,7 @@ Les notes sont secrètes par défaut dans l’interface. Lisez la [limite de con
 1. Notez la version actuelle et prévenez les joueurs avant de fermer le monde. Depuis la roue dentée, revenez à **Accueil de Foundry VTT** avec les droits d’administration.
 2. Dans **Mondes**, faites un clic droit sur le monde concerné → **Créer une sauvegarde**. Confirmez et attendez la fin de la sauvegarde. Répétez pour les autres mondes concernés.
 3. Ouvrez **Modules**, recherchez **Polaris-Calendaria-Bubu** et cliquez sur les **flèches circulaires** de sa fiche. L’infobulle indique **Effectuer la mise à jour si elle est disponible**. Cette commande cible uniquement le module sélectionné.
-4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette version, la fiche doit indiquer **3.6.0**. Le manifeste stable reste identique.
+4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette version, la fiche doit indiquer **3.6.1**. Le manifeste stable reste identique.
 5. Relancez le monde en MJ. Vérifiez les trois modules dans **Gestion des modules**. Dans **Paramètres de la partie → Polaris-Calendaria-Bubu → Mise à jour**, vérifiez la version, le calendrier actif et la date. Contrôlez une note ou une échéance déjà connue dans Calendaria.
 
 [![Guide de mise à jour avec les trois modules actifs et le calendrier Polaris sélectionné.](docs/360-guide.jpg)](docs/360-guide.jpg)
@@ -204,6 +204,10 @@ Gardez la date de votre campagne pour suivre ces étapes.
 
 </details>
 
+**Retrouver une note après modification.** Choisissez un personnage, un navire ou un pont dans **Sujet**, puis cochez **Échéances du sujet**. Si la note a plusieurs liens, chacun permet de la retrouver. Pour les retirer, modifiez la note dans Calendaria. Son intitulé reste à votre main, même s’il contient un ancien nom. **Sans lien** filtre les notes sans sujet.
+
+Si l’association à Polaris échoue après création, vérifiez la note ouverte dans Calendaria. Une nouvelle tentative avec le même titre et la même date ouvre la note existante pour contrôle.
+
 ### Suivre un rendez-vous récurrent
 
 Dans **Échéances**, ouvrez **Note** et modifiez la récurrence dans Calendaria. Après enregistrement, contrôlez la prochaine date dans **Séance**, puis utilisez **+1 j** pour prévisualiser les rappels. Cliquez sur **Annuler** pour laisser le temps inchangé.
@@ -211,6 +215,10 @@ Dans **Échéances**, ouvrez **Note** et modifiez la récurrence dans Calendaria
 Exemple de campagne — Le 11 octobre à 15 h, une relève annuelle du 12 septembre modifiée pour revenir le 12 de chaque mois à 10 h doit apparaître le 12 octobre. Les règles, exclusions et limites définies dans Calendaria restent la référence. Une note sans heure est traitée au début du jour. Une série terminée reste consultable dans **Échéances**. Si la recherche sur un peu plus de huit ans est infructueuse ou indisponible, ouvrez la note pour vérifier sa règle.
 
 ### Vérifier une avance du temps
+
+Dans **Séance**, **Aujourd’hui et demain dans Calendaria** ouvre la Chronique sans déplacer l’horloge. Vérifiez les rendez-vous saisis directement dans Calendaria. L’aperçu Polaris se limite à ses propres rappels et au contexte de la région. Le système peut appliquer des effets liés au temps.
+
+Si une échéance pertinente change pendant la confirmation, un nouvel aperçu remplace le précédent. Relisez-le ou annulez. Si l’heure ou le MJ principal a changé, recommencez depuis le tableau.
 
 Dans la barre du haut, cliquez sur **+1 h** ou **+1 j**. Lisez la date d’arrivée, les changements de période de la zone et les échéances reconnues par Polaris pour l’ensemble du monde.
 
@@ -454,6 +462,16 @@ Le MJ indique les durées. Le module ne change ni stocks, ni santé, ni expérie
 [Documentation Foundry sur les modules](https://foundryvtt.com/article/modules/) · [Sauvegardes Foundry](https://foundryvtt.com/article/backups/) · [Signaler un problème](https://github.com/lbuisson/Polaris-Calendaria-Bubu/issues)
 
 ## Journal des modifications
+
+### 3.6.1 · 29 décembre 2026
+
+**Corrections** — Les filtres des échéances suivent les liens actuels de la note Calendaria, même après retrait d’un navire ou d’un pont. Une avance demande une nouvelle confirmation si les rappels de la période ont changé.
+
+**Pour le MJ** — Dans Séance, ouvrez Aujourd’hui et demain dans Calendaria pour consulter la Chronique. Si la création d’une note est interrompue après son enregistrement, vérifiez la note existante avant de réessayer.
+
+**Migration** — Aucune réimportation. Conservez les notes et le registre. Les anciens liens restent disponibles si Calendaria ne fournit aucune liste de sujets.
+
+**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Contrôles sur les moteurs 1.4.13 et 1.5.0.
 
 ### 3.6.0 · 29 décembre 2026
 

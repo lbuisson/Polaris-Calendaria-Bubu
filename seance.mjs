@@ -1,3 +1,4 @@
+import {loadLedger} from "./coffre.mjs";
 import {playAdvance,pendingReview} from "./temps.mjs";
 import {active,api,btn,esc,fmt,key,contextMonth,matchesArea,restrictedFeast,check,confirm,options} from "./core.mjs";
 import {time,remaining,upcoming} from "./agenda.mjs";
@@ -16,20 +17,23 @@ function local(events,d,zone){
 function changes(events,zone,t,delta,a){
   const before=a.timestampToDate(t),after=a.timestampToDate(t+delta);
   const old=local(events,before,zone),next=local(events,after,zone);
+  const plans=upcoming(a,t+1).filter(x=>x.target?x.at>t&&x.at<=t+delta:x.status!=="Série terminée");
+  const proof=plans.map(x=>[x.id,x.at,x.subjects,x.title,x.status]);
   const lines=[
     ...old.filter(x=>!next.includes(x)).map(e=>"Fin de période · "+e.title),
     ...next.filter(x=>!old.includes(x)).map(e=>"Début · "+e.title),
     ...regional(zone).filter(w=>w.day&&key(before)<key(w)&&key(w)<=key(after)).map(w=>"Dépêche à relire · "+w.text),
-    ...upcoming(a,t+1).filter(x=>x.target?x.at>t&&x.at<=t+delta:x.status!=="Série terminée")
+    ...plans
       .map(x=>(x.status??stamp(x.target))+" · "+x.title)
   ];
   for(const c of readLedger("cycles")){
     const hit=crossings(c,t,t+delta,a);
     const early=advanceWarning(c,t,t+delta,a);
+    if(hit||early)proof.push([c.id,c.groupId,c.anchor,c.name,hit,early]);
     if(early)lines.push("Préavis · "+milestone(c,early.n)+" · échéance "+stamp(early.when));
     if(hit)lines.push(`${stamp(hit.when)} · ${milestone(c,hit.n)}${hit.count>1?" · "+hit.count+" occurrences":""}`);
   }
-  return {after,lines};
+  return {after,lines,signature:JSON.stringify([lines,proof])};
 }
 let advancing=false;
 async function advance(events,zone,delta){
@@ -38,11 +42,21 @@ async function advance(events,zone,delta){
   try{
     if(pendingReview())throw Error("Traitez ou ignorez le bilan du tableau avant une nouvelle avance.");
     const a=check(),now=()=>game.time?.worldTime??a.dateToTimestamp(a.getCurrentDateTime()),t=now();
-    const {after,lines}=changes(events,zone,t,delta,a);
-    const message=[`Toute la table passera au ${stamp(after)}.`, `Événements · ${zone||"Toutes les zones"}. Rappels du monde entier.`,
-      ...(lines.length?lines:["Aucun changement daté ni rappel identifié."]),"Les nouvelles du mois restent à l’appréciation du MJ."].join("\n");
-    if(!await confirm("Avancer de "+delta/3600+" h ?",message))return "Avance annulée.";
-    if(check()!==a||now()!==t)throw Error("L’heure a changé. Vérifiez à nouveau les échéances.");
+    let preview=changes(events,zone,t,delta,a);
+    for(let retry=false;;retry=true){
+      const {after,lines}=preview;
+      const message=[retry?"Le bilan a changé. Relisez-le avant de confirmer.":"",
+        "Toute la table passera au "+stamp(after)+".","Événements · "+(zone||"Toutes les zones")+". Rappels Polaris du monde entier.",
+        ...(lines.length?lines:["Aucun rappel Polaris détecté sur cette période."]),
+        "Consultez les autres notes dans Calendaria. Le système peut appliquer des effets liés au temps.",
+        "Les nouvelles du mois restent à l’appréciation du MJ."].filter(Boolean).join("\n");
+      if(!await confirm("Avancer de "+delta/3600+" h ?",message))return "Avance annulée.";
+      await loadLedger(true);
+      if(check()!==a||now()!==t)throw Error("L’heure a changé. Vérifiez à nouveau les échéances.");
+      const fresh=changes(events,zone,t,delta,a);
+      if(fresh.signature===preview.signature)break;
+      preview=fresh;
+    }
     const result=await playAdvance(a,t,delta);
     if(result===t&&now()===t)throw Error("Temps inchangé. Vérifiez les permissions de Calendaria.");
     return "Avance transmise à Calendaria.";
@@ -74,7 +88,8 @@ function dashboard({panel,events,zone,place,open,run,rhythm=""}){
       ${e?`<p>${esc(e.summary)}</p><small>${esc(e.source)}${e.endDate?" · Jusqu’au "+fmt(e.endDate):""}</small>`:"<p>Consultez les repères du mois et les usages locaux dans l’Atlas.</p>"}
       ${current.slice(1).map(x=>`<details><summary>${esc(x.title)}</summary>${esc(x.summary)}<small>${esc(x.source)}</small></details>`).join("")}
       ${btn("facts","Consulter la chronologie","pc-main")}
-      ${typeof calendar.navigateToDate==="function"?btn("today","Voir ce jour dans Calendaria"):""}</article>
+      ${typeof calendar.navigateToDate==="function"?btn("today","Voir ce jour dans Calendaria"):""}
+      ${typeof calendar.showChronicle==="function"?btn("period","Aujourd’hui et demain dans Calendaria"):""}</article>
     <article class="pc-tile"><h3>Prochains rappels · MJ</h3>${more(pending,x=>`<p><b>${esc(x.title)}</b><small>${stamp(x.target)} · ${remaining(x.delta)}</small></p>`,"Aucun rappel à venir.")}
       ${watch&&!pending.slice(0,3).includes(watch)?`<small>Relève · ${esc(watch.title)} · ${stamp(watch.target)}</small>`:""}
       ${btn("plans","Gérer les échéances")}</article>
@@ -90,6 +105,16 @@ function dashboard({panel,events,zone,place,open,run,rhythm=""}){
       <select aria-label="Compte joueur">${options([["","Choisir un joueur"],...Array.from(game.users).filter(u=>!u.isGM).map(u=>[u.id,u.name])])}</select>
       <small>Reconstitution à partir des envois enregistrés${place?" pour ce groupe":""}. Le registre ne reflète pas les suppressions dans le chat.</small>
       <div class="pc-sent"></div></details>`;
+  const periodButton=panel.querySelector('[data-pc="period"]');
+  if(periodButton)periodButton.onclick=()=>run(async()=>{
+    if(!game.user.isGM||!active()||calendar!==api())return "Calendrier modifié.";
+    const start=calendar.getCurrentDateTime();
+    const civil=x=>({year:x.year,month:x.month-1,dayOfMonth:x.day-1});
+    await calendar.showChronicle({calendarId:calendar.getActiveCalendar().metadata.id,
+      startDate:civil(start),endDate:civil(calendar.timestampToDate(calendar.dateToTimestamp(start)+86400)),
+      subjectFilter:[],categoryFilter:[]});
+    return "Chronique ouverte. Heure de jeu inchangée.";
+  });
   const today=panel.querySelector('[data-pc="today"]');
   if(today)today.onclick=()=>run(async()=>{
     if(!game.user.isGM||!active()||calendar!==api()||typeof calendar.navigateToDate!=="function"||key(calendar.getCurrentDateTime())!==key(d))

@@ -1,6 +1,16 @@
 // Généré depuis le README par .github/journal.py --export.
 export const versions = [
   {
+    "version": "3.6.1",
+    "date": "29 décembre 2026",
+    "paragraphs": [
+      "**Corrections** — Les filtres des échéances suivent les liens actuels de la note Calendaria, même après retrait d’un navire ou d’un pont. Une avance demande une nouvelle confirmation si les rappels de la période ont changé.",
+      "**Pour le MJ** — Dans Séance, ouvrez Aujourd’hui et demain dans Calendaria pour consulter la Chronique. Si la création d’une note est interrompue après son enregistrement, vérifiez la note existante avant de réessayer.",
+      "**Migration** — Aucune réimportation. Conservez les notes et le registre. Les anciens liens restent disponibles si Calendaria ne fournit aucune liste de sujets.",
+      "**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Contrôles sur les moteurs 1.4.13 et 1.5.0."
+    ]
+  },
+  {
     "version": "3.6.0",
     "date": "29 décembre 2026",
     "paragraphs": [
