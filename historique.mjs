@@ -1,6 +1,16 @@
 // Généré depuis le README par .github/journal.py --export.
 export const versions = [
   {
+    "version": "3.7.1",
+    "date": "30 décembre 2026",
+    "paragraphs": [
+      "**Corrections** — Un retour partiel en arrière conserve les alertes toujours pertinentes. Un suivi modifié pendant la confirmation exige une nouvelle lecture. Après une interruption, le bilan distingue les quarts écoulés du préavis du quart suivant.",
+      "**Pour le MJ** — Dans Séance, vérifiez la période corrigée. Si vous lisez « Envoi à vérifier », contrôlez les alertes avant de clore. Aucun renvoi automatique.",
+      "**Migration** — Depuis la 3.7.0, gardez le registre et les notes, sans réimportation. Depuis la 3.6.1 ou une version antérieure, traitez les bilans encore en attente avant de quitter la partie.",
+      "**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Moteurs contrôlés en 1.4.13 et 1.5.0."
+    ]
+  },
+  {
     "version": "3.7.0",
     "date": "29 décembre 2026",
     "paragraphs": [

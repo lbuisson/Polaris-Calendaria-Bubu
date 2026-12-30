@@ -1,4 +1,4 @@
-# Polaris-Calendaria-Bubu 3.7.0
+# Polaris-Calendaria-Bubu 3.7.1
 
 <!-- Github-Stats-Bubu · Conserver ce bloc lors des mises à jour. Avant toute suppression de publication, suivre https://github.com/lbuisson/Github-Stats-Bubu/blob/main/MAINTENANCE.md -->
 [![Téléchargements ZIP cumulés](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-total.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Téléchargements ZIP de la version actuelle](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-version.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Nouveaux téléchargements ZIP sur 30 jours](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-30j.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules)
@@ -6,11 +6,11 @@
 [Statistiques et historique des téléchargements](https://github.com/lbuisson/Github-Stats-Bubu#readme) · Relevé quotidien des ZIP, mises à jour comprises.
 <!-- /Github-Stats-Bubu -->
 
-**Foundry VTT 14 · Calendaria 1.4.13 minimum · moteur contrôlé en 1.5.0 · Français · 29 décembre 2026**
+**Foundry VTT 14 · Calendaria 1.4.13 minimum · moteur contrôlé en 1.5.0 · Français · 30 décembre 2026**
 
 [💗 Soutenir mon travail sur GitHub Sponsors](https://github.com/sponsors/lbuisson?utm_source=chatgpt.com)
 
-[Manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json) · [ZIP officiel 3.7.0](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v3.7.0/polaris-calendaria-3.7.0.zip) · [Notes de version](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.7.0)
+[Manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json) · [ZIP officiel 3.7.1](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v3.7.1/polaris-calendaria-3.7.1.zip) · [Notes de version](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.7.1)
 
 [Présentation rapide](#présentation-rapide) · [Installation et mise à jour](#installation-et-mise-à-jour) · [Manuel utilisateur](#manuel-utilisateur) · [Journal des modifications](#journal-des-modifications) · [Crédits](#crédits)
 
@@ -18,7 +18,7 @@
 
 **Que se passe-t-il aujourd’hui dans la zone de votre équipage ?** Le tableau du MJ rapproche la date de Calendaria des événements de Polaris, des fêtes locales et des nouvelles déjà connues à cette escale. Les 393 entrées se consultent sans créer de notes dans le monde.
 
-En **3.7.0**, [vérifiez les événements avant une ellipse](#vérifier-une-avance-du-temps) et [reprenez le bilan avec un autre MJ](#reprendre-la-séance). Les notes de Calendaria et les suivis Polaris apparaissent par ordre chronologique.
+En **3.7.1**, [reprenez un bilan après une correction de l’heure](#reprendre-la-séance). Les préavis déjà franchis restent à traiter même si vous raccourcissez une ellipse.
 
 | Vous êtes… | Par où commencer ? |
 | --- | --- |
@@ -98,14 +98,14 @@ Les notes sont secrètes par défaut dans l’interface. Lisez la [limite de con
 1. Notez la version actuelle et prévenez les joueurs avant de fermer le monde. Depuis la roue dentée, revenez à **Accueil de Foundry VTT** avec les droits d’administration.
 2. Dans **Mondes**, faites un clic droit sur le monde concerné → **Créer une sauvegarde**. Confirmez et attendez la fin de la sauvegarde. Répétez pour les autres mondes concernés.
 3. Ouvrez **Modules**, recherchez **Polaris-Calendaria-Bubu** et cliquez sur les **flèches circulaires** de sa fiche. L’infobulle indique **Effectuer la mise à jour si elle est disponible**. Cette commande cible uniquement le module sélectionné.
-4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette version, la fiche doit indiquer **3.7.0**. Le manifeste stable reste identique.
+4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette version, la fiche doit indiquer **3.7.1**. Le manifeste stable reste identique.
 5. Relancez le monde en MJ. Vérifiez les trois modules dans **Gestion des modules**. Dans **Paramètres de la partie → Polaris-Calendaria-Bubu → Mise à jour**, vérifiez la version, le calendrier actif et la date. Contrôlez une note ou une échéance déjà connue dans Calendaria.
 
 [![Guide de mise à jour avec les trois modules actifs et le calendrier Polaris sélectionné.](docs/360-guide.jpg)](docs/360-guide.jpg)
 
 *Dans ce monde de démonstration, le guide reconnaît 3DS:ATLAS 1.8.1, Calendaria 1.5.0 et Polaris 3.6.0. Cliquez sur « Vérifier à nouveau » pour relire l’état du monde.*
 
-**Passage à la 3.7.0.** Avant de quitter la version précédente, traitez les éventuels bilans en attente. Ils dépendaient de la session du MJ. Les nouvelles alertes à vérifier seront conservées dans le registre.
+**Passage à la 3.7.1.** Depuis la 3.7.0, gardez le registre et les notes, sans réimportation. Depuis la 3.6.1 ou une version antérieure, traitez les bilans encore en attente avant de quitter la partie.
 
 #### Affichage du journal en jeu
 
@@ -453,7 +453,7 @@ Si le temps avance en dehors des commandes Polaris et franchit un préavis, un s
 | La date était une correction | Cliquez sur **Ignorer** puis confirmez. Cela ne remet pas l’horloge en arrière et ne révoque pas les effets du système. |
 | **Envoi à vérifier** | Contrôlez le chat et les suivis. Une interruption a pu se produire avant ou après l’envoi. Relayez manuellement les informations manquantes si nécessaire, puis cliquez sur **Vérification terminée**. Cette action clôt les alertes concernées sans les renvoyer. |
 
-Une nouvelle avance depuis Polaris attend votre décision. Une correction vers le passé écarte les bilans en attente qui dépassent la nouvelle heure. Les envois incertains restent à vérifier. Les alertes déjà traitées ne sont pas réactivées. Gardez un MJ connecté lorsque le temps avance. Un intervalle sans MJ actif ne peut pas être reconstitué automatiquement.
+Une nouvelle avance depuis Polaris attend votre décision. Un retour partiel conserve les alertes déjà franchies. Par exemple, après un préavis à 23 h, revenir à minuit le conserve. Revenir à 22 h 59 le rend à nouveau futur. Si un suivi change pendant la confirmation, relisez le bilan avant de confirmer. Les envois incertains restent à vérifier. Les alertes déjà traitées ne sont pas réactivées. Gardez un MJ connecté lorsque le temps avance. Un intervalle sans MJ actif ne peut pas être reconstitué automatiquement.
 
 La **veille automatique** est facultative. Lors d’une avance confirmée dans Polaris ou du traitement du bilan, les MJ reçoivent les nouvelles dont le jour de diffusion est explicite. Le contrôle des doublons consulte le registre MJ et les anciens messages encore présents. Une rumeur datée seulement au mois reste au choix du MJ. Le chat des joueurs n’affiche aucune diffusion automatique.
 
@@ -479,6 +479,16 @@ Le MJ indique les durées. Le module ne change ni stocks, ni santé, ni expérie
 [Documentation Foundry sur les modules](https://foundryvtt.com/article/modules/) · [Sauvegardes Foundry](https://foundryvtt.com/article/backups/) · [Signaler un problème](https://github.com/lbuisson/Polaris-Calendaria-Bubu/issues)
 
 ## Journal des modifications
+
+### 3.7.1 · 30 décembre 2026
+
+**Corrections** — Un retour partiel en arrière conserve les alertes toujours pertinentes. Un suivi modifié pendant la confirmation exige une nouvelle lecture. Après une interruption, le bilan distingue les quarts écoulés du préavis du quart suivant.
+
+**Pour le MJ** — Dans Séance, vérifiez la période corrigée. Si vous lisez « Envoi à vérifier », contrôlez les alertes avant de clore. Aucun renvoi automatique.
+
+**Migration** — Depuis la 3.7.0, gardez le registre et les notes, sans réimportation. Depuis la 3.6.1 ou une version antérieure, traitez les bilans encore en attente avant de quitter la partie.
+
+**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Moteurs contrôlés en 1.4.13 et 1.5.0.
 
 ### 3.7.0 · 29 décembre 2026
 

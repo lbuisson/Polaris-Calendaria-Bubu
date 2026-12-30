@@ -62,3 +62,51 @@ const settled=await Promise.allSettled([reviewTime(async()=>{sent++;}),otherSess
 assert.equal(sent,2);assert(!pendingReview());assert(settled.some(x=>x.status==="fulfilled"));
 assert.deepEqual(docs[0].getFlag(MODULE,"reviews"),[]);
 console.log("OK · ordre, doublons, notes natives, reprise MJ, interruption, correction et absence de renvoi");
+
+// Une correction partielle conserve tous les éléments déjà franchis.
+const hour=3600;
+const reset=async rows=>{
+  await record("reviews",()=>[]);await record("cycles",()=>rows);
+  game.time.worldTime=t+day;
+};
+for(const [offset,expected] of [[5*hour-60,false],[5*hour,true],[6*hour,true]]){
+  await reset([cycle]);
+  await consider(t+day,day,noWires);
+  await rewind(t+offset);
+  assert.equal(pendingReview(),expected);
+  if(expected)assert.equal(currentReview().end,t+offset);
+  await consider(t+day,day-offset,noWires);
+  assert.equal(readLedger("reviews").length,1);
+}
+await reset([]);
+const start=ts({year:567,month:9,day:11}),mid=ts({year:567,month:10,day:1}),end=ts({year:568,month:1,day:4});
+await consider(mid,mid-start,()=>["fil10"]);
+await consider(end,end-mid,()=>["fil25"]);
+await rewind(mid);
+assert.deepEqual(currentReview().wires,["fil10"]);
+await rewind(start+60);assert(!pendingReview());
+
+await reset([cycle]);await consider(t+day,day,noWires);
+const dialog=foundry.applications.api.DialogV2;
+dialog.confirm=async()=>{await record("cycles",all=>all.map(c=>({...c,name:"Autre suivi"})));return true;};
+await assert.rejects(reviewTime(assert.fail),/changé/);
+assert.equal(currentReview().state,"pending");
+dialog.confirm=async()=>true;
+await discardReview();assert.equal(readLedger("cycles")[0].warned,-1);
+
+const quart={...cycle,model:"quart",anchor:{...initial,day:23,hour:1},offset:0,lead:2*hour};
+for(const changed of [false,true]){
+  await reset([quart]);await consider(t+day,day,noWires);
+  await assert.rejects(reviewTime(async()=>{throw Error("Interruption");}),/Interruption/);
+  assert.deepEqual(currentReview().cycles.map(h=>[h.n,h.warning]),[[2,false],[3,true]]);
+  if(changed)await record("cycles",()=>[{...quart,lead:hour}]);
+  await discardReview();
+  assert.equal(readLedger("cycles")[0].last,2);
+  assert.equal(readLedger("cycles")[0].warned,changed?-1:3);
+  await rewind(t+21*hour);await consider(t+day,3*hour,noWires);
+  assert.equal(pendingReview(),changed);
+}
+await reset([cycle]);
+await record("reviews",()=>[{calendar:CALENDAR,state:"verify",start:t,end:t+day,wires:[],cycles:[{id:cycle.id,n:0,warning:true,at:t+day+5*hour}]}]);
+await discardReview();assert.equal(readLedger("cycles")[0].warned,0);
+console.log("OK · correction partielle, fusion, modification avant envoi, quarts, report et reprise 3.7.0");
