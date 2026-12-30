@@ -65,9 +65,13 @@ async function display(){
   const pending=()=>eligible()&&(!seen()||newer(version,seen()));
   if(!pending())return;
   const instances=foundry.applications.instances;
-  // Une ancienne version peut avoir ouvert son journal sans utiliser la file.
-  for(const other of instances?.values()??[]){
-    if(other.rendered&&other.id!==appId&&/Polaris.*Journal des modifications/i.test(other.title))
+  // Station peut démarrer son journal de secours pendant la fermeture des
+  // Dés. Son titre ne contient pas « Polaris ». Attendre la fermeture réelle,
+  // y compris pendant une transition où Foundry indique rendered=false.
+  for(const other of [...(instances?.values()??[])]){
+    const journal=other.id==="polaris-station-journal" ||
+      other.id==="polaris-premier-quart-journal" || /Polaris.*Journal des modifications/i.test(other.title);
+    if(other.id!==appId && journal && (other.rendered || other.element?.isConnected))
       await closed(other);
   }
   if(!pending())return;

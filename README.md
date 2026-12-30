@@ -500,7 +500,7 @@ Le MJ indique les durées. Le module ne change ni stocks, ni santé, ni expérie
 
 ### 3.8.1 · 30 décembre 2026
 
-**Corrections** — Les fenêtres de nouveautés du calendrier et du Septième Bol pouvaient rester bloquées lorsque les Dés étaient actifs avec Station ou le Septième Bol. La relecture du journal du scénario est à nouveau possible.
+**Corrections** — Les fenêtres de nouveautés du calendrier et du Septième Bol pouvaient rester bloquées lorsque les Dés étaient actifs avec Station ou le Septième Bol. Le calendrier attend aussi la fermeture du journal de secours de Station. La relecture du journal du scénario est à nouveau possible.
 
 **Pour le MJ** — À l’ouverture du monde, fermez chaque journal pour lire le suivant. Les nouveautés encore en attente s’affichent sans réinitialiser les versions déjà lues. Vous pouvez les relire dans les paramètres de chaque module.
 

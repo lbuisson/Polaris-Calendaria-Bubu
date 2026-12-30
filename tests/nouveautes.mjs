@@ -137,6 +137,24 @@ for(const companion of ["polaris-premier-quart","polaris-station"]){
   }
   game.modules.delete(companion);
 }
+// Station 1.2.4 peut prendre la main entre le début et la fin de la
+// fermeture des Dés. Son titre est indépendant du nom de la gamme.
+game.modules.set("polaris-station",{active:true});
+for(const rendered of [true,false]){
+  const station=Object.assign(new EventTarget(),{id:"polaris-station-journal",
+    title:"Station abyssale · Journal des modifications",rendered,element:{isConnected:true}});
+  foundry.applications.instances.set(station.id,station);
+  const count=windows.length;
+  values.set("mj2.journalVu","3.8.0");
+  showNews();
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(windows.length,count,"Station doit rester seule pendant la transition");
+  foundry.applications.instances.delete(station.id);
+  station.dispatchEvent(new Event("close"));
+  await globalThis[shared];
+  assert.equal(windows.length,count+1);
+}
+game.modules.delete("polaris-station");
 game.modules.delete("Polaris-Dices-Bubu");
 assert.equal(warnings.length,1);
 console.log("OK · Dés avec le Bol ou Station, 12 ordres de démarrage");
