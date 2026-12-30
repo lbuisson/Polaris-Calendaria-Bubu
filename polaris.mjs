@@ -1,3 +1,4 @@
+import {registerConsultation} from "./jour.mjs";
 import {currentReview,reviewLabel,reviewTime,discardReview} from "./temps.mjs";
 import {legacy,loadLedger,migrateLedger,watchLedger} from "./coffre.mjs";
 import {primary} from "./core.mjs";
@@ -23,7 +24,7 @@ async function installCalendar() {
   return "Dans Paramètres Calendaria → Accueil → Calendrier Actif, choisissez Polaris — Alliance Azure, puis cliquez sur Recharger Maintenant.";
 }
 
-function timeline({panel,events,run,status,zone}){
+function timeline({panel,events,run,status,zone,getPlace}){
   const kinds=[["history","Histoire"],["day","Dates précises"],["range","Périodes datées"],["annual","Fêtes annuelles"],["other","Autres repères"],["optional","Scénario et campagne"],["all","Tout consulter"]];
   const nations=[...new Set(events.filter(e=>e.annual).map(e=>e.nation))];
   panel.innerHTML=`<div class="pc-row">
@@ -99,10 +100,10 @@ function timeline({panel,events,run,status,zone}){
   });
   const catalog=panel.ownerDocument.createElement("section");
   catalog.append(...panel.childNodes);
-  panel.innerHTML=`<div class="pc-row pc-switch">${btn("catalog","Catalogue et imports")}${btn("frise","Frise et dossiers")}</div>`;
+  panel.innerHTML=`<div class="pc-row pc-switch">${btn("catalog","Catalogue et imports")}${btn("frise","Frise et dossiers")}${btn("consultDate","Consulter une date","pc-main")}</div>`;
   const frise=panel.ownerDocument.createElement("section");
   panel.append(catalog,frise);
-  const drawFrise=mountFrise(frise,events,active()?api().getCurrentDateTime():null);
+  const drawFrise=mountFrise(frise,events,active()?api().getCurrentDateTime():null,getPlace);
   const switchTo=on=>{
     catalog.hidden=on;frise.hidden=!on;
     for(const id of ["catalog","frise"])$(`[data-pc="${id}"]`).setAttribute("aria-pressed",String(on===(id==="frise")));
@@ -110,6 +111,12 @@ function timeline({panel,events,run,status,zone}){
   };
   $('[data-pc="catalog"]').onclick=()=>switchTo(false);
   $('[data-pc="frise"]').onclick=()=>switchTo(true);
+  filterZone.consult=d=>{
+    switchTo(true);
+    drawFrise.consult(d??(active()?api().getCurrentDateTime():{year:567,month:1,day:1}));
+  };
+  filterZone.refreshDay=()=>{if(!frise.hidden)drawFrise();};
+  $('[data-pc="consultDate"]').onclick=()=>filterZone.consult();
   switchTo(false);
   function filterZone(area){
     drawFrise(area);
@@ -150,7 +157,7 @@ class Timeline extends ApplicationV2 {
   _onClose(opts){
     if(opened===this)opened=null;
     this.board=null;
-    this.home=null;this.refresh=null;
+    this.home=null;this.refresh=null;this.consult=null;
     return super._onClose(opts);
   }
   async _onRender(context,opts){
@@ -224,12 +231,13 @@ class Timeline extends ApplicationV2 {
         entry={panel};
         const setting=k=>game.settings.get(MODULE,k);
         const rhythm=i===0&&active()?ambience(api().getCurrentDateTime(),setting("profile"),setting("day"),setting("night")):"";
-        const refresh=tabs[i][1]({panel,events,run,status,zone,place,drafts,rhythm,
+        const refresh=tabs[i][1]({panel,events,run,status,zone,place,drafts,rhythm,getPlace:()=>place,
           changed:(name,area)=>{setPlace(name,area);cache.set(i,entry);},
           open:(to,id)=>run(()=>open(to,id))});
         entry.refresh=refresh;
         cache.set(i,entry);
       }else if(i!==1)entry.refresh?.();
+      else entry.refresh?.refreshDay?.();
       if(host.firstChild!==entry.panel){
         const old=host.firstChild;
         if(i===0&&old?.querySelector(".pc-received")&&sameDay&&old.dataset.area===zone&&old.dataset.place===place){
@@ -302,9 +310,15 @@ class Timeline extends ApplicationV2 {
           }
           const day=header();
           if(day!==last||index===0||changedPlace&&[2,4,5].includes(index))open(index);
+          else if(index===1&&!timeOnly)cache.get(1)?.refresh?.refreshDay?.();
           else if(index===3)cache.get(3)?.refresh?.();
         }catch(e){status.textContent=e.message;}
       };
+      this.consult=d=>run(()=>{
+        open(1);
+        cache.get(1).refresh.consult(d);
+        return "Consultation privée · L’heure de la partie reste inchangée.";
+      });
       this.home=()=>run(()=>open(0));
       opened=this;
       return open(active()?0:1);
@@ -337,3 +351,15 @@ Hooks.once("ready",showNews);
 watchLedger(refreshBoard);
 hooks(refreshBoard);
 export { installCalendar,addNotes,selectEvents };
+
+
+// Le bouton officiel fournit un clic, sans date sélectionnée garantie.
+const registerDay=()=>registerConsultation(async date=>{
+  const board=opened??new Timeline();
+  if(!opened)await board.render({force:true});
+  if(!board.consult||busy)throw Error("Tableau occupé. Relancez la consultation dans Chronologie.");
+  await board.maximize?.();board.bringToFront?.();
+  await board.consult(date);
+});
+Hooks.once("ready",registerDay);
+Hooks.once("calendaria.ready",registerDay);

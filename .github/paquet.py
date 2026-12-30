@@ -11,7 +11,7 @@ readme=(root/"README.md").read_text(encoding="utf-8")
 entry=journal.notes(readme,m)
 journal.check((root/"historique.mjs").read_text(encoding="utf-8")==journal.embedded(readme,m),
               "Régénérer historique.mjs avec python3 -B .github/journal.py --export")
-files=sorted([*root.glob("*.mjs"),*root.glob("*.md"),*(f for f in root.glob("docs/*.jpg") if f"docs/{f.name}" in readme),manifest,root/"chronologie.json",
+files=sorted([*root.glob("*.mjs"),*root.glob("*.md"),*(f for f in root.glob("docs/*") if f.suffix in {".jpg",".svg"} if f"docs/{f.name}" in readme),manifest,root/"chronologie.json",
              root/"polaris.css",root/"calendars/polaris.json"],key=lambda f:f.name)
 dest=target/(m["download"].split("/")[-1] if "download" in m else f"polaris-calendaria-{m['version']}.zip")
 with zipfile.ZipFile(dest,"w") as archive:

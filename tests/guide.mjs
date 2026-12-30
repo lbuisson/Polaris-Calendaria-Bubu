@@ -67,8 +67,8 @@ for(const phrase of ["Échéances → Carnet de bord","Créer une sauvegarde","2
   assert(update(".pc-steps").textContent.includes(phrase)&&md.includes(phrase));
 }
 assert.match(update(".pc-steps").textContent,/observations restent lisibles/);
-await press("setup");assert.equal($(".pc-steps ol").children.length,7);
-for(const label of ["Voir ce jour dans Calendaria","Polaris · Ouvrir le tableau de bord"]){
+await press("setup");assert.equal($(".pc-steps ol").children.length,8);
+for(const label of ["Consulter une date","Chronique du jour","Voir ce jour dans Calendaria","Polaris · Ouvrir le tableau de bord"]){
   assert($(".pc-steps").textContent.includes(label)&&md.includes(label));
 }
 assert.equal(opened.length,2);

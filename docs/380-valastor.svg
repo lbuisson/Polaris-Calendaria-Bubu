@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1032" height="245" viewBox="0 0 1032 245" role="img" aria-labelledby="titre info">
+<title id="titre">Valastor en 567</title>
+<desc id="info">Le 30 juin, Valastor remplace Vira Our. Ce changement est annoncé en octobre dans l’Hégémonie et en novembre dans la Ligue Rouge. Les jours de diffusion sont inconnus.</desc>
+<rect width="1032" height="245" rx="14" fill="#091d2d"/>
+<g font-family="Verdana, sans-serif" fill="#eaf7fa">
+<text x="34" y="40" font-weight="bold" font-size="21">Valastor · 567</text>
+<text x="998" y="39" text-anchor="end" fill="#b0ced8" font-size="15">Chronologie  /  Faits et diffusions</text>
+<path d="M47 102H983" stroke="#487889" stroke-width="2"/>
+<g fill="#81ead8"><circle cx="47" cy="102" r="7"/><text x="34" y="82" font-size="15">FAIT DATÉ</text></g>
+<g fill="#ffca88" font-size="15"><circle cx="404" cy="102" r="7"/><circle cx="725" cy="102" r="7"/><text x="391" y="82">DIFFUSION</text><text x="712" y="82">DIFFUSION</text></g>
+<g font-size="22" font-weight="bold"><text x="34" y="144">30 juin</text><text x="391" y="144">Octobre</text><text x="712" y="144">Novembre</text></g>
+<g font-size="17"><text x="34" y="178">Valastor remplace Vira Our</text><text x="391" y="178">Hégémonie</text><text x="712" y="178">Ligue Rouge</text></g>
+<g font-size="15" fill="#b0ced8"><text x="34" y="210">Univers · PDF 17 et 88</text><text x="391" y="210">Jour inconnu</text><text x="712" y="210">Jour inconnu</text></g></g></svg>

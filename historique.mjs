@@ -1,6 +1,16 @@
 // Généré depuis le README par .github/journal.py --export.
 export const versions = [
   {
+    "version": "3.8.0",
+    "date": "30 décembre 2026",
+    "paragraphs": [
+      "**Nouveautés** — Jour joué et jour consulté restent distincts. La frise distingue les faits des diffusions régionales et signale les nouvelles connues seulement au mois. Les envois consignés sont consultables par groupe. La Chronique de Calendaria peut cibler un personnage, un véhicule ou un pont de station disponible.",
+      "**Pour le MJ** — Ouvrez Chronologie → Consulter une date ou utilisez l’ancre Polaris dans le grand calendrier. Choisissez la date, la zone et le contenu. « Revenir au jour joué » replace la consultation sur la date actuelle. La consultation ne transmet rien aux joueurs.",
+      "**Migration** — Gardez le calendrier, le registre, les suivis et les notes. Aucun réimport et aucune dépendance supplémentaire. Depuis une version antérieure à 3.7.0, terminez les bilans en attente avant mise à jour.",
+      "**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Moteurs contrôlés en 1.4.13 et 1.5.0."
+    ]
+  },
+  {
     "version": "3.7.2",
     "date": "30 décembre 2026",
     "paragraphs": [

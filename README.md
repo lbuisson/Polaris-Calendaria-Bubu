@@ -1,4 +1,4 @@
-# Polaris-Calendaria-Bubu 3.7.2
+# Polaris-Calendaria-Bubu 3.8.0
 
 <!-- Github-Stats-Bubu · Conserver ce bloc lors des mises à jour. Avant toute suppression de publication, suivre https://github.com/lbuisson/Github-Stats-Bubu/blob/main/MAINTENANCE.md -->
 [![Téléchargements ZIP cumulés](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-total.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Téléchargements ZIP de la version actuelle](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-version.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Nouveaux téléchargements ZIP sur 30 jours](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-30j.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules)
@@ -10,7 +10,7 @@
 
 [💗 Soutenir mon travail sur GitHub Sponsors](https://github.com/sponsors/lbuisson?utm_source=chatgpt.com)
 
-[Manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json) · [ZIP officiel 3.7.2](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v3.7.2/polaris-calendaria-3.7.2.zip) · [Notes de version](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.7.2)
+[Manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json) · [ZIP officiel 3.8.0](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v3.8.0/polaris-calendaria-3.8.0.zip) · [Notes de version](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.8.0)
 
 [Présentation rapide](#présentation-rapide) · [Installation et mise à jour](#installation-et-mise-à-jour) · [Manuel utilisateur](#manuel-utilisateur) · [Journal des modifications](#journal-des-modifications) · [Crédits](#crédits)
 
@@ -18,7 +18,7 @@
 
 **Que se passe-t-il aujourd’hui dans la zone de votre équipage ?** Le tableau du MJ rapproche la date de Calendaria des événements de Polaris, des fêtes locales et des nouvelles déjà connues à cette escale. Les 393 entrées se consultent sans créer de notes dans le monde.
 
-En **3.7.2**, ouvrez **Séance → Alertes MJ** pour retrouver les suivis franchis et les dépêches surveillées. Les alertes automatiques restent dans le registre du monde réservé aux MJ.
+En **3.8.0**, [consultez Polaris à une autre date](#consulter-polaris-à-une-date) depuis le grand calendrier ou la Chronologie. Comparez les faits, la circulation des dépêches et vos envois sans déplacer l’heure de la partie.
 
 | Vous êtes… | Par où commencer ? |
 | --- | --- |
@@ -98,14 +98,14 @@ Les notes sont secrètes par défaut dans l’interface. Lisez la [limite de con
 1. Notez la version actuelle et prévenez les joueurs avant de fermer le monde. Depuis la roue dentée, revenez à **Accueil de Foundry VTT** avec les droits d’administration.
 2. Dans **Mondes**, faites un clic droit sur le monde concerné → **Créer une sauvegarde**. Confirmez et attendez la fin de la sauvegarde. Répétez pour les autres mondes concernés.
 3. Ouvrez **Modules**, recherchez **Polaris-Calendaria-Bubu** et cliquez sur les **flèches circulaires** de sa fiche. L’infobulle indique **Effectuer la mise à jour si elle est disponible**. Cette commande cible uniquement le module sélectionné.
-4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette version, la fiche doit indiquer **3.7.2**. Le manifeste stable reste identique.
+4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette version, la fiche doit indiquer **3.8.0**. Le manifeste stable reste identique.
 5. Relancez le monde en MJ. Vérifiez les trois modules dans **Gestion des modules**. Dans **Paramètres de la partie → Polaris-Calendaria-Bubu → Mise à jour**, vérifiez la version, le calendrier actif et la date. Contrôlez une note ou une échéance déjà connue dans Calendaria.
 
 [![Guide de mise à jour avec les trois modules actifs et le calendrier Polaris sélectionné.](docs/360-guide.jpg)](docs/360-guide.jpg)
 
 *Dans ce monde de démonstration, le guide reconnaît 3DS:ATLAS 1.8.1, Calendaria 1.5.0 et Polaris 3.6.0. Cliquez sur « Vérifier à nouveau » pour relire l’état du monde.*
 
-**Passage à la 3.7.2.** Gardez le registre et les notes. Aucun réimport. Les anciens messages restent dans le chat. Avant de quitter une version antérieure à 3.7.0, terminez les bilans en attente.
+**Passage à la 3.8.0.** Gardez le calendrier, le registre, les suivis et les notes. Aucun réimport et aucune dépendance supplémentaire. Depuis une version antérieure à 3.7.0, terminez les bilans en attente avant mise à jour.
 
 #### Affichage du journal en jeu
 
@@ -171,7 +171,7 @@ Pour une première séance, choisissez **Ligue Rouge** et [cherchez Horn](#prép
 | Onglet | Que faire pendant la partie ? |
 | --- | --- |
 | **Séance** | Consultez les faits du jour, les rappels et les dépêches. **Repères du mois** indique les trois prochains faits ou fêtes du mois dans la zone, puis les faits dont le jour est inconnu. |
-| **Chronologie** | La [frise](#frise-et-dossiers-de-renseignement) regroupe les renseignements privés. Dans le catalogue, recherchez un lieu ou un événement. Cliquez sur son titre pour lire la source. Les cases servent à [préparer un import](#premier-import-facultatif). |
+| **Chronologie** | [Consultez une date](#consulter-polaris-à-une-date) ou recherchez un sujet. La [frise](#frise-et-dossiers-de-renseignement) regroupe les renseignements privés. Dans le catalogue, recherchez un lieu ou un événement. Cliquez sur son titre pour lire la source. Les cases servent à [préparer un import](#premier-import-facultatif). |
 | **Dépêches** | Adaptez une nouvelle dans **Texte à transmettre** ou réunissez plusieurs nouvelles dans une [gazette](#groupes-et-gazette-locale). |
 | **Échéances** | [Inscrivez une arrivée](#voyages-et-carnet-de-bord) ou terminez une traversée existante. [Programmez une mission](#programmer-un-rappel-de-mission), un voyage, un quart, un soin ou un anniversaire. Pour un suivi régulier, utilisez les [modèles des ouvrages](#rappels-tirés-des-ouvrages). |
 | **Atlas** | Choisissez **En cours dans la partie**, **Fêtes et usages** ou **Navigation**. Sélectionnez vous-même la fiche à prévisualiser. |
@@ -289,14 +289,30 @@ Pour enregistrer l’arrivée, vérifiez l’horaire, cochez **Rappel MJ** si vo
 
 *L’équipage du Léviathan est devenu celui de l’Orca. La ligne conserve le nom d’origine, l’échéance du 17 juin à 8 h 30 et le préavis de 24 heures.*
 
+### Consulter Polaris à une date
+
+1. Dans le tableau du MJ, ouvrez **Chronologie → Consulter une date**. Le grand calendrier de Calendaria propose aussi le raccourci **Polaris** aux MJ lorsque la barre d’actions est disponible. Le sélecteur démarre au jour joué. Annuler laisse la partie intacte.
+2. Comparez **Jour joué** et **Jour consulté**. Saisissez le jour, le mois et l’année ou utilisez **Choisir une date**. **Revenir au jour joué** remet la consultation sur la date du monde, en conservant les filtres.
+3. Choisissez **Faits**, **Diffusions** ou **Faits et diffusions**. Le filtre régional d’une dépêche indique où elle a circulé. Une ligne portant **jour inconnu** donne du contexte pour le mois entier. Elle ne prouve aucune diffusion le jour affiché.
+4. Cliquez sur une diffusion pour lire sa source et, si le lien existe, **Voir le fait**. Le groupe choisi dans le bandeau limite les envois affichés. **Envoi non vérifié** indique l’absence de trace valide pour cette sélection. Aucune trace ne prouve que les joueurs ont lu le message.
+5. Pour consulter les notes de ce jour, choisissez un sujet dans la liste puis **Chronique du jour**. Seuls les documents disponibles dans le monde sont proposés. Si un sujet disparaît, choisissez-en un autre. Le filtre des sujets s’applique à la Chronique de Calendaria, indépendamment de la recherche dans les ouvrages.
+
+**Exemple de lecture** · Recherchez Valastor. Passez de juin à octobre, puis à novembre 567. Les trois résultats proviennent d’un seul fait et de deux circuits de diffusion documentés.
+
+![Valastor en 567, du fait du 30 juin aux diffusions mensuelles d’octobre et novembre](docs/380-valastor.svg)
+
+*Illustration de lecture du dossier Valastor, Univers, pages PDF 17 et 88. Les deux mois de diffusion restent sans jour précis.*
+
+La consultation ne crée aucune note, ne diffuse aucun texte et ne fait avancer aucun suivi. Les boutons **+1 h** et **+1 j** restent des commandes de jeu distinctes qui agissent sur la date réelle après confirmation. Si Polaris est inactif, les filtres documentaires restent disponibles dans Chronologie. Réactivez Polaris pour retrouver le sélecteur et la Chronique.
+
 ### Frise et dossiers de renseignement
 
-1. Ouvrez **Chronologie → Frise et dossiers**. Choisissez **Vue générale**, **Année** ou **Mois**. Les mois montrent les périodes qui les traversent, les repères mensuels explicites et les fêtes applicables. Les dates imprécises restent consultables en vue générale.
+1. Ouvrez **Chronologie → Frise et dossiers**. Choisissez **Vue générale**, **Année**, **Mois** ou **Jour**. Les mois montrent les périodes qui les traversent, les repères mensuels explicites et les fêtes applicables. Les dates imprécises restent consultables en vue générale.
 2. Combinez une zone, un ouvrage et un sujet. Saisissez un nom dans la recherche pour retrouver une personnalité, une organisation ou un lieu. Les filtres thématiques facilitent la lecture des titres et résumés, sans établir d’appartenance politique.
 3. Recherchez **Valastor** en vue générale, toutes zones. L’événement du 30 juin 567 est suivi de deux périodes de diffusion, en octobre dans l’Hégémonie et en novembre dans la Ligue. **Azuria** montre deux versions d’un même incident. **Arbitrages** explique les divergences retenues.
 4. Cliquez sur un repère lié pour lire une autre fiche, même hors du filtre. Les envois privés déjà consignés indiquent le texte et les destinataires. Ils ne prouvent pas la lecture du message. La frise ne diffuse rien. Revenez à **Catalogue et imports** pour retrouver la sélection de notes.
 
-[![Frise · Recherche de Valastor toutes zones confondues, fait du 30 juin et périodes de diffusion.](docs/350-frise.jpg)](docs/350-frise.jpg)
+[![Frise en 3.5.0 · Recherche de Valastor toutes zones confondues, fait du 30 juin et périodes de diffusion.](docs/350-frise.jpg)](docs/350-frise.jpg)
 
 *Le remplacement de Vira Our a lieu en juin. La nouvelle circule en octobre dans l’Hégémonie et en novembre dans la Ligue Rouge.*
 
@@ -481,6 +497,16 @@ Le MJ indique les durées. Le module ne change ni stocks, ni santé, ni expérie
 [Documentation Foundry sur les modules](https://foundryvtt.com/article/modules/) · [Sauvegardes Foundry](https://foundryvtt.com/article/backups/) · [Signaler un problème](https://github.com/lbuisson/Polaris-Calendaria-Bubu/issues)
 
 ## Journal des modifications
+
+### 3.8.0 · 30 décembre 2026
+
+**Nouveautés** — Jour joué et jour consulté restent distincts. La frise distingue les faits des diffusions régionales et signale les nouvelles connues seulement au mois. Les envois consignés sont consultables par groupe. La Chronique de Calendaria peut cibler un personnage, un véhicule ou un pont de station disponible.
+
+**Pour le MJ** — Ouvrez Chronologie → Consulter une date ou utilisez l’ancre Polaris dans le grand calendrier. Choisissez la date, la zone et le contenu. « Revenir au jour joué » replace la consultation sur la date actuelle. La consultation ne transmet rien aux joueurs.
+
+**Migration** — Gardez le calendrier, le registre, les suivis et les notes. Aucun réimport et aucune dépendance supplémentaire. Depuis une version antérieure à 3.7.0, terminez les bilans en attente avant mise à jour.
+
+**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Moteurs contrôlés en 1.4.13 et 1.5.0.
 
 ### 3.7.2 · 30 décembre 2026
 

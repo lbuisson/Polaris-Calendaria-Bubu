@@ -130,3 +130,11 @@
 .pc-board .pc-notices section{padding:9px 0;border-top:1px solid #395e66;margin-top:8px}
 .pc-board .pc-notices section>b{color:var(--gold)}
 .pc-board .pc-notices section small{display:block;color:var(--salt)}
+.pc-board .pc-consult{border:1px solid #34747a;background:linear-gradient(110deg,#133c47,#102635);border-radius:8px;padding:8px 12px}
+.pc-board .pc-consulted{font-size:16px;color:var(--ice)}
+.pc-board .pc-played{font-size:12px;color:var(--paper)}
+.pc-board .pc-axis b{color:var(--ice)}
+.pc-board .pc-axis [data-row*="@"] b{color:var(--gold)}
+.pc-board .pc-chronicle select{max-width:min(100%,520px)}
+.pc-board .fd{width:64px}
+.pc-board .pc-count-frise{margin-left:auto}
