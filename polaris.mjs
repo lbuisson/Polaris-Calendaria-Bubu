@@ -1,3 +1,4 @@
+import {registerPrivate} from "./prive.mjs";
 import {registerConsultation} from "./jour.mjs";
 import {currentReview,reviewLabel,reviewTime,discardReview} from "./temps.mjs";
 import {legacy,loadLedger,migrateLedger,watchLedger} from "./coffre.mjs";
@@ -333,6 +334,7 @@ function showBoard(){
 }
 export {Timeline};
 Hooks.once("init",()=>{
+  registerPrivate();
   initWatch(refreshBoard);
   game.keybindings?.register(MODULE,"openBoard",{
     name:"Polaris · Ouvrir le tableau de bord",restricted:true,editable:[],

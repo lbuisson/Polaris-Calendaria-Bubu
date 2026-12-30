@@ -1,3 +1,4 @@
+import {placeholder} from "./prive.mjs";
 import {loadLedger,updateDispatches} from "./coffre.mjs";
 import {readLedger,places,groupAt,bindPlaces,history} from "./registre.mjs";
 import {dialogOptions,check,active,api,esc,fmt,months,key,options,confirm,btn,norm,MODULE} from "./core.mjs";
@@ -115,7 +116,9 @@ export function card(title,items) {
 export async function transmit(title,items,to,flags={}){
   check();
   if(!items.length||!Array.isArray(to.whisper)||(!to.whisper.length&&to.names!=="Tout le monde"))throw Error("Vérifiez la sélection.");
-  return ChatMessage.create({speaker:{alias:"Polaris · Équinoxe"},content:card(title,items),whisper:to.whisper,flags:{[MODULE]:flags}});
+  if(to.whisper.length&&!flags.receipt)throw Error("Référence privée absente.");
+  return ChatMessage.create({speaker:{alias:"Polaris · Équinoxe"},content:to.whisper.length?placeholder:card(title,items),
+    whisper:to.whisper,flags:{[MODULE]:{receipt:flags.receipt}}});
 }
 export function destinations(groups=false){
   const players=Array.from(game.users).filter(u=>!u.isGM);
@@ -140,7 +143,10 @@ function finish(attempt,confirmed,messageId){
     const current=pending.find(p=>p.receipt===attempt.receipt);
     if(!current||JSON.stringify(current)!==JSON.stringify(attempt))throw Error("Tentative modifiée ou déjà traitée. Rouvrez Séance.");
     const patch={pendingDeliveries:pending.filter(p=>p!==current)};
-    if(confirmed)patch.deliveries=all.concat(current.rows.map(row=>({...row,receipt:current.receipt,...(messageId?{messageId}:{})})));
+    if(confirmed){
+      const {rows,...meta}=current;
+      patch.deliveries=all.concat(rows.map(row=>({...row,...meta,...(messageId?{messageId}:{})})));
+    }
     return patch;
   });
 }
@@ -178,14 +184,14 @@ export function delivery(panel,run) {
     const to=mode.value==="group"?audience("private",group.ids):audience(mode.value,Array.from(panel.querySelectorAll(".targets :checked"),x=>x.value),$(".country").value);
     const recipients=to.whisper.length?to.whisper:Array.from(game.users,u=>u.id);
     const place=group?[group.name,group.stop].filter(Boolean).join(" · "):"";
-    const rows=items.filter(x=>x.id).map(x=>({date,id:x.id,text:x.text,label:x.label,place,...(group?.id?{groupId:group.id,stop:group.stop,zone:group.zone}:{}),to:to.names,ids:recipients}));
+    const rows=items.filter(x=>x.id||to.whisper.length).map(x=>({date,id:x.id??"atlas:"+x.label,text:x.text,label:x.label,place,...(group?.id?{groupId:group.id,stop:group.stop,zone:group.zone}:{}),to:to.names,ids:recipients}));
     assertAvailable(rows,readLedger("pendingDeliveries"));
     const prior=readLedger("deliveries");
     const repeated=rows.filter(x=>prior.some(r=>!r.voided&&r.id===x.id&&r.ids.some(id=>x.ids.includes(id)&&!game.users.find(u=>u.id===id)?.isGM)));
     if(repeated.length&&!await confirm("Nouvel envoi volontaire",repeated.length+" sujet(s) déjà transmis à au moins un de ces joueurs. Répéter ?"))return "Annulé.";
     const preview=await foundry.applications.api.DialogV2.confirm({
       renderOptions:dialogOptions(),window:{title:mode.value==="secret"?"Aperçu privé du MJ":"Aperçu joueur"},
-      content:`<div style="max-height:52vh;overflow:auto">${card(title,items)}</div><p>Destinataires · <strong>${esc(to.names)}</strong></p><p>Le chat peut transmettre le contenu aux clients hors sélection, même si le message leur est masqué. Retirez les secrets du MJ avant envoi.</p>`,
+      content:`<div style="max-height:52vh;overflow:auto">${card(title,items)}</div><p>Destinataires · <strong>${esc(to.names)}</strong></p><p>${to.whisper.length?'Lecture privée avec un MJ connecté. Seuls les destinataires auront accès au texte.':'Ce message sera visible par toute la table.'} Relisez le texte avant envoi.</p>`,
       yes:{label:"Transmettre"},no:{label:"Annuler",default:true},rejectClose:false
     });
     if(!preview)return "Envoi annulé.";
@@ -200,7 +206,8 @@ export function delivery(panel,run) {
     verifyAudience();
     if(rows.length){
       const receipt=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
-      const attempt={receipt,title,rows,author:game.user.id};
+      const attempt={receipt,title,rows,author:game.user.id,private:!!to.whisper.length,
+        players:Array.from(game.users).filter(u=>!u.isGM&&recipients.includes(u.id)).map(u=>u.id)};
       const stamp=JSON.stringify(prior);
       await updateDispatches((pending,all)=>{
         verifyAudience();

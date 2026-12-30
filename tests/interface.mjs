@@ -201,7 +201,7 @@ assert.equal(total,sent.length);assert(!confirm.at(-1).content.includes("septemb
 assert(!confirm.at(-1).content.includes("@UUID"));assert(confirm.at(-1).content.includes("&lt;b&gt;"));
 await go("send");assert.deepEqual(sent.at(-1).whisper,["gm","a"]);
 assert(!sent.at(-1).content.includes("septembre"));
-assert(confirm.at(-1).content.includes(sent.at(-1).content));
+assert(confirm.at(-1).content.includes("essai"));assert.equal(sent.at(-1).content,"Transmission privée · Polaris");
 assert.equal($(".audience").value,"secret");
 assert(!$(".targets input:checked"));
 await go("paper");assert($(".history").textContent.includes("Seyar"));

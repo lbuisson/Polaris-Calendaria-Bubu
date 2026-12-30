@@ -446,7 +446,9 @@ Après confirmation de l’avance ou du bilan, ouvrez **Séance → Alertes MJ**
 
 Le canal initial est **Secret · MJ** et inclut les MJ du monde, même hors connexion. **Confidentiel** cible les comptes cochés. **Origine** utilise le pays d’origine du personnage affecté au compte, avec correspondance du libellé. Les MJ reçoivent aussi les envois ciblés. Sans destinataire valide, l’envoi est annulé. **Public** concerne toute la table. Relisez le message et les destinataires avant confirmation, notamment si vous partagez un événement historique.
 
-**Attention aux secrets de campagne.** Dans Foundry 14.371 et Calendaria 1.5.0, les clients joueurs peuvent recevoir le contenu brut des chuchotements et des notes secrètes, même quand leur interface ne les affiche pas. Cette limite vaut aussi pour les gazettes et les alertes du chat. Dans le test à deux joueurs, les clients ont reçu l’alerte de préavis avec son intitulé générique. Le nom personnalisé du suivi est resté dans le registre MJ. Utilisez des libellés neutres et vérifiez le texte avant envoi. Les fichiers installés et le dépôt public contiennent les résumés historiques et révèlent des éléments de *Domination*. Pour les secrets de campagne qui doivent rester exclusivement sur la machine du MJ, utilisez un support local séparé.
+**Lire un envoi privé.** Depuis la 3.8.2, les dépêches, gazettes et fiches Atlas à diffusion restreinte apparaissent dans le chat avec une référence neutre. Le module demande le texte au MJ connecté et contrôle les destinataires enregistrés. Pour les joueurs, la permission Foundry de requête aux utilisateurs est nécessaire. Si le texte reste indisponible, attendez le retour du MJ puis cliquez sur **Réessayer**. Aucun envoi en clair ne remplace une lecture impossible. Un export du chat contient le libellé neutre. L’historique privé du registre reste indispensable pour relire ces messages.
+
+**Attention aux secrets de campagne.** Cette protection ne modifie ni les anciens messages, ni les chuchotements ordinaires de Foundry, ni les notes de Calendaria. Leurs données peuvent parvenir aux clients même quand le texte est masqué. Le canal Public reste lisible par toute la table. Le nom des destinataires et l’existence d’un message privé peuvent rester visibles dans les données techniques. Gardez les secrets destinés au seul MJ hors des notes partagées.
 
 ### Horloge et rappels
 
@@ -512,6 +514,8 @@ Le MJ indique les durées. Le module ne change ni stocks, ni santé, ni expérie
 ### 3.8.2 · 30 décembre 2026
 
 **Corrections** — Lorsqu’une dépêche ou une gazette arrivait dans le chat sans être enregistrée, le MJ pouvait la renvoyer sans avertissement. La tentative est maintenant conservée avant transmission. Le canal revient sur Secret · MJ après un incident.
+
+**Confidentialité** — Les envois privés de Dépêches, Gazette et Atlas utilisent une référence neutre dans le chat. Seuls les destinataires autorisés peuvent demander le texte au MJ connecté. Si nécessaire, utilisez Réessayer. Les anciens messages ne sont pas modifiés.
 
 **Pour le MJ** — Dans Séance, ouvrez Envoi à vérifier. Comparez le texte et les destinataires avec le chat, puis confirmez l’envoi ou abandonnez la tentative. Aucune retransmission automatique. En cas de doute, laissez la décision au prochain MJ principal.
 

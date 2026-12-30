@@ -5,6 +5,7 @@ export const versions = [
     "date": "30 décembre 2026",
     "paragraphs": [
       "**Corrections** — Lorsqu’une dépêche ou une gazette arrivait dans le chat sans être enregistrée, le MJ pouvait la renvoyer sans avertissement. La tentative est maintenant conservée avant transmission. Le canal revient sur Secret · MJ après un incident.",
+      "**Confidentialité** — Les envois privés de Dépêches, Gazette et Atlas utilisent une référence neutre dans le chat. Seuls les destinataires autorisés peuvent demander le texte au MJ connecté. Si nécessaire, utilisez Réessayer. Les anciens messages ne sont pas modifiés.",
       "**Pour le MJ** — Dans Séance, ouvrez Envoi à vérifier. Comparez le texte et les destinataires avec le chat, puis confirmez l’envoi ou abandonnez la tentative. Aucune retransmission automatique. En cas de doute, laissez la décision au prochain MJ principal.",
       "**Migration** — Gardez le calendrier, le registre, les suivis et les notes. Aucun réimport. Les envois interrompus avant la 3.8.2 ne peuvent pas être reconstitués.",
       "**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Aucune dépendance supplémentaire."
