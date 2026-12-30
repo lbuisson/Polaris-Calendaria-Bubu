@@ -1,6 +1,6 @@
 import {check,api,active,confirm,fmt,key,CALENDAR} from "./core.mjs";
 import {advanceWarning,crossings,milestone,at} from "./cycles.mjs";
-import {legacy,readLedger,loadLedger,record} from "./coffre.mjs";
+import {legacy,readLedger,loadLedger,record,completeReview} from "./coffre.mjs";
 import {wires} from "./reseau.mjs";
 import {time} from "./agenda.mjs";
 
@@ -40,11 +40,10 @@ function details(r){
   return result.join("\n");
 }
 // Relire le document et remplacer seulement la ligne réellement prévisualisée.
-async function replace(row,next,validate=()=>{}){
+async function replace(row,next){
   await record("reviews",all=>{
     const i=all.findIndex(r=>r.calendar===CALENDAR);
     if(i<0||signature(all[i])!==signature(row))throw differs();
-    validate();
     return [...all.slice(0,i),...(next?[next]:[]),...all.slice(i+1)];
   });
 }
@@ -130,29 +129,22 @@ export async function reviewTime(process,approved=false){
     const fingerprint=()=>signature([details(r),cycleDue(r.start,r.end)]);
     const before=fingerprint(),preview=details(r),now=game.time?.worldTime;
     if(!approved&&!await confirm("Traiter le changement d’heure ?",[reviewLabel(r),preview,
-      "Envoyer les alertes aux MJ et enregistrer les échéances franchies ? Annuler conserve le bilan pour plus tard."].join("\n")))return "Bilan conservé.";
+      "Inscrire les alertes dans Séance pour les MJ et enregistrer les échéances franchies ? Annuler conserve le bilan pour plus tard."].join("\n")))return "Bilan conservé.";
     function validate(){
       if(check()!==a||game.time?.worldTime!==now||now<r.end)throw Error("Heure modifiée. Relisez le bilan.");
       if(before!==fingerprint())throw differs();
     }
     await loadLedger(true);
     validate();
-    const claim={...r,state:"verify",cycles:cycleDue(r.start,r.end),token:globalThis.crypto.randomUUID?.()??foundry.utils.randomID()};
-    await replace(r,claim,validate);
-    try{
-      await loadLedger(true);
-      if(signature(currentReview())!==signature(claim))throw differs();
+    await completeReview(all=>{
       validate();
-    }catch(error){
-      // La transmission n’a pas commencé. Seul le propriétaire peut rendre sa réservation.
-      if(signature(currentReview())===signature(claim)&&active()){
-        await replace(claim,r);
-        if(game.time?.worldTime<r.end)await rewind(game.time.worldTime);
-      }
-      throw error;
-    }
-    await process(r.end,r.end-r.start,r.wires);
-    await replace(claim,null);
+      const i=all.findIndex(row=>row.calendar===CALENDAR);
+      if(i<0||signature(all[i])!==signature(r))throw differs();
+      const data=process(r.end,r.end-r.start,r.wires);
+      if(data?.then)throw Error("Traitement privé asynchrone non autorisé.");
+      return {...data,reviews:[...all.slice(0,i),...all.slice(i+1)]};
+    });
+    ui.notifications?.info?.("Polaris · Bilan traité. Consultez les alertes MJ dans Séance.");
     return "Bilan traité.";
   }finally{processing=false;}
 }

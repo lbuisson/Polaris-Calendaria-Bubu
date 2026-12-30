@@ -186,7 +186,7 @@ class Timeline extends ApplicationV2 {
       button("dismiss").hidden=!owner;
       button("dismiss").textContent=verify?"Vérification terminée":"Ignorer";
     };
-    button("review").onclick=()=>run(()=>reviewTime(processDue).finally(showReview));
+    button("review").onclick=()=>run(()=>reviewTime(processDue).finally(()=>{showReview();tickPending=true;}));
     button("dismiss").onclick=()=>run(()=>discardReview().finally(showReview));
     let knownGroups=[];
     const zones=()=>{

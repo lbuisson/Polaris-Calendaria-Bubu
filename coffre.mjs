@@ -91,6 +91,23 @@ export function record(field,modify){
     await changed();
   });
 }
+// Une seule écriture privée par bilan. Une interruption ne peut pas
+// enregistrer les échéances sans les alertes, ni solder le bilan seul.
+export function completeReview(build){
+  return serialize(async()=>{
+    await loadLedger(true);
+    await writable();
+    const patch=build(readLedger("reviews"));
+    const data={};
+    for(const [field,rows] of Object.entries(patch)){
+      if(!["reviews","cycles","alerts","notices"].includes(field)||!Array.isArray(rows))throw error();
+      data["flags."+MODULE+"."+field]=rows;
+    }
+    check();
+    if(!saved||!await saved.update(data,{broadcast:false}))throw error();
+    await changed();
+  });
+}
 export async function migrateLedger(){
   check();
   const original=old();

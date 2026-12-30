@@ -125,3 +125,8 @@
 .pc-board .pc-review{margin:0;padding:9px 14px;background:#302a22;color:#ffe1b3;border-bottom:1px solid #876842}
 .pc-board .pc-review-label{font-size:13px;font-weight:bold}
 .pc-board .pc-review [data-pc="review"]{background:var(--gold);color:#182430;font-weight:bold}
+.pc-board .pc-notices{border:1px solid #41756f;border-left:4px solid var(--ice);background:#102e36;border-radius:8px;margin-bottom:12px;padding:8px 14px;overflow-wrap:anywhere}
+.pc-board .pc-notices summary{cursor:pointer;color:var(--ice);font-weight:bold}
+.pc-board .pc-notices section{padding:9px 0;border-top:1px solid #395e66;margin-top:8px}
+.pc-board .pc-notices section>b{color:var(--gold)}
+.pc-board .pc-notices section small{display:block;color:var(--salt)}

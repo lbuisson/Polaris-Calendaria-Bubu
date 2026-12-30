@@ -1,6 +1,17 @@
 // Généré depuis le README par .github/journal.py --export.
 export const versions = [
   {
+    "version": "3.7.2",
+    "date": "30 décembre 2026",
+    "paragraphs": [
+      "**Améliorations** — Les alertes de suivi et les dépêches automatiques sont consultables dans Séance sans créer de message de chat. Les bilans précédents restent disponibles. Les partages volontaires et les rappels natifs de Calendaria gardent leur fonctionnement.",
+      "**Corrections** — Une seule écriture enregistre le bilan et ses alertes. Le journal de version attend aussi la file commune utilisée par Station.",
+      "**Pour le MJ** — Ouvrez Séance puis Alertes MJ après une ellipse. Utilisez des titres neutres pour les notes et les chuchotements, dont les données peuvent parvenir aux clients joueurs.",
+      "**Migration** — Gardez le registre et les notes. Aucun réimport. Les anciens messages restent dans le chat. Avant de quitter une version antérieure à 3.7.0, terminez les bilans en attente.",
+      "**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Moteurs contrôlés en 1.4.13 et 1.5.0."
+    ]
+  },
+  {
     "version": "3.7.1",
     "date": "30 décembre 2026",
     "paragraphs": [

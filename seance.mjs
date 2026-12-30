@@ -115,7 +115,12 @@ function dashboard({panel,events,zone,place,open,run,rhythm=""}){
   const calendar=api();
   const e=current[0];
   const more=(list,render,empty)=>list.length?list.slice(0,3).map(render).join(""):`<p>${empty}</p>`;
-  panel.innerHTML=`<div class="pc-grid">
+  const notices=readLedger("notices").slice().reverse();
+  const recent=notices[0];
+  const entry=row=>`<section><b>${esc(stamp(calendar.timestampToDate(row.at)))}</b>${row.messages.map(m=>
+    `<p><strong>${esc(m.label)}</strong><small>${esc(m.text)}</small></p>`).join("")}</section>`;
+  panel.innerHTML=`${recent?`<details class="pc-received pc-notices"><summary>Alertes MJ · ${esc(stamp(calendar.timestampToDate(recent.at)))} · ${recent.messages.length} à consulter</summary>
+    ${entry(recent)}${notices.length>1?`<details class="pc-older"><summary>Bilans précédents (${notices.length-1})</summary><div></div></details>`:""}</details>`:""}<div class="pc-grid">
     <article class="pc-tile pc-hero"><small>${esc(zone||"Toutes les zones")} · ${fmt(d)}</small>
       ${rhythm?`<small>${esc(rhythm)}</small>`:""}
       <h2>${esc(e?.title||"Aucun événement daté en cours")}</h2>
@@ -139,6 +144,11 @@ function dashboard({panel,events,zone,place,open,run,rhythm=""}){
       <select aria-label="Compte joueur">${options([["","Choisir un joueur"],...Array.from(game.users).filter(u=>!u.isGM).map(u=>[u.id,u.name])])}</select>
       <small>Reconstitution à partir des envois enregistrés${place?" pour ce groupe":""}. Le registre ne reflète pas les suppressions dans le chat.</small>
       <div class="pc-sent"></div></details>`;
+  const older=panel.querySelector(".pc-older");
+  if(older)older.ontoggle=()=>{
+    if(older.open&&!older.querySelector("div").childElementCount)
+      older.querySelector("div").innerHTML=notices.slice(1).map(entry).join("");
+  };
   const periodButton=panel.querySelector('[data-pc="period"]');
   if(periodButton)periodButton.onclick=()=>run(async()=>{
     if(!game.user.isGM||!active()||calendar!==api())return "Calendrier modifié.";

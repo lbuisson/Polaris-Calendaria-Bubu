@@ -1,10 +1,10 @@
 import {primary} from "./core.mjs";
-import {loadLedger,legacy,writable} from "./coffre.mjs";
+import {loadLedger,legacy} from "./coffre.mjs";
 import {consider,played,rewind,reviewTime} from "./temps.mjs";
-import {alertCycles} from "./cycles.mjs";
+import {cycleNotices} from "./cycles.mjs";
 import {readLedger,record,places,bindPlaces} from "./registre.mjs";
 import {active,api,check,btn,esc,fmt,key,options,MODULE,restrictedFeast} from "./core.mjs";
-import {wires,regional,period,available,permissions,reveal,delivery,destinations,transmit,audience} from "./reseau.mjs";
+import {wires,regional,period,available,permissions,reveal,delivery,destinations} from "./reseau.mjs";
 import {holiday,usages} from "./milieu.mjs";
 
 export function edition(events,d,mode,a=api(),release=false,secrets=false,zone=""){
@@ -58,24 +58,22 @@ async function tick(t,delta,approved){
     crossed(a.timestampToDate(start),a.timestampToDate(end)).filter(w=>!readLedger("alerts").includes(w.id)).map(w=>w.id):[],approved);
   if(approved&&queued)await reviewTime(processDue,true);
 }
-export async function processDue(t,delta,wireIds){
-  await writable();
-  const a=api(),now=a.timestampToDate(t);
-  await alertCycles(t,delta,a);
-  if(!get("alerts"))return;
-  const before=a.timestampToDate(t-delta);
-  if(!before||key(before)===key(now))return;
-  const due=crossed(before,now).filter(w=>!wireIds||wireIds.includes(w.id));
+// Préparer les données côté MJ, sans chat, y compris pour les dépêches.
+export function processDue(t,delta,wireIds){
+  const a=check(),now=a.timestampToDate(t);
+  const {cycles,messages}=cycleNotices(t,delta,a);
   const saved=readLedger("alerts");
-  const unseen=due.filter(w=>!saved.includes(w.id)&&!game.messages.some(m=>m.getFlag(MODULE,"wireIds")?.includes(w.id)));
-  if(!unseen.length)return;
-  const sent=await transmit("Veille MJ · Dépêches à relire",unseen.map(w=>({label:period(w),text:w.text})),audience("secret"),{wireIds:unseen.map(w=>w.id)});
-  if(!sent)throw Error("Envoi des dépêches non confirmé.");
-  await record("alerts",ids=>[...new Set([...ids,...unseen.map(w=>w.id)])]);
+  const unseen=get("alerts")?crossed(a.timestampToDate(t-delta),now).filter(w=>
+    wireIds.includes(w.id)&&!saved.includes(w.id)&&
+    !game.messages.some(m=>m.getFlag(MODULE,"wireIds")?.includes(w.id))):[];
+  for(const w of unseen)messages.push({label:"Dépêche · "+period(w),text:w.text});
+  if(!messages.length)return {};
+  return {cycles,alerts:[...saved,...unseen.map(w=>w.id)],
+    notices:[...readLedger("notices"),{at:t,messages}]};
 }
 export function initWatch(refresh){
   initCycle(refresh);
-  game.settings.register(MODULE,"alerts",{name:"Veille automatique des dépêches datées",hint:"Après une avance Polaris ou un bilan confirmé, les MJ reçoivent les nouvelles dont le jour de diffusion est connu.",scope:"world",config:true,type:Boolean,default:false,restricted:true});
+  game.settings.register(MODULE,"alerts",{name:"Veille automatique des dépêches datées",hint:"Après une avance Polaris ou un bilan confirmé, les nouvelles datées apparaissent dans Séance → Alertes MJ, sans message de chat.",scope:"world",config:true,type:Boolean,default:false,restricted:true});
 }
 export function hooks(refresh=()=>{}){
   // Foundry ne bloque pas son hook ready pendant l’initialisation asynchrone de Calendaria.

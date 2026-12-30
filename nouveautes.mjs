@@ -3,7 +3,7 @@ import {versions} from "./historique.mjs";
 
 const seenKey="journalVu";
 const appId="polaris-calendaria-journal";
-const queue=Symbol.for("polaris.bubu.journaux.v1");
+const queue=Symbol.for("polaris.bubu.journaux.v1"),shared=Symbol.for("bubu.foundry.changelog.queue");
 const eligible=()=>game.user?.isGM&&game.modules?.get(MODULE)?.active;
 const newer=(a,b)=>foundry.utils.isNewerVersion(a,b);
 
@@ -86,5 +86,7 @@ async function display(){
 // Les autres fonctions de la partie démarrent sans attendre la fermeture du journal.
 export function showNews(){
   if(!eligible())return;
-  globalThis[queue]=Promise.resolve(globalThis[queue]).catch(report).then(display).catch(report);
+  // Capturer les deux files avant de publier notre promesse commune.
+  const prior=[...new Set([globalThis[queue],globalThis[shared]])];
+  globalThis[shared]=globalThis[queue]=Promise.allSettled(prior).then(display).catch(report);
 }

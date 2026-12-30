@@ -3,6 +3,7 @@ import {mockPack} from "./fixtures/pack.mjs";
 import {CALENDAR,MODULE} from "../core.mjs";
 import {changes} from "../seance.mjs";
 import {readLedger,record,loadLedger} from "../coffre.mjs";
+import {processDue} from "../vigie.mjs";
 import {consider,reviewTime,pendingReview,discardReview,rewind,currentReview} from "../temps.mjs";
 
 const gm={isGM:true,id:"a"},other={isGM:true,id:"b"},pj={isGM:false,id:"p"};
@@ -48,7 +49,12 @@ const otherSession=await import("../temps.mjs?nouvelle-session");
 await loadLedger(true);assert(otherSession.pendingReview());
 ok=false;await otherSession.reviewTime(assert.fail);assert(pendingReview());ok=true;
 let sent=0;
-await assert.rejects(otherSession.reviewTime(async()=>{sent++;throw Error("Interruption après l’envoi");}),/Interruption/);
+// En 3.7.2, une erreur avant écriture laisse le bilan en attente.
+await assert.rejects(otherSession.reviewTime(()=>{throw Error("Interruption");}),/Interruption/);
+assert.equal(currentReview().state,"pending");
+// Reprendre une ancienne réservation importée de 3.7.0.
+sent++;
+await record("reviews",([r])=>[{...r,state:"verify",cycles:[{id:cycle.id,n:0,warning:true,at:t+day+5*3600}]}]);
 assert.equal(currentReview().state,"verify");await rewind(t);
 assert.match(await reviewTime(assert.fail),/vérifier/);
 assert.equal(sent,1);
@@ -58,7 +64,7 @@ await consider(t+day,day,()=>["fil1"]);
 ok=false;await discardReview();assert(pendingReview());ok=true;
 await rewind(t);assert(!pendingReview());
 await consider(t+day,day,()=>["fil2"]);
-const settled=await Promise.allSettled([reviewTime(async()=>{sent++;}),otherSession.reviewTime(async()=>{sent++;})]);
+const settled=await Promise.allSettled([reviewTime(()=>{sent++;}),otherSession.reviewTime(()=>{sent++;})]);
 assert.equal(sent,2);assert(!pendingReview());assert(settled.some(x=>x.status==="fulfilled"));
 assert.deepEqual(docs[0].getFlag(MODULE,"reviews"),[]);
 console.log("OK · ordre, doublons, notes natives, reprise MJ, interruption, correction et absence de renvoi");
@@ -97,7 +103,9 @@ await discardReview();assert.equal(readLedger("cycles")[0].warned,-1);
 const quart={...cycle,model:"quart",anchor:{...initial,day:23,hour:1},offset:0,lead:2*hour};
 for(const changed of [false,true]){
   await reset([quart]);await consider(t+day,day,noWires);
-  await assert.rejects(reviewTime(async()=>{throw Error("Interruption");}),/Interruption/);
+  // Réservation de 3.7.1, avant écriture atomique.
+  await record("reviews",([r])=>[{...r,state:"verify",cycles:[
+    {id:quart.id,n:2,warning:false,at:t+19*hour},{id:quart.id,n:3,warning:true,at:t+25*hour,due:t+23*hour}]}]);
   assert.deepEqual(currentReview().cycles.map(h=>[h.n,h.warning]),[[2,false],[3,true]]);
   if(changed)await record("cycles",()=>[{...quart,lead:hour}]);
   await discardReview();
@@ -110,3 +118,20 @@ await reset([cycle]);
 await record("reviews",()=>[{calendar:CALENDAR,state:"verify",start:t,end:t+day,wires:[],cycles:[{id:cycle.id,n:0,warning:true,at:t+day+5*hour}]}]);
 await discardReview();assert.equal(readLedger("cycles")[0].warned,0);
 console.log("OK · correction partielle, fusion, modification avant envoi, quarts, report et reprise 3.7.0");
+
+await reset([quart]);await consider(t+day,day,noWires);
+const doc=docs[0],update=doc.update;
+doc.update=async()=>{throw Error("Indisponible");};
+await assert.rejects(reviewTime(processDue),/Indisponible/);
+assert.equal(currentReview().state,"pending");assert.equal(readLedger("cycles")[0].warned,-1);
+assert.deepEqual(readLedger("notices"),[]);
+let commits=0;
+doc.update=async function(patch,opts){
+  commits++;assert.equal(Object.keys(patch).length,4);assert.equal(opts.broadcast,false);
+  return update.call(this,patch,opts);
+};
+await reviewTime(processDue);assert.equal(commits,1);assert(!pendingReview());
+assert.equal(readLedger("notices")[0].messages.length,2);
+assert.equal(readLedger("cycles")[0].last,2);assert.equal(readLedger("cycles")[0].warned,3);
+await rewind(t+21*hour);await consider(t+day,3*hour,noWires);assert(!pendingReview());
+console.log("OK · panne avant écriture, préavis et échéance enregistrés ensemble dans le registre MJ");

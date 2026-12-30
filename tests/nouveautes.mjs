@@ -85,6 +85,8 @@ for(const previous of ["2.3.1","2.99.5","3.3.90","3.3.91","3.3.92",...versions.s
 }
 let release;
 globalThis[queue]=new Promise(resolve=>{release=resolve});
+const shared=Symbol.for("bubu.foundry.changelog.queue");
+let endStation;globalThis[shared]=new Promise(resolve=>{endStation=resolve});
 const other=Object.assign(new EventTarget(),{rendered:true,title:"Polaris · Journal des modifications"});
 foundry.applications.instances=new Map([["legacy",other]]);
 values.set("mj2.journalVu","2.3.1");
@@ -92,6 +94,8 @@ const before=windows.length;
 showNews();
 await new Promise(r=>setImmediate(r));assert.equal(windows.length,before);
 release();await new Promise(r=>setImmediate(r));assert.equal(windows.length,before);
+assert.equal(globalThis[shared],globalThis[queue]);
+endStation();await new Promise(r=>setImmediate(r));assert.equal(windows.length,before);
 other.dispatchEvent(new Event("close"));
 await globalThis[queue];
 assert.equal(windows.length,before+1);

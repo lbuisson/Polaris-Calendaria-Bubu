@@ -1,6 +1,6 @@
 import {api,check,fmt,esc,btn,options,confirm,pad} from "./core.mjs";
 import {readLedger,record,groupLabel} from "./registre.mjs";
-import {transmit,audience} from "./reseau.mjs";
+
 
 const day=86400;
 // Chaque modèle est local au sujet choisi. Les périodes mensuelles suivent le calendrier.
@@ -83,28 +83,18 @@ export function milestone(c,n){
   if(c.model!=="concession")return cycleName(c);
   return cycleName(c)+(n===0?" · début du délai indicatif":" · fin du délai indicatif");
 }
-export async function alertCycles(t,delta,a=api()){
-  if(delta<=0)return;
-  const due=[],messages=[];
-  for(const c of readLedger("cycles")){
+export function cycleNotices(t,delta,a=api()){
+  const messages=[];
+  const cycles=readLedger("cycles").map(c=>{
     const hit=crossings(c,t-delta,t,a),early=advanceWarning(c,t-delta,t,a);
-    if(!hit&&!early)continue;
-    // Aucun intitulé, groupe ou sujet de campagne dans les données du chat.
-    const generic={model:c.model,name:model(c.model).title};
-    if(hit)messages.push({label:milestone(generic,hit.n)+" · "+stamp(hit.when),
+    if(!hit&&!early)return c;
+    if(hit)messages.push({label:milestone(c,hit.n)+" · "+stamp(hit.when),
       text:(hit.count>1?hit.count+" occurrences franchies. ":"")+model(c.model).hint});
-    if(early)messages.push({label:"Préavis · "+milestone(generic,early.n),text:"Échéance le "+stamp(early.when)});
-    due.push({c,hit,early});
-  }
-  if(!due.length)return;
-  if(!await transmit("Échéances Polaris · MJ",messages,audience("secret")))throw Error("Envoi des échéances non confirmé.");
-  await record("cycles",all=>all.map(c=>{
-    const row=due.find(x=>x.c.id===c.id&&JSON.stringify(x.c)===JSON.stringify(c));
-    if(!row)return c;
-    const {hit,early}=row;
+    if(early)messages.push({label:"Préavis · "+milestone(c,early.n),text:"Échéance le "+stamp(early.when)});
     return {...c,last:hit?Math.max(c.last,hit.n):c.last,warned:early?.n??c.warned??-1,
       state:hit&&c.model==="cerbere"?"done":c.state};
-  }));
+  });
+  return {cycles,messages};
 }
 export function upcomingCycles(a=api()){
   const now=a.dateToTimestamp(a.getCurrentDateTime());
