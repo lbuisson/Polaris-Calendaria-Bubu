@@ -1,4 +1,4 @@
-# Polaris-Calendaria-Bubu 3.8.1
+# Polaris-Calendaria-Bubu 3.8.2
 
 <!-- Github-Stats-Bubu · Conserver ce bloc lors des mises à jour. Avant toute suppression de publication, suivre https://github.com/lbuisson/Github-Stats-Bubu/blob/main/MAINTENANCE.md -->
 [![Téléchargements ZIP cumulés](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-total.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Téléchargements ZIP de la version actuelle](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-version.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Nouveaux téléchargements ZIP sur 30 jours](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-30j.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules)
@@ -10,7 +10,7 @@
 
 [💗 Soutenir mon travail sur GitHub Sponsors](https://github.com/sponsors/lbuisson?utm_source=chatgpt.com)
 
-[Manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json) · [ZIP officiel 3.8.1](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v3.8.1/polaris-calendaria-3.8.1.zip) · [Notes de version](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.8.1)
+[Manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json) · [ZIP officiel 3.8.2](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v3.8.2/polaris-calendaria-3.8.2.zip) · [Notes de version](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.8.2)
 
 [Présentation rapide](#présentation-rapide) · [Installation et mise à jour](#installation-et-mise-à-jour) · [Manuel utilisateur](#manuel-utilisateur) · [Journal des modifications](#journal-des-modifications) · [Crédits](#crédits)
 
@@ -18,7 +18,7 @@
 
 **Que se passe-t-il aujourd’hui dans la zone de votre équipage ?** Le tableau du MJ rapproche la date de Calendaria des événements de Polaris, des fêtes locales et des nouvelles déjà connues à cette escale. Les 393 entrées se consultent sans créer de notes dans le monde.
 
-La **3.8.1** rétablit les annonces de mise à jour en présence des Dés. Depuis la **3.8.0**, [consultez Polaris à une autre date](#consulter-polaris-à-une-date) depuis le grand calendrier ou la Chronologie. Comparez les faits, la circulation des dépêches et vos envois sans déplacer l’heure de la partie.
+La **3.8.2** permet au MJ de [vérifier une transmission interrompue](#vérifier-une-transmission-interrompue) avant de renvoyer une dépêche ou une gazette. Depuis la **3.8.0**, [consultez Polaris à une autre date](#consulter-polaris-à-une-date) depuis le grand calendrier ou la Chronologie. Comparez les faits, la circulation des dépêches et vos envois sans déplacer l’heure de la partie.
 
 | Vous êtes… | Par où commencer ? |
 | --- | --- |
@@ -98,14 +98,14 @@ Les notes sont secrètes par défaut dans l’interface. Lisez la [limite de con
 1. Notez la version actuelle et prévenez les joueurs avant de fermer le monde. Depuis la roue dentée, revenez à **Accueil de Foundry VTT** avec les droits d’administration.
 2. Dans **Mondes**, faites un clic droit sur le monde concerné → **Créer une sauvegarde**. Confirmez et attendez la fin de la sauvegarde. Répétez pour les autres mondes concernés.
 3. Ouvrez **Modules**, recherchez **Polaris-Calendaria-Bubu** et cliquez sur les **flèches circulaires** de sa fiche. L’infobulle indique **Effectuer la mise à jour si elle est disponible**. Cette commande cible uniquement le module sélectionné.
-4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette version, la fiche doit indiquer **3.8.1**. Le manifeste stable reste identique.
+4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette version, la fiche doit indiquer **3.8.2**. Le manifeste stable reste identique.
 5. Relancez le monde en MJ. Vérifiez les trois modules dans **Gestion des modules**. Dans **Paramètres de la partie → Polaris-Calendaria-Bubu → Mise à jour**, vérifiez la version, le calendrier actif et la date. Contrôlez une note ou une échéance déjà connue dans Calendaria.
 
 [![Guide de mise à jour avec les trois modules actifs et le calendrier Polaris sélectionné.](docs/360-guide.jpg)](docs/360-guide.jpg)
 
 *Dans ce monde de démonstration, le guide reconnaît 3DS:ATLAS 1.8.1, Calendaria 1.5.0 et Polaris 3.6.0. Cliquez sur « Vérifier à nouveau » pour relire l’état du monde.*
 
-**Passage à la 3.8.1.** Gardez le calendrier, le registre, les suivis et les notes. Aucun réimport et aucune dépendance supplémentaire. Depuis une version antérieure à 3.7.0, terminez les bilans en attente avant mise à jour.
+**Passage à la 3.8.2.** Gardez le calendrier, le registre, les suivis et les notes. Aucun réimport et aucune dépendance supplémentaire. Depuis une version antérieure à 3.7.0, terminez les bilans en attente avant mise à jour.
 
 #### Affichage du journal en jeu
 
@@ -396,6 +396,17 @@ Les notes issues de la 1.0.x sans identifiant sont reconnues par titre et date. 
 
 </details>
 
+#### Vérifier une transmission interrompue
+
+Une fois l’aperçu confirmé, le MJ principal inscrit la tentative dans le registre privé avant l’envoi au chat. Si cette première écriture échoue, aucun message ne part. Si la transmission ou sa confirmation est interrompue, la sélection revient sur **Secret · MJ**.
+
+1. Ouvrez **Séance → Envoi à vérifier**. La tentative reste visible même si le groupe a changé d’escale. Dépliez **Voir le texte** et comparez la date, les destinataires et le contenu avec le chat. Une référence de message apparaît quand le chat a conservé la trace correspondante.
+2. **Confirmer l’envoi** inscrit les textes dans l’historique si vous avez vérifié leur transmission. **Abandonner la tentative** retire l’attente sans enregistrer la diffusion. Aucun de ces choix ne renvoie ou n’efface un message.
+3. En cas de doute, annulez et consultez l’autre MJ. Un message absent du chat peut avoir été supprimé. Seul le MJ principal peut trancher. Toute nouvelle tentative concernant un sujet et un destinataire encore en attente est bloquée.
+4. Si nécessaire, préparez un nouvel envoi dans **Dépêches** ou **Gazette** et vérifiez à nouveau les destinataires. Un envoi confirmé ne prouve pas la lecture du message.
+
+La vérification s’applique aux nouvelles transmissions suivies. Elle ne reconstitue pas les tentatives antérieures à la 3.8.2. Les alertes automatiques du bilan de temps conservent leur procédure de reprise.
+
 #### Suivre un équipage au fil des escales
 
 1. Dans le bandeau **Zone ou escale**, choisissez une zone. Ouvrez **Dépêches → Groupes et escales · réglages MJ**.
@@ -497,6 +508,16 @@ Le MJ indique les durées. Le module ne change ni stocks, ni santé, ni expérie
 [Documentation Foundry sur les modules](https://foundryvtt.com/article/modules/) · [Sauvegardes Foundry](https://foundryvtt.com/article/backups/) · [Signaler un problème](https://github.com/lbuisson/Polaris-Calendaria-Bubu/issues)
 
 ## Journal des modifications
+
+### 3.8.2 · 30 décembre 2026
+
+**Corrections** — Lorsqu’une dépêche ou une gazette arrivait dans le chat sans être enregistrée, le MJ pouvait la renvoyer sans avertissement. La tentative est maintenant conservée avant transmission. Le canal revient sur Secret · MJ après un incident.
+
+**Pour le MJ** — Dans Séance, ouvrez Envoi à vérifier. Comparez le texte et les destinataires avec le chat, puis confirmez l’envoi ou abandonnez la tentative. Aucune retransmission automatique. En cas de doute, laissez la décision au prochain MJ principal.
+
+**Migration** — Gardez le calendrier, le registre, les suivis et les notes. Aucun réimport. Les envois interrompus avant la 3.8.2 ne peuvent pas être reconstitués.
+
+**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Aucune dépendance supplémentaire.
 
 ### 3.8.1 · 30 décembre 2026
 

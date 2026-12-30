@@ -1,10 +1,10 @@
 import {loadLedger} from "./coffre.mjs";
 import {playAdvance,pendingReview} from "./temps.mjs";
-import {inventory,inspect,MODULE,active,api,btn,esc,fmt,key,contextMonth,matchesArea,restrictedFeast,check,confirm,options} from "./core.mjs";
+import {inventory,inspect,MODULE,active,api,btn,esc,fmt,key,contextMonth,matchesArea,restrictedFeast,primary,check,confirm,options} from "./core.mjs";
 import {time,remaining,upcoming} from "./agenda.mjs";
 import {crossings,upcomingCycles,advanceWarning,milestone} from "./cycles.mjs";
 import {readLedger,belongs} from "./registre.mjs";
-import {regional,period,card} from "./reseau.mjs";
+import {regional,period,card,resolveDispatch,findReceipt} from "./reseau.mjs";
 import {holiday} from "./milieu.mjs";
 const stamp=d=>`${fmt(d)} · ${time(d)}`;
 function local(events,d,zone){
@@ -96,6 +96,33 @@ async function advance(events,zone,delta){
     return "Avance transmise à Calendaria.";
   }finally{advancing=false;}
 }
+// Une tentative peut provenir d'une autre escale. La présenter même
+// lorsque la zone affichée ou la composition du groupe a changé.
+function pendingPanel(panel,run){
+  const area=panel.querySelector(".pc-dispatches");
+  const pending=readLedger("pendingDeliveries");
+  area.hidden=!pending.length;
+  area.innerHTML=pending.map((p,i)=>{
+    const row=p.rows[0],message=findReceipt(p);
+    return `<article class="pc-tile"><h3>Envoi à vérifier · ${esc(fmt(row.date))}</h3>
+      <p>${esc(row.to)}${row.place?" · "+esc(row.place):""}</p>
+      <small>${message?"Message repéré dans le chat · "+esc(message.id):"Aucun message retrouvé. Vérifiez le chat avec le MJ précédent."}</small>
+      <details><summary>${esc(p.title)} · Voir le texte</summary>${card(p.title,p.rows)}</details>
+      ${primary()?`<div class="pc-row">${btn("confirmSend"+i,"Confirmer l’envoi")}${btn("dismissSend"+i,"Abandonner la tentative")}</div>`:"<small>Décision du MJ principal</small>"}
+      <small>Ces actions ne renvoient et ne suppriment aucun message.</small></article>`;
+  }).join("");
+  for(const [i,p] of pending.entries()){
+    for(const [action,confirmed] of [["confirmSend",true],["dismissSend",false]]){
+      const button=area.querySelector(`[data-pc="${action}${i}"]`);
+      if(button)button.onclick=()=>run(async()=>{
+        const status=await resolveDispatch(p,confirmed);
+        pendingPanel(panel,run);
+        panel.querySelector(".pc-received select").onchange();
+        return status;
+      });
+    }
+  }
+}
 function dashboard({panel,events,zone,place,open,run,rhythm=""}){
   if(!active()){
     panel.innerHTML=`<div class="pc-tile"><h2>Configurer l’Alliance Azure</h2>Ouvrez Chronologie pour ajouter le calendrier, puis activez-le dans Calendaria. ${btn("setup","Chronologie","pc-main")}</div>`;
@@ -119,7 +146,7 @@ function dashboard({panel,events,zone,place,open,run,rhythm=""}){
   const recent=notices[0];
   const entry=row=>`<section><b>${esc(stamp(calendar.timestampToDate(row.at)))}</b>${row.messages.map(m=>
     `<p><strong>${esc(m.label)}</strong><small>${esc(m.text)}</small></p>`).join("")}</section>`;
-  panel.innerHTML=`${recent?`<details class="pc-received pc-notices"><summary>Alertes MJ · ${esc(stamp(calendar.timestampToDate(recent.at)))} · ${recent.messages.length} à consulter</summary>
+  panel.innerHTML=`<div class="pc-dispatches" hidden></div>${recent?`<details class="pc-received pc-notices"><summary>Alertes MJ · ${esc(stamp(calendar.timestampToDate(recent.at)))} · ${recent.messages.length} à consulter</summary>
     ${entry(recent)}${notices.length>1?`<details class="pc-older"><summary>Bilans précédents (${notices.length-1})</summary><div></div></details>`:""}</details>`:""}<div class="pc-grid">
     <article class="pc-tile pc-hero"><small>${esc(zone||"Toutes les zones")} · ${fmt(d)}</small>
       ${rhythm?`<small>${esc(rhythm)}</small>`:""}
@@ -144,6 +171,7 @@ function dashboard({panel,events,zone,place,open,run,rhythm=""}){
       <select aria-label="Compte joueur">${options([["","Choisir un joueur"],...Array.from(game.users).filter(u=>!u.isGM).map(u=>[u.id,u.name])])}</select>
       <small>Reconstitution à partir des envois enregistrés${place?" pour ce groupe":""}. Le registre ne reflète pas les suppressions dans le chat.</small>
       <div class="pc-sent"></div></details>`;
+  pendingPanel(panel,run);
   const older=panel.querySelector(".pc-older");
   if(older)older.ontoggle=()=>{
     if(older.open&&!older.querySelector("div").childElementCount)

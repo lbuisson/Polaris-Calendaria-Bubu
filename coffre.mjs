@@ -94,17 +94,30 @@ export function record(field,modify){
 // Une seule écriture privée par bilan. Une interruption ne peut pas
 // enregistrer les échéances sans les alertes, ni solder le bilan seul.
 export function completeReview(build){
+  return commitLists(["reviews","cycles","alerts","notices"],()=>build(readLedger("reviews")));
+}
+// La clôture d'une gazette entière et la mise à jour des envois sont
+// indissociables. Aucune tentative ne rejoint l'ancien journal du monde.
+export function updateDispatches(build){
+  return commitLists(["pendingDeliveries","deliveries"],()=>{
+    const pending=readLedger("pendingDeliveries");
+    if(!Array.isArray(pending))throw error();
+    return build(pending,readLedger("deliveries"));
+  },true);
+}
+function commitLists(allowed,build,initialize=false){
   return serialize(async()=>{
     await loadLedger(true);
     await writable();
-    const patch=build(readLedger("reviews"));
+    const patch=build();
     const data={};
     for(const [field,rows] of Object.entries(patch)){
-      if(!["reviews","cycles","alerts","notices"].includes(field)||!Array.isArray(rows))throw error();
+      if(!allowed.includes(field)||!Array.isArray(rows))throw error();
       data["flags."+MODULE+"."+field]=rows;
     }
     check();
-    if(!saved||!await saved.update(data,{broadcast:false}))throw error();
+    if(!saved&&initialize)await create(patch);
+    else if(!saved||!await saved.update(data,{broadcast:false}))throw error();
     await changed();
   });
 }

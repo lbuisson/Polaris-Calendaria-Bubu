@@ -1,5 +1,5 @@
-import {writable} from "./coffre.mjs";
-import {readLedger,record,places,groupAt,bindPlaces,history} from "./registre.mjs";
+import {loadLedger,updateDispatches} from "./coffre.mjs";
+import {readLedger,places,groupAt,bindPlaces,history} from "./registre.mjs";
 import {dialogOptions,check,active,api,esc,fmt,months,key,options,confirm,btn,norm,MODULE} from "./core.mjs";
 // La date de diffusion et la date du fait sont deux informations distinctes.
 // Un mois seul ne déclenche jamais une publication automatique.
@@ -124,11 +124,54 @@ export function destinations(groups=false){
    <select aria-label="Origine du personnage" class="country" hidden>${options(regions.map(n=>[n,n]))}</select>
    <span class="targets" hidden>${players.map(u=>`<label><input type="checkbox" value="${esc(u.id)}"> ${esc(u.name)}</label>`).join(" ")}</span></div>`;
 }
+// Une seule confirmation active dans ce client, même avec deux panneaux.
+// Le contrôle du MJ principal est renouvelé lors de chaque écriture privée.
+let sending=false;
+const verify="Envoi à vérifier dans Séance. Contrôlez le chat avant toute nouvelle transmission.";
+const overlaps=(row,other)=>row.id===other.id&&row.ids.some(id=>other.ids.includes(id));
+function assertAvailable(rows,pending){
+  if(pending.some(p=>p.rows.some(x=>rows.some(y=>overlaps(x,y)))))throw Error(verify);
+}
+export function findReceipt(attempt){
+  return Array.from(game.messages??[]).find(m=>m.author?.id===attempt.author&&m.getFlag?.(MODULE,"receipt")===attempt.receipt);
+}
+function finish(attempt,confirmed,messageId){
+  return updateDispatches((pending,all)=>{
+    const current=pending.find(p=>p.receipt===attempt.receipt);
+    if(!current||JSON.stringify(current)!==JSON.stringify(attempt))throw Error("Tentative modifiée ou déjà traitée. Rouvrez Séance.");
+    const patch={pendingDeliveries:pending.filter(p=>p!==current)};
+    if(confirmed)patch.deliveries=all.concat(current.rows.map(row=>({...row,receipt:current.receipt,...(messageId?{messageId}:{})})));
+    return patch;
+  });
+}
+export async function resolveDispatch(attempt,confirmed){
+  check();
+  if(sending)throw Error("Transmission en cours.");
+  const action=confirmed?"Confirmer l’envoi dans le registre":"Abandonner la tentative";
+  if(!await confirm(action,[attempt.title,attempt.rows[0].to,
+    confirmed?"Le texte figurera dans les envois du MJ.":"Le texte ne sera pas inscrit comme transmis.",
+    "Aucun message ne sera envoyé ou supprimé."].join("\n")))return "Annulé.";
+  check();
+  await finish(attempt,confirmed,findReceipt(attempt)?.id);
+  return confirmed?"Envoi inscrit sans retransmission.":"Tentative abandonnée. Chat inchangé.";
+}
 export function delivery(panel,run) {
   const $=s=>panel.querySelector(s),mode=$(".audience");
   mode.onchange=()=>{$(".country").hidden=mode.value!=="region";$(".targets").hidden=mode.value!=="private";};
   const paint=$(".history")?history(panel,run):null;
+  const reset=()=>{
+    mode.value="secret";mode.onchange();
+    for(const input of panel.querySelectorAll(".targets :checked"))input.checked=false;
+  };
   return async(title,items)=>{
+    if(sending)throw Error("Transmission en cours.");
+    sending=true;
+    try{return await send(title,items);}
+    catch(e){reset();throw e;}
+    finally{sending=false;}
+  };
+  async function send(title,items){
+    await loadLedger(true);
     const date={...check().getCurrentDateTime()},group=groupAt(panel);
     if(!items.length||items.some(x=>!x.text.trim()))throw Error("Choisissez au moins un texte.");
     if(mode.value==="group"&&!group)throw Error("Sélectionnez une escale.");
@@ -136,6 +179,7 @@ export function delivery(panel,run) {
     const recipients=to.whisper.length?to.whisper:Array.from(game.users,u=>u.id);
     const place=group?[group.name,group.stop].filter(Boolean).join(" · "):"";
     const rows=items.filter(x=>x.id).map(x=>({date,id:x.id,text:x.text,label:x.label,place,...(group?.id?{groupId:group.id,stop:group.stop,zone:group.zone}:{}),to:to.names,ids:recipients}));
+    assertAvailable(rows,readLedger("pendingDeliveries"));
     const prior=readLedger("deliveries");
     const repeated=rows.filter(x=>prior.some(r=>!r.voided&&r.id===x.id&&r.ids.some(id=>x.ids.includes(id)&&!game.users.find(u=>u.id===id)?.isGM)));
     if(repeated.length&&!await confirm("Nouvel envoi volontaire",repeated.length+" sujet(s) déjà transmis à au moins un de ces joueurs. Répéter ?"))return "Annulé.";
@@ -146,18 +190,35 @@ export function delivery(panel,run) {
     });
     if(!preview)return "Envoi annulé.";
     if(items.some(x=>x.restricted)&&mode.value!=="secret"&&!await confirm("Secret d’Amazonia","Ces fêtes sont réservées au MJ. Confirmer leur révélation ?"))return "Envoi annulé.";
-    if(key(date)!==key(check().getCurrentDateTime()))throw Error("Date modifiée. Relisez la sélection.");
-    if(JSON.stringify(group)!==JSON.stringify(groupAt(panel)))throw Error("Groupe modifié. Relisez la sélection.");
-    const verified=mode.value==="group"?audience("private",groupAt(panel)?.ids??[]):audience(mode.value,Array.from(panel.querySelectorAll(".targets :checked"),x=>x.value),$(".country").value);
-    if(JSON.stringify(verified)!==JSON.stringify(to))throw Error("Destinataires modifiés. Vérifiez le nouvel aperçu.");
-    if(rows.length)await writable();
-    if(!await transmit(title,items,to))throw Error("Envoi non confirmé.");
-    if(rows.length){
-      try{await record("deliveries",all=>all.concat(rows));paint?.();}
-      catch(e){throw Error("Message envoyé mais registre non actualisé. "+e.message);}
+    function verifyAudience(){
+      if(key(date)!==key(check().getCurrentDateTime()))throw Error("Date modifiée. Relisez la sélection.");
+      if(JSON.stringify(group)!==JSON.stringify(groupAt(panel)))throw Error("Groupe modifié. Relisez la sélection.");
+      const verified=mode.value==="group"?audience("private",groupAt(panel)?.ids??[]):audience(mode.value,Array.from(panel.querySelectorAll(".targets :checked"),x=>x.value),$(".country").value);
+      const ids=verified.whisper.length?verified.whisper:Array.from(game.users,u=>u.id);
+      if(JSON.stringify(verified)!==JSON.stringify(to)||JSON.stringify(ids)!==JSON.stringify(recipients))throw Error("Destinataires modifiés. Vérifiez le nouvel aperçu.");
     }
-    mode.value="secret";mode.onchange();
-    for(const input of panel.querySelectorAll(".targets :checked"))input.checked=false;
+    verifyAudience();
+    if(rows.length){
+      const receipt=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,"0")).join("");
+      const attempt={receipt,title,rows,author:game.user.id};
+      const stamp=JSON.stringify(prior);
+      await updateDispatches((pending,all)=>{
+        verifyAudience();
+        assertAvailable(rows,pending);
+        if(JSON.stringify(all)!==stamp)throw Error("Historique modifié. Relisez la sélection.");
+        return {pendingDeliveries:pending.concat(attempt)};
+      });
+      try{
+        await loadLedger(true);
+        verifyAudience();
+        if(!readLedger("pendingDeliveries").some(p=>p.receipt===receipt))throw Error("Tentative introuvable.");
+        const message=await transmit(title,items,to,{receipt});
+        if(!message)throw Error("Chat non confirmé.");
+        await finish(attempt,true,message.id);
+      }catch(e){throw Error(verify,{cause:e});}
+      paint?.();
+    }else if(!await transmit(title,items,to))throw Error("Envoi non confirmé.");
+    reset();
     return "Message envoyé · "+to.names;
   };
 }
