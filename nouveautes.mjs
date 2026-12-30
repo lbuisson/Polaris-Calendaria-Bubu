@@ -86,7 +86,13 @@ async function display(){
 // Les autres fonctions de la partie démarrent sans attendre la fermeture du journal.
 export function showNews(){
   if(!eligible())return;
-  // Capturer les deux files avant de publier notre promesse commune.
+  // En présence de Station ou du Bol, les Dés réservent la file commune
+  // jusqu’à la fin de leur propre file. Y réinjecter l’attente de la file
+  // commune créerait une boucle, même si le journal des Dés a déjà été lu.
+  const diceFirst=game.modules.get("Polaris-Dices-Bubu")?.active &&
+    ["polaris-station","polaris-premier-quart"].some(id=>game.modules.get(id)?.active);
   const prior=[...new Set([globalThis[queue],globalThis[shared]])];
-  globalThis[shared]=globalThis[queue]=Promise.allSettled(prior).then(display).catch(report);
+  const next=Promise.allSettled(prior).then(display).catch(report);
+  globalThis[shared]=next;
+  if(!diceFirst)globalThis[queue]=next;
 }

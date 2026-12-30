@@ -1,4 +1,4 @@
-# Polaris-Calendaria-Bubu 3.8.0
+# Polaris-Calendaria-Bubu 3.8.1
 
 <!-- Github-Stats-Bubu · Conserver ce bloc lors des mises à jour. Avant toute suppression de publication, suivre https://github.com/lbuisson/Github-Stats-Bubu/blob/main/MAINTENANCE.md -->
 [![Téléchargements ZIP cumulés](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-total.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Téléchargements ZIP de la version actuelle](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-version.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Nouveaux téléchargements ZIP sur 30 jours](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-30j.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules)
@@ -10,7 +10,7 @@
 
 [💗 Soutenir mon travail sur GitHub Sponsors](https://github.com/sponsors/lbuisson?utm_source=chatgpt.com)
 
-[Manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json) · [ZIP officiel 3.8.0](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v3.8.0/polaris-calendaria-3.8.0.zip) · [Notes de version](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.8.0)
+[Manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json) · [ZIP officiel 3.8.1](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v3.8.1/polaris-calendaria-3.8.1.zip) · [Notes de version](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.8.1)
 
 [Présentation rapide](#présentation-rapide) · [Installation et mise à jour](#installation-et-mise-à-jour) · [Manuel utilisateur](#manuel-utilisateur) · [Journal des modifications](#journal-des-modifications) · [Crédits](#crédits)
 
@@ -18,7 +18,7 @@
 
 **Que se passe-t-il aujourd’hui dans la zone de votre équipage ?** Le tableau du MJ rapproche la date de Calendaria des événements de Polaris, des fêtes locales et des nouvelles déjà connues à cette escale. Les 393 entrées se consultent sans créer de notes dans le monde.
 
-En **3.8.0**, [consultez Polaris à une autre date](#consulter-polaris-à-une-date) depuis le grand calendrier ou la Chronologie. Comparez les faits, la circulation des dépêches et vos envois sans déplacer l’heure de la partie.
+La **3.8.1** rétablit les annonces de mise à jour en présence des Dés. Depuis la **3.8.0**, [consultez Polaris à une autre date](#consulter-polaris-à-une-date) depuis le grand calendrier ou la Chronologie. Comparez les faits, la circulation des dépêches et vos envois sans déplacer l’heure de la partie.
 
 | Vous êtes… | Par où commencer ? |
 | --- | --- |
@@ -98,18 +98,18 @@ Les notes sont secrètes par défaut dans l’interface. Lisez la [limite de con
 1. Notez la version actuelle et prévenez les joueurs avant de fermer le monde. Depuis la roue dentée, revenez à **Accueil de Foundry VTT** avec les droits d’administration.
 2. Dans **Mondes**, faites un clic droit sur le monde concerné → **Créer une sauvegarde**. Confirmez et attendez la fin de la sauvegarde. Répétez pour les autres mondes concernés.
 3. Ouvrez **Modules**, recherchez **Polaris-Calendaria-Bubu** et cliquez sur les **flèches circulaires** de sa fiche. L’infobulle indique **Effectuer la mise à jour si elle est disponible**. Cette commande cible uniquement le module sélectionné.
-4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette version, la fiche doit indiquer **3.8.0**. Le manifeste stable reste identique.
+4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette version, la fiche doit indiquer **3.8.1**. Le manifeste stable reste identique.
 5. Relancez le monde en MJ. Vérifiez les trois modules dans **Gestion des modules**. Dans **Paramètres de la partie → Polaris-Calendaria-Bubu → Mise à jour**, vérifiez la version, le calendrier actif et la date. Contrôlez une note ou une échéance déjà connue dans Calendaria.
 
 [![Guide de mise à jour avec les trois modules actifs et le calendrier Polaris sélectionné.](docs/360-guide.jpg)](docs/360-guide.jpg)
 
 *Dans ce monde de démonstration, le guide reconnaît 3DS:ATLAS 1.8.1, Calendaria 1.5.0 et Polaris 3.6.0. Cliquez sur « Vérifier à nouveau » pour relire l’état du monde.*
 
-**Passage à la 3.8.0.** Gardez le calendrier, le registre, les suivis et les notes. Aucun réimport et aucune dépendance supplémentaire. Depuis une version antérieure à 3.7.0, terminez les bilans en attente avant mise à jour.
+**Passage à la 3.8.1.** Gardez le calendrier, le registre, les suivis et les notes. Aucun réimport et aucune dépendance supplémentaire. Depuis une version antérieure à 3.7.0, terminez les bilans en attente avant mise à jour.
 
 #### Affichage du journal en jeu
 
-Après la mise à jour, entrez dans le monde comme MJ. Le journal s’ouvre une fois par version pour chaque MJ, même si le calendrier Polaris reste à sélectionner. Il inclut les versions sautées depuis la dernière consultation. Si plusieurs journaux se présentent, fermez le premier pour passer au suivant. Les joueurs ne reçoivent aucune fenêtre.
+Après la mise à jour, entrez dans le monde comme MJ. Le journal s’ouvre une fois par version pour chaque MJ, même si le calendrier Polaris reste à sélectionner. Il inclut les versions sautées depuis la dernière consultation. Si les Dés, le Septième Bol ou Station ont aussi été mis à jour, fermez chaque journal pour passer au suivant. Les journaux déjà lus restent fermés. Les joueurs ne reçoivent aucune fenêtre.
 
 Pour le relire, ouvrez **Roue dentée → Paramètres de la partie → Polaris-Calendaria-Bubu → Journal des modifications**. Le texte embarqué est généré à partir du README de la version publiée et reste disponible hors ligne.
 
@@ -497,6 +497,16 @@ Le MJ indique les durées. Le module ne change ni stocks, ni santé, ni expérie
 [Documentation Foundry sur les modules](https://foundryvtt.com/article/modules/) · [Sauvegardes Foundry](https://foundryvtt.com/article/backups/) · [Signaler un problème](https://github.com/lbuisson/Polaris-Calendaria-Bubu/issues)
 
 ## Journal des modifications
+
+### 3.8.1 · 30 décembre 2026
+
+**Corrections** — Les fenêtres de nouveautés du calendrier et du Septième Bol pouvaient rester bloquées lorsque les Dés étaient actifs avec Station ou le Septième Bol. La relecture du journal du scénario est à nouveau possible.
+
+**Pour le MJ** — À l’ouverture du monde, fermez chaque journal pour lire le suivant. Les nouveautés encore en attente s’affichent sans réinitialiser les versions déjà lues. Vous pouvez les relire dans les paramètres de chaque module.
+
+**Migration** — Aucune manipulation ni réimport. Le calendrier, l’heure du monde, les notes et les suivis sont conservés.
+
+**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Les Dés, Station et le Septième Bol restent facultatifs.
 
 ### 3.8.0 · 30 décembre 2026
 

@@ -101,6 +101,45 @@ await globalThis[queue];
 assert.equal(windows.length,before+1);
 assert.equal(warnings.length,1);
 console.log("OK · passage depuis la stable et la RC, historique, file partagée et ancien journal");
+// Les Dés réservent la file commune à setup puis lisent leur file à la
+// microtâche suivant ready. Le Bol et Station s'inscrivent sur la file commune.
+foundry.applications.instances.clear();
+game.modules.set("Polaris-Dices-Bubu",{active:true});
+for(const companion of ["polaris-premier-quart","polaris-station"]){
+  game.modules.set(companion,{active:true});
+  for(const order of ["DCA","DAC","CDA","CAD","ADC","ACD"]){
+    delete globalThis[queue];
+    let unblock,closeDice,finished=false;
+    const diceClosed=new Promise(resolve=>{closeDice=resolve});
+    globalThis[shared]=new Promise(resolve=>{unblock=resolve});
+    const count=windows.length;
+    values.set("mj2.journalVu","3.7.2");
+    for(const id of order){
+      if(id==="D"){
+        globalThis[queue]=Promise.resolve(globalThis[queue]).then(()=>diceClosed);
+        queueMicrotask(()=>Promise.resolve(globalThis[queue]).then(unblock,unblock));
+      }
+      if(id==="C")showNews();
+      if(id==="A")globalThis[shared]=globalThis[shared].then(()=>{
+        assert.equal(windows.length,count+Number(order.indexOf("C")<order.indexOf("A")));
+      });
+    }
+    const end=Promise.all([globalThis[queue],globalThis[shared]]).then(()=>{finished=true});
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(windows.length,count);
+    assert.equal(values.get("mj2.journalVu"),"3.7.2");
+    closeDice();
+    await new Promise(resolve=>setImmediate(resolve));
+    assert(finished,companion+" · attente circulaire "+order);
+    await end;
+    assert.equal(windows.length,count+1);
+    assert.equal(values.get("mj2.journalVu"),m.version);
+  }
+  game.modules.delete(companion);
+}
+game.modules.delete("Polaris-Dices-Bubu");
+assert.equal(warnings.length,1);
+console.log("OK · Dés avec le Bol ou Station, 12 ordres de démarrage");
 // Facultatif. Exécuter le rendu réel de DialogV2 avec les primitives de fenêtre simulées.
 if(process.env.FOUNDRY){
   const source=readFileSync(process.env.FOUNDRY+"/client/applications/api/dialog.mjs","utf8")
