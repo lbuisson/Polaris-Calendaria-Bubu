@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="534" viewBox="0 0 900 534" role="img">
+<title>Décision du MJ principal pour une transmission interrompue</title>
+<rect width="900" height="534" rx="16" fill="#081e2d"/>
+<g font-family="Verdana, DejaVu Sans, sans-serif" fill="#effaff">
+<text x="32" y="40" font-size="18" fill="#86e5d7" font-weight="700">CALENDARIA    /    3.8.2    ·    SÉANCE    ·    MJ</text>
+<text x="32" y="88" font-size="33" fill="#ffffff" font-weight="700">Une transmission reste en attente</text>
+<text x="32" y="128" font-size="23" fill="#effaff" font-weight="400">Ouvrez « Envoi à vérifier », puis « Voir le texte ».</text>
+<text x="32" y="161" font-size="23" fill="#effaff" font-weight="400">Comparez la date, les destinataires et le texte avec le chat.</text>
+<rect x="28" y="191" width="844" height="82" rx="6" fill="#123347"/>
+<rect x="28" y="191" width="6" height="82" rx="6" fill="#86e5d7"/>
+<text x="52" y="238" font-size="20" fill="#86e5d7" font-weight="700">Envoi vérifié</text>
+<text x="274" y="223" font-size="22" fill="#ffffff" font-weight="700">Confirmer l’envoi</text>
+<text x="274" y="252" font-size="19" fill="#b2cadb" font-weight="400">La diffusion est inscrite dans le registre.</text>
+<rect x="28" y="284" width="844" height="82" rx="6" fill="#123347"/>
+<rect x="28" y="284" width="6" height="82" rx="6" fill="#ffd483"/>
+<text x="52" y="331" font-size="20" fill="#ffd483" font-weight="700">Envoi écarté</text>
+<text x="274" y="316" font-size="22" fill="#ffffff" font-weight="700">Abandonner la tentative</text>
+<text x="274" y="345" font-size="19" fill="#b2cadb" font-weight="400">La tentative est retirée sans inscription.</text>
+<rect x="28" y="377" width="844" height="82" rx="6" fill="#123347"/>
+<rect x="28" y="377" width="6" height="82" rx="6" fill="#b2cadb"/>
+<text x="52" y="424" font-size="20" fill="#b2cadb" font-weight="700">Doute</text>
+<text x="274" y="409" font-size="22" fill="#ffffff" font-weight="700">Attendre la vérification</text>
+<text x="274" y="438" font-size="19" fill="#b2cadb" font-weight="400">Consultez le MJ précédent avant de décider.</text>
+<text x="32" y="504" font-size="21" fill="#86e5d7" font-weight="400">Ces décisions ne renvoient et ne suppriment aucun message.</text>
+</g></svg>

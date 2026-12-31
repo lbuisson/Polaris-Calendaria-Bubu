@@ -14,9 +14,11 @@
 
 [Présentation rapide](#présentation-rapide) · [Installation et mise à jour](#installation-et-mise-à-jour) · [Manuel utilisateur](#manuel-utilisateur) · [Journal des modifications](#journal-des-modifications) · [Crédits](#crédits)
 
+**3.8.2** · [Reprendre un envoi interrompu](#vérifier-une-transmission-interrompue) · [Lire un message privé](#informations-des-joueurs)
+
 ## Présentation rapide
 
-**Que se passe-t-il aujourd’hui dans la zone de votre équipage ?** Le tableau du MJ rapproche la date de Calendaria des événements de Polaris, des fêtes locales et des nouvelles déjà connues à cette escale. Les 393 entrées se consultent sans créer de notes dans le monde.
+**Que se passe-t-il aujourd’hui dans la zone de votre équipage ?** Le tableau du MJ rapproche la date de Calendaria des événements de Polaris, des fêtes locales et des nouvelles déjà connues à cette escale. Les 393 entrées se consultent sans créer de notes dans le monde. Pour tester la confidentialité avec un joueur, [envoyez une dépêche de démonstration](#envoyer-une-première-dépêche-privée).
 
 La **3.8.2** permet au MJ de [vérifier une transmission interrompue](#vérifier-une-transmission-interrompue) avant de renvoyer une dépêche ou une gazette. Depuis la **3.8.0**, [consultez Polaris à une autre date](#consulter-polaris-à-une-date) depuis le grand calendrier ou la Chronologie. Comparez les faits, la circulation des dépêches et vos envois sans déplacer l’heure de la partie.
 
@@ -28,7 +30,9 @@ La **3.8.2** permet au MJ de [vérifier une transmission interrompue](#vérifier
 
 [![Séance du 11 octobre 567. Le MJ consulte les échéances et les repères du mois.](docs/350-seance.jpg)](docs/350-seance.jpg)
 
-*Le 11 octobre 567, la route de Horn est fermée (Ligue Rouge, PDF p. 28). La relève du 12 octobre est un exemple créé pour cette partie.*
+*Capture de la version 3.5.0. Le 11 octobre 567, la route de Horn est fermée (Ligue Rouge, PDF p. 28). La relève du 12 octobre est un exemple créé pour cette partie.*
+
+Les captures du tableau de bord proviennent des versions 3.5.0 à 3.7.0. Les schémas de la 3.8.0 et de la 3.8.2 expliquent les parcours plus récents.
 
 ## Installation et mise à jour
 
@@ -107,6 +111,10 @@ Les notes sont secrètes par défaut dans l’interface. Lisez la [limite de con
 
 **Passage à la 3.8.2.** Gardez le calendrier, le registre, les suivis et les notes. Aucun réimport et aucune dépendance supplémentaire. Depuis une version antérieure à 3.7.0, terminez les bilans en attente avant mise à jour.
 
+#### Après le passage en 3.8.2
+
+Conservez le registre privé du monde avec votre sauvegarde. Les nouvelles dépêches privées utilisent une référence dans le chat. Le texte reste dans le registre. Exporter le chat seul ne permet donc pas de relire ces dépêches. Vérifiez les [droits de lecture des joueurs](#informations-des-joueurs) avant la séance.
+
 #### Affichage du journal en jeu
 
 Après la mise à jour, entrez dans le monde comme MJ. Le journal s’ouvre une fois par version pour chaque MJ, même si le calendrier Polaris reste à sélectionner. Il inclut les versions sautées depuis la dernière consultation. Si les Dés, le Septième Bol ou Station ont aussi été mis à jour, fermez chaque journal pour passer au suivant. Les journaux déjà lus restent fermés. Les joueurs ne reçoivent aucune fenêtre.
@@ -145,6 +153,14 @@ Pour le relire, ouvrez **Roue dentée → Paramètres de la partie → Polaris-C
 </details>
 
 ## Manuel utilisateur
+
+### Envoyer une première dépêche privée
+
+1. **MJ** — Sur le tableau, ouvrez **Dépêches** et préparez un texte de démonstration. Le canal initial est **Secret · MJ**. Choisissez **Confidentiel**, cochez un compte joueur et vérifiez les destinataires dans l’aperçu.
+2. **Joueur destinataire** — Ouvrez le chat. Si seule la référence apparaît, attendez que le MJ soit connecté et cliquez sur **Réessayer**. Le MJ peut vérifier la permission de requête aux utilisateurs.
+3. **MJ principal** — Si la transmission reste en attente, [vérifiez le message](#vérifier-une-transmission-interrompue) avant de le renvoyer. La présence d’une référence ne prouve pas que le joueur a lu le texte.
+
+Les MJ reçoivent aussi les messages ciblés. Pour le détail des canaux et les limites concernant les anciens messages, consultez [Informations des joueurs](#informations-des-joueurs).
 
 ### Manuel du tableau de bord
 
@@ -397,6 +413,10 @@ Les notes issues de la 1.0.x sans identifiant sont reconnues par titre et date. 
 </details>
 
 #### Vérifier une transmission interrompue
+
+![Le MJ vérifie le chat, confirme la diffusion, abandonne la tentative ou attend de pouvoir trancher](docs/transmission-382.svg)
+
+*Schéma de décision en 3.8.2. Si vous avez un doute, laissez la tentative en attente.*
 
 Une fois l’aperçu confirmé, le MJ principal inscrit la tentative dans le registre privé avant l’envoi au chat. Si cette première écriture échoue, aucun message ne part. Si la transmission ou sa confirmation est interrompue, la sélection revient sur **Secret · MJ**.
 
