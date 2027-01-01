@@ -1,4 +1,4 @@
-# Polaris-Calendaria-Bubu 3.8.90
+# Polaris-Calendaria-Bubu 3.8.91
 
 <!-- Github-Stats-Bubu · Conserver ce bloc lors des mises à jour. Avant toute suppression de publication, suivre https://github.com/lbuisson/Github-Stats-Bubu/blob/main/MAINTENANCE.md -->
 [![Téléchargements ZIP cumulés](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-total.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Téléchargements ZIP de la version actuelle](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-version.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Nouveaux téléchargements ZIP sur 30 jours](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-30j.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules)
@@ -93,7 +93,7 @@ Vous pouvez consulter les 393 entrées sans rien importer. Pour afficher des not
 3. Pour les fêtes, choisissez **Fêtes annuelles**, puis une nation ou **Toutes les nations**. Effacez la recherche, cochez les fêtes et répétez la prévisualisation et la confirmation. Il y a 58 fêtes en tout.
 4. Pour contrôler un import, ouvrez Calendaria avec le compte MJ. Si vous avez choisi les deux événements du **23 juin 567**, vérifiez que l’attaque de Fuego Liberdad et la trêve avec les Foreurs apparaissent séparément. Pour une fête, vérifiez l’année de départ puis la suivante.
 
-Les notes sont secrètes par défaut dans l’interface. Lisez la [limite de confidentialité](#informations-des-joueurs) avant tout import. La vue **Tout consulter** permet uniquement la lecture. Après chaque changement de filtre, vérifiez le nombre de lignes cochées.
+Les notes sont masquées dans l’interface des joueurs. Leurs clients peuvent en recevoir les données. Lisez la [limite de confidentialité](#informations-des-joueurs) avant tout import. La vue **Tout consulter** permet uniquement la lecture. Après chaque changement de filtre, vérifiez le nombre de lignes cochées.
 
 ### Mise à jour
 
@@ -269,7 +269,7 @@ Dans l’exemple, **+1 j** propose de passer du **22 octobre à 18 h** au **23 o
 
 *Les 150 minutes calculées remplissent le formulaire. Le briefing reste la seule note enregistrée.*
 
-Pour enregistrer l’arrivée, vérifiez l’horaire, cochez **Rappel MJ** si vous souhaitez une alerte, puis cliquez sur **Ajouter à Calendaria → Confirmer**. La nouvelle ligne apparaît dans la liste. Cliquez sur **Note** pour modifier la note secrète dans Calendaria.
+Pour enregistrer l’arrivée, vérifiez l’horaire, cochez **Rappel MJ** si vous souhaitez une alerte, puis cliquez sur **Ajouter à Calendaria → Confirmer**. La nouvelle ligne apparaît dans la liste. Cliquez sur **Note** pour modifier la note dans Calendaria.
 
 **Où calculer un trajet ?** Depuis la 3.4.0, le module ne propose plus le bouton *Itinéraires*. Si vous utilisez **Polaris-Voyages-Bubu**, reportez manuellement la date d’arrivée ou la durée restante. Le transfert automatique et la création de nouveaux carnets ne sont pas disponibles. Une échéance de voyage peut être créée sans module de navigation.
 
@@ -474,6 +474,8 @@ Le canal initial est **Secret · MJ** et inclut les MJ du monde, même hors conn
 
 **Lire un envoi privé.** Depuis la 3.8.2, les dépêches, gazettes et fiches Atlas à diffusion restreinte apparaissent dans le chat avec une référence neutre. Le module demande le texte au MJ connecté et contrôle les destinataires enregistrés. Pour les joueurs, la permission Foundry de requête aux utilisateurs est nécessaire. Si le texte reste indisponible, attendez le retour du MJ puis cliquez sur **Réessayer**. Aucun envoi en clair ne remplace une lecture impossible. Un export du chat contient le libellé neutre. L’historique privé du registre reste indispensable pour relire ces messages.
 
+**Notes et rappels Calendaria.** Lors de la recette sous Calendaria 1.5.2, un compte joueur pouvait retrouver les intitulés d’une échéance et d’un événement importé dans les données reçues, malgré leur absence à l’écran. Utilisez un intitulé neutre et vérifiez les noms des fiches liées. Pour un renseignement réservé au MJ, préférez la consultation sans import. Le masquage ne garantit pas la confidentialité du contenu.
+
 **Attention aux secrets de campagne.** Cette protection ne modifie ni les anciens messages, ni les chuchotements ordinaires de Foundry, ni les notes de Calendaria. Leurs données peuvent parvenir aux clients même quand le texte est masqué. Le canal Public reste lisible par toute la table. Le nom des destinataires et l’existence d’un message privé peuvent rester visibles dans les données techniques. Gardez les secrets destinés au seul MJ hors des notes partagées.
 
 ### Horloge et rappels
@@ -536,6 +538,16 @@ Le MJ indique les durées. Le module ne change ni stocks, ni santé, ni expérie
 [Documentation Foundry sur les modules](https://foundryvtt.com/article/modules/) · [Sauvegardes Foundry](https://foundryvtt.com/article/backups/) · [Signaler un problème](https://github.com/lbuisson/Polaris-Calendaria-Bubu/issues)
 
 ## Journal des modifications
+
+### 3.8.91 · 1er janvier 2027
+
+**Corrections** — Les confirmations d’import et de création d’échéance précisent les limites du masquage des notes dans Calendaria. Les envois privés de Polaris gardent leurs propres contrôles de destinataires.
+
+**Pour le MJ** — Vérifiez les intitulés et les noms liés avant de confirmer. Si une information doit rester confidentielle, consultez-la sans l’importer. Annuler conserve la sélection ou la saisie.
+
+**Migration** — Aucune transformation des notes existantes. Aucun réimport. Préversion réservée à une instance isolée.
+
+**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Vérification sur Calendaria 1.5.2. Aucun changement de dépendance.
 
 ### 3.8.90 · 1er janvier 2027
 

@@ -1,6 +1,16 @@
 // Généré depuis le README par .github/journal.py --export.
 export const versions = [
   {
+    "version": "3.8.91",
+    "date": "1er janvier 2027",
+    "paragraphs": [
+      "**Corrections** — Les confirmations d’import et de création d’échéance précisent les limites du masquage des notes dans Calendaria. Les envois privés de Polaris gardent leurs propres contrôles de destinataires.",
+      "**Pour le MJ** — Vérifiez les intitulés et les noms liés avant de confirmer. Si une information doit rester confidentielle, consultez-la sans l’importer. Annuler conserve la sélection ou la saisie.",
+      "**Migration** — Aucune transformation des notes existantes. Aucun réimport. Préversion réservée à une instance isolée.",
+      "**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Vérification sur Calendaria 1.5.2. Aucun changement de dépendance."
+    ]
+  },
+  {
     "version": "3.8.90",
     "date": "1er janvier 2027",
     "paragraphs": [

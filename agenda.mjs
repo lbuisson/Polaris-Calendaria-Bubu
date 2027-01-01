@@ -1,7 +1,7 @@
 import {mountVoyages} from "./voyages.mjs";
 import {cycleForm,bindCycles} from "./cycles.mjs";
 import {links,info,destinationForm} from "./liaisons.mjs";
-import {api,active,check,consult,MODULE,fmt,key,esc,btn,options,months,config,confirm,pad,inventory} from "./core.mjs";
+import {api,active,check,consult,MODULE,fmt,key,esc,btn,options,months,config,confirm,pad,inventory,notePrivacy} from "./core.mjs";
 export const kinds=["Anniversaire","Commémoration","Voyage","Réparation","Hospitalisation","Traitement","Formation","Construction","Contrat","Mission","Ressources","Quart de service","Autre"];
 export const time=d=>pad(d.hour??0)+":"+pad(d.minute??0);
 export const age=(birth,d)=>d.year-birth.year-Number(d.month*100+d.day<birth.month*100+birth.day);
@@ -118,7 +118,7 @@ export function agenda({panel,run}){
     draw();
     $(".info").textContent=info(doc)+" "+
       (annual()?"Récurrence annuelle à partir de la prochaine occurrence. ":"Durée fournie par le MJ. ")+
-      "Aucune modification de la fiche. Notes secrètes.";
+      "Fiche inchangée. Utilisez un intitulé sans secret.";
   }
   function draw(){
     const items=upcoming().filter(e=>!$(".filter").checked||($(".subject").value?e.subjects.includes($(".subject").value):!e.subjects.length)),list=$(".pc-scroll");
@@ -177,7 +177,7 @@ export function agenda({panel,run}){
     };
     const prior=similar();
     if(prior)return inspectExisting(prior);
-    if(!await confirm("Ajouter une note secrète",title+" · "+fmt(start)+" à "+time(start)+(annual()?" · chaque année":"")))return "Annulé.";
+    if(!await confirm("Ajouter une note à Calendaria",title+" · "+fmt(start)+" à "+time(start)+(annual()?" · chaque année":"")+"\n\n"+notePrivacy+" Vérifiez aussi les noms des fiches liées."))return "Annulé.";
     if(check()!==a)throw Error("Calendrier modifié. Recommencez.");
     const concurrent=similar();
     if(concurrent)return inspectExisting(concurrent);

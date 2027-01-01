@@ -11,7 +11,7 @@ assert.equal(manifest.url, "https://github.com/lbuisson/Polaris-Calendaria-Bubu"
 assert.equal(cal.id, "custom-polaris");
 assert.equal(cal.metadata.id, cal.id);
 assert.equal(manifest.manifest, manifest.url + "/releases/latest/download/module.json");
-if(manifest.version.startsWith("2.99.")||manifest.version==="3.8.90")assert(!("download" in manifest));
+if(manifest.version.startsWith("2.99.")||["3.8.90","3.8.91"].includes(manifest.version))assert(!("download" in manifest));
 else assert.equal(manifest.download, manifest.url + "/releases/download/v" + manifest.version + "/" + manifest.id + "-" + manifest.version + ".zip");
 assert.equal(cal.years.yearZero, 0);
 assert.equal(Object.keys(cal.days.values).length, 7);

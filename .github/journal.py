@@ -19,7 +19,7 @@ def check(ok, message):
 
 
 def local(version):
-    return version.startswith("2.99.") or version == "3.8.90"
+    return version.startswith("2.99.") or version in ("3.8.90", "3.8.91")
 
 
 def notes(md, module):

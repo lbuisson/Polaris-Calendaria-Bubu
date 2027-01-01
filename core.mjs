@@ -1,4 +1,5 @@
 export const MODULE = "polaris-calendaria", CALENDAR = "custom-polaris";
+export const notePrivacy="Calendaria masque la note dans l’interface des joueurs. Leurs clients peuvent en recevoir le titre et le contenu.";
 export const api = () => globalThis.CALENDARIA?.api;
 export const esc = s => String(s ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");
 export const norm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");

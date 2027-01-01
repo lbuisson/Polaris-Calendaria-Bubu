@@ -52,7 +52,7 @@ assert(page.querySelector("details[open]").textContent.includes(m.version));
 assert.equal(page.querySelectorAll("details[open]").length,1);
 assert(page.textContent.includes("Douze modèles"));
 const verifyLink=element=>{
-  if(m.version==="3.8.90"){
+  if(["3.8.90","3.8.91"].includes(m.version)){
     assert.equal(element.querySelector("a"),null);
     assert.match(element.textContent,/journal local/);
   }else assert.equal(element.querySelector("a").href,m.changelog);

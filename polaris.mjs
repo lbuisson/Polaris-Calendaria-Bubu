@@ -2,7 +2,7 @@ import {registerPrivate} from "./prive.mjs";
 import {registerConsultation} from "./jour.mjs";
 import {currentReview,reviewLabel,reviewTime,discardReview} from "./temps.mjs";
 import {legacy,loadLedger,migrateLedger,watchLedger} from "./coffre.mjs";
-import {primary} from "./core.mjs";
+import {primary,notePrivacy} from "./core.mjs";
 import {mountFrise} from "./frise.mjs";
 import { registerNews, showNews } from "./nouveautes.mjs";
 import { registerGuides } from "./guide.mjs";
@@ -40,7 +40,7 @@ function timeline({panel,events,run,status,zone,getPlace}){
     <div class="pc-catalog"><div class="pc-scroll"></div><article class="pc-detail pc-tile"></article></div>
     <div class="pc-import"><div class="pc-row"><select aria-label="Opération" class="mode">${options([["add","Importer les nouvelles notes"],["extend","Compléter les périodes 1.0.x"],["sync","Actualiser les notes gérées"],["remove","Retirer les notes gérées"]])}</select>
       ${btn("preview","Prévisualiser","pc-main")}</div>
-    <small>Notes secrètes. Les fêtes respectent leur année d’instauration connue. Une note modifiée reste protégée.</small></div>`;
+    <small>Les notes sont masquées dans l’interface des joueurs. Évitez les secrets de campagne.</small></div>`;
   const $=s=>panel.querySelector(s), list=$(".pc-scroll");
   let shown=[],rows=[],selectedId="",editable=false;
   const mayEdit=()=>active()&&primary()&&!legacy();
@@ -110,7 +110,7 @@ function timeline({panel,events,run,status,zone,getPlace}){
     rows=inventory();
     const plan=planImports(chosen,mode,rows,api().getCurrentDateTime().year);
     const title=plan.todo.length?action:"Aucune note éligible";
-    const warning=mode==="remove"&&plan.todo.length?"Suppression définitive des notes gérées et de leurs journaux dédiés.\n":"";
+    const warning=mode==="remove"&&plan.todo.length?"Suppression définitive des notes gérées et de leurs journaux dédiés.\n":notePrivacy+" Pour garder une information privée, consultez-la sans l’importer.\n\n";
     if(!plan.todo.length){
       const detail=$(".pc-detail");
       detail.hidden=false;
