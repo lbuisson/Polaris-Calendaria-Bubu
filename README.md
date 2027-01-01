@@ -1,4 +1,4 @@
-# Polaris-Calendaria-Bubu 3.8.91
+# Polaris-Calendaria-Bubu 3.9.0
 
 <!-- Github-Stats-Bubu · Conserver ce bloc lors des mises à jour. Avant toute suppression de publication, suivre https://github.com/lbuisson/Github-Stats-Bubu/blob/main/MAINTENANCE.md -->
 [![Téléchargements ZIP cumulés](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-total.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Téléchargements ZIP de la version actuelle](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-version.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Nouveaux téléchargements ZIP sur 30 jours](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-30j.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules)
@@ -8,21 +8,19 @@
 
 **Foundry VTT 14 · Calendaria 1.4.13 minimum · moteur contrôlé en 1.5.2 · Français · 1er janvier 2027**
 
-> **Préversion locale pour un banc de test isolé.** Décompressez le ZIP dans un dossier vide `Data/modules/polaris-calendaria` du banc. Le fichier `module.json` doit se trouver directement dans ce dossier. Ne remplacez pas la version de votre campagne. Les liens de téléchargement, badges et instructions de mise à jour concernent la stable 3.8.2. Les captures des versions précédentes indiquent les parcours avant simplification.
-
 [💗 Soutenir mon travail sur GitHub Sponsors](https://github.com/sponsors/lbuisson?utm_source=chatgpt.com)
 
-[Manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json) · [ZIP officiel 3.8.2](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v3.8.2/polaris-calendaria-3.8.2.zip) · [Notes de version](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.8.2)
+[Manifeste Foundry](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/latest/download/module.json) · [ZIP officiel 3.9.0](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/download/v3.9.0/polaris-calendaria-3.9.0.zip) · [Notes de version](https://github.com/lbuisson/Polaris-Calendaria-Bubu/releases/tag/v3.9.0)
 
 [Présentation rapide](#présentation-rapide) · [Installation et mise à jour](#installation-et-mise-à-jour) · [Manuel utilisateur](#manuel-utilisateur) · [Journal des modifications](#journal-des-modifications) · [Crédits](#crédits)
 
-**3.8.2** · [Reprendre un envoi interrompu](#vérifier-une-transmission-interrompue) · [Lire un message privé](#informations-des-joueurs)
+**3.9.0** · [Découvrir le tableau](#les-cinq-onglets-du-mj) · [Reprendre un envoi interrompu](#vérifier-une-transmission-interrompue) · [Lire un message privé](#informations-des-joueurs)
 
 ## Présentation rapide
 
 **Que se passe-t-il aujourd’hui dans la zone de votre équipage ?** Le tableau du MJ rapproche la date de Calendaria des événements de Polaris, des fêtes locales et des nouvelles déjà connues à cette escale. Les 393 entrées se consultent sans créer de notes dans le monde. Pour tester la confidentialité avec un joueur, [envoyez une dépêche de démonstration](#envoyer-une-première-dépêche-privée).
 
-La **3.8.2** permet au MJ de [vérifier une transmission interrompue](#vérifier-une-transmission-interrompue) avant de renvoyer une dépêche ou une gazette. Depuis la **3.8.0**, [consultez Polaris à une autre date](#consulter-polaris-à-une-date) depuis le grand calendrier ou la Chronologie. Comparez les faits, la circulation des dépêches et vos envois sans déplacer l’heure de la partie.
+La **3.9.0** recentre **Séance** sur les faits du jour et les prochains rappels. Consultez la chronologie sans rien importer. Pour avancer l’heure de jeu, ouvrez **Avancer…** et vérifiez le bilan avant de confirmer.
 
 | Vous êtes… | Par où commencer ? |
 | --- | --- |
@@ -30,11 +28,11 @@ La **3.8.2** permet au MJ de [vérifier une transmission interrompue](#vérifier
 | MJ | [Activer le calendrier](#activation-dans-le-monde), puis [ouvrir le tableau de bord](#manuel-du-tableau-de-bord). |
 | Joueur | Rejoindre le monde et [consulter les nouvelles partagées](#informations-des-joueurs). |
 
-[![Séance du 11 octobre 567. Le MJ consulte les échéances et les repères du mois.](docs/350-seance.jpg)](docs/350-seance.jpg)
+[![Séance du 6 octobre 567 à 15 h en Ligue Rouge. Le briefing est prévu à 17 h.](docs/390-seance.jpg)](docs/390-seance.jpg)
 
-*Capture de la version 3.5.0. Le 11 octobre 567, la route de Horn est fermée (Ligue Rouge, PDF p. 28). La relève du 12 octobre est un exemple créé pour cette partie.*
+*À gauche, les événements du jour en Ligue Rouge. À droite, un rappel créé pour la partie. Le briefing commence dans deux heures.*
 
-Les captures du tableau de bord proviennent des versions 3.5.0 à 3.7.0. Les schémas de la 3.8.0 et de la 3.8.2 expliquent les parcours plus récents.
+Les captures de la 3.9.0 suivent une partie fictive sous Foundry VTT 14.371 et Calendaria 1.5.2. Cliquez sur les images pour les agrandir.
 
 ## Installation et mise à jour
 
@@ -93,25 +91,29 @@ Vous pouvez consulter les 393 entrées sans rien importer. Pour afficher des not
 3. Pour les fêtes, choisissez **Fêtes annuelles**, puis une nation ou **Toutes les nations**. Effacez la recherche, cochez les fêtes et répétez la prévisualisation et la confirmation. Il y a 58 fêtes en tout.
 4. Pour contrôler un import, ouvrez Calendaria avec le compte MJ. Si vous avez choisi les deux événements du **23 juin 567**, vérifiez que l’attaque de Fuego Liberdad et la trêve avec les Foreurs apparaissent séparément. Pour une fête, vérifiez l’année de départ puis la suivante.
 
-Les notes sont masquées dans l’interface des joueurs. Leurs clients peuvent en recevoir les données. Lisez la [limite de confidentialité](#informations-des-joueurs) avant tout import. La vue **Tout consulter** permet uniquement la lecture. Après chaque changement de filtre, vérifiez le nombre de lignes cochées.
+Les notes sont masquées dans l’interface des joueurs. Leurs clients peuvent en recevoir les données. Lisez la [limite de confidentialité](#informations-des-joueurs) avant tout import. La vue **Tout consulter** permet uniquement la lecture. Un nouveau filtre peut effacer la sélection. Après avoir coché ou décoché une ligne, le mode revient à **Importer les nouvelles notes**. Choisissez donc l’opération en dernier.
 
 ### Mise à jour
 
-**Depuis la 3.5.0 ou la 3.4.1, conservez vos notes et votre calendrier.** Une mise à jour du logiciel ne nécessite aucun nouvel import.
+**Depuis la 3.8.2, conservez vos notes et votre calendrier.** Une mise à jour du logiciel ne nécessite aucun nouvel import.
 
 #### Actualiser le logiciel dans Foundry
 
 1. Notez la version actuelle et prévenez les joueurs avant de fermer le monde. Depuis la roue dentée, revenez à **Accueil de Foundry VTT** avec les droits d’administration.
 2. Dans **Mondes**, faites un clic droit sur le monde concerné → **Créer une sauvegarde**. Confirmez et attendez la fin de la sauvegarde. Répétez pour les autres mondes concernés.
 3. Ouvrez **Modules**, recherchez **Polaris-Calendaria-Bubu** et cliquez sur les **flèches circulaires** de sa fiche. L’infobulle indique **Effectuer la mise à jour si elle est disponible**. Cette commande cible uniquement le module sélectionné.
-4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette version, la fiche doit indiquer **3.8.2**. Le manifeste stable reste identique.
+4. Attendez le résultat **Mis à jour** ou **À jour**. Vérifiez le numéro de version sur la fiche. Pour cette version, la fiche doit indiquer **3.9.0**. Le manifeste stable reste identique.
 5. Relancez le monde en MJ. Vérifiez les trois modules dans **Gestion des modules**. Dans **Paramètres de la partie → Polaris-Calendaria-Bubu → Mise à jour**, vérifiez la version, le calendrier actif et la date. Contrôlez une note ou une échéance déjà connue dans Calendaria.
 
-[![Guide de mise à jour avec les trois modules actifs et le calendrier Polaris sélectionné.](docs/360-guide.jpg)](docs/360-guide.jpg)
+[![Guide de mise à jour. Les trois modules et le calendrier Polaris sont actifs.](docs/390-guide.jpg)](docs/390-guide.jpg)
 
-*Dans ce monde de démonstration, le guide reconnaît 3DS:ATLAS 1.8.1, Calendaria 1.5.0 et Polaris 3.6.0. Cliquez sur « Vérifier à nouveau » pour relire l’état du monde.*
+*Le guide reconnaît 3DS:ATLAS 1.8.3, Calendaria 1.5.2 et Polaris-Calendaria-Bubu 3.9.0. Cliquez sur « Vérifier à nouveau » pour relire l’état du monde.*
 
-**Passage à la 3.8.2.** Gardez le calendrier, le registre, les suivis et les notes. Aucun réimport et aucune dépendance supplémentaire. Depuis une version antérieure à 3.7.0, terminez les bilans en attente avant mise à jour.
+#### Après le passage en 3.9.0
+
+Gardez le calendrier, le registre, les suivis et les notes. Aucun réimport et aucune dépendance supplémentaire. Depuis une version antérieure à 3.7.0, terminez les bilans en attente avant mise à jour.
+
+Ouvrez **Séance → Avancer… → +1 j**. Repérez votre prochain rendez-vous dans les 24 heures puis cliquez sur **Annuler**. L’heure de départ doit rester affichée. Dans **Chronologie**, la consultation démarre sans cases à cocher. Sélectionnez une catégorie importable si vous voulez créer des notes.
 
 #### Après le passage en 3.8.2
 
@@ -122,6 +124,8 @@ Conservez le registre privé du monde avec votre sauvegarde. Les nouvelles dép�
 Après la mise à jour, entrez dans le monde comme MJ. Le journal s’ouvre une fois par version pour chaque MJ, même si le calendrier Polaris reste à sélectionner. Il inclut les versions sautées depuis la dernière consultation. Si les Dés, le Septième Bol ou Station ont aussi été mis à jour, fermez chaque journal pour passer au suivant. Les journaux déjà lus restent fermés. Les joueurs ne reçoivent aucune fenêtre.
 
 Pour le relire, ouvrez **Roue dentée → Paramètres de la partie → Polaris-Calendaria-Bubu → Journal des modifications**. Le texte embarqué est généré à partir du README de la version publiée et reste disponible hors ligne.
+
+[![Le journal de la 3.9.0 au premier lancement du monde après la mise à jour depuis la 3.8.2.](docs/390-journal.jpg)](docs/390-journal.jpg)
 
 #### Que faire de mes notes existantes ?
 
@@ -158,15 +162,19 @@ Pour le relire, ouvrez **Roue dentée → Paramètres de la partie → Polaris-C
 
 ### Envoyer une première dépêche privée
 
-1. **MJ** — Sur le tableau, ouvrez **Dépêches** et préparez un texte de démonstration. Le canal initial est **Secret · MJ**. Choisissez **Confidentiel**, cochez un compte joueur et vérifiez les destinataires dans l’aperçu.
+1. **MJ** — Ouvrez **Dépêches**. Pour une nouvelle connue seulement au mois, confirmez sa circulation si elle est déjà connue à la date jouée. Saisissez un texte de démonstration. Passez de **Secret · MJ** à **Confidentiel**, cochez un compte joueur et cliquez sur **Prévisualiser et transmettre**. Relisez le texte et les destinataires avant de cliquer sur **Transmettre**.
 2. **Joueur destinataire** — Ouvrez le chat. Si seule la référence apparaît, attendez que le MJ soit connecté et cliquez sur **Réessayer**. Le MJ peut vérifier la permission de requête aux utilisateurs.
 3. **MJ principal** — Si la transmission reste en attente, [vérifiez le message](#vérifier-une-transmission-interrompue) avant de le renvoyer. La présence d’une référence ne prouve pas que le joueur a lu le texte.
 
 Les MJ reçoivent aussi les messages ciblés. Pour le détail des canaux et les limites concernant les anciens messages, consultez [Informations des joueurs](#informations-des-joueurs).
 
+[![Dépêche du mois encore réservée aux MJ. La circulation de cette nouvelle reste à confirmer.](docs/390-depeches.jpg)](docs/390-depeches.jpg)
+
+*La case de circulation concerne la date du récit. Elle ne donne aucun droit de lecture aux joueurs. Vérifiez le canal et les destinataires séparément.*
+
 ### Manuel du tableau de bord
 
-Les captures proviennent de mondes de démonstration sous **Foundry VTT 14.371 et Calendaria 1.5.0**. L’aperçu d’une avance et le bilan de reprise montrent la 3.7.0. Le guide, le suivi après renommage, la fiche de source et les bilans d’import montrent la 3.6.0. Certaines vues conservent leurs captures de la 3.5.0. Cliquez sur une image pour l’agrandir. Les comptes, les missions et les traversées illustrent une partie fictive.
+Les exemples du 6 octobre 567 illustrent une même séance. Vous pouvez les suivre à la date de votre campagne. Les exemples de reprise et les bilans issus de versions antérieures sont signalés sous les images.
 
 [Ouvrir le tableau](#ouvrir-le-tableau-de-bord) · [Les cinq onglets](#les-cinq-onglets-du-mj) · [Deuxième écran](#utiliser-un-deuxième-écran)
 
@@ -208,23 +216,23 @@ Gardez la date de votre campagne pour suivre ces étapes.
 2. Cliquez sur **Fermeture de la route de Horn**. La fiche couvre la période du **6 au 22 octobre 567 inclus**. Hors de ces dates, utilisez la chronologie pour la retrouver.
 3. Ouvrez **Atlas → Navigation** et sélectionnez la fiche **Horn**. Pour comparer les conditions, indiquez la profondeur en mètres, par exemple **500**. Saisissez **0** pour la surface.
 
-[![Atlas · Navigation dans la Ligue Rouge à 500 m. Les fiches de Horn, du fossé Pérou-Chili et du courant circumpolaire indiquent leurs sources.](docs/350-atlas.jpg)](docs/350-atlas.jpg)
+[![Atlas en Ligue Rouge à 500 m. La fiche de Horn est sélectionnée pour lecture par le MJ.](docs/390-atlas.jpg)](docs/390-atlas.jpg)
 
 *À 500 m, l’Atlas affiche les conditions de navigation de la région et les pages à consulter dans les ouvrages.*
 
 ### Programmer un rappel de mission
 
-1. Dans **Séance**, cliquez sur **Gérer les échéances**. Choisissez **Mission**, laissez **Sans lien** ou sélectionnez le sujet concerné, puis saisissez l’intitulé *Briefing de l’équipage*.
-2. Sous **Depuis maintenant**, saisissez **2**, choisissez **heures** et cliquez sur **Calculer**. À 18 h, le champ **Échéance** indique 20 h. Le calcul seul ne crée aucune note.
+1. Dans **Séance**, cliquez sur **Gérer les échéances**. Dépliez **Nouvelle échéance**. Choisissez **Mission**, laissez **Sans lien** ou sélectionnez le sujet concerné, puis saisissez l’intitulé *Briefing de l’équipage*.
+2. Sous **Depuis maintenant**, saisissez **2**, choisissez **heures** et cliquez sur **Calculer**. À 15 h, le champ **Échéance** indique 17 h. Le calcul seul ne crée aucune note.
 3. Pour enregistrer ce rendez-vous, cochez **Rappel MJ** si vous souhaitez une alerte, cliquez sur **Ajouter à Calendaria** puis sur **Confirmer**. La case active la notification Calendaria destinée aux MJ. Même décochée, la note reste dans la liste et dans l’aperçu Polaris. Cliquez sur **Note** pour l’ouvrir dans Calendaria et la modifier.
 4. Revenez dans **Séance**. Vérifiez l’heure et le temps restant dans **Prochains rappels · MJ**. Si trois rendez-vous plus proches y figurent déjà, ouvrez **Échéances** pour voir la liste complète.
 
 <details>
-<summary>Voir les valeurs du formulaire et la mission déjà enregistrée à 20 h</summary>
+<summary>Voir le briefing dans la liste des échéances enregistrées</summary>
 
-[![Mission · Durée de deux heures, Rappel MJ coché et briefing enregistré pour 20 h.](docs/350-echeances.jpg)](docs/350-echeances.jpg)
+[![Échéances du 6 octobre. La mission est enregistrée pour 17 h et le formulaire est replié.](docs/390-agenda.jpg)](docs/390-agenda.jpg)
 
-*Le briefing figure dans la liste du MJ. La date de départ reste le 22 octobre à 18 h.*
+*Le bouton « Note » ouvre le rendez-vous dans Calendaria. Pour en créer un autre, dépliez « Nouvelle échéance ».*
 
 </details>
 
@@ -234,7 +242,7 @@ Si l’association à Polaris échoue après création, vérifiez la note ouvert
 
 ### Suivre un rendez-vous récurrent
 
-Dans **Échéances**, ouvrez **Note** et modifiez la récurrence dans Calendaria. Après enregistrement, contrôlez la prochaine date dans **Séance**, puis utilisez **+1 j** pour prévisualiser les rappels. Cliquez sur **Annuler** pour laisser le temps inchangé.
+Dans **Échéances**, ouvrez **Note** et modifiez la récurrence dans Calendaria. Après enregistrement, contrôlez la prochaine date dans **Séance**, puis utilisez **Avancer… → +1 j** pour prévisualiser les rappels. Cliquez sur **Annuler** pour laisser le temps inchangé.
 
 Exemple de campagne — Le 11 octobre à 15 h, une relève annuelle du 12 septembre modifiée pour revenir le 12 de chaque mois à 10 h doit apparaître le 12 octobre. Les règles, exclusions et limites définies dans Calendaria restent la référence. Une note sans heure est traitée au début du jour. Une série terminée reste consultable dans **Échéances**. Si la recherche sur un peu plus de huit ans est infructueuse ou indisponible, ouvrez la note pour vérifier sa règle.
 
@@ -246,9 +254,9 @@ Si une échéance pertinente change pendant la confirmation, un nouvel aperçu r
 
 Dans la barre du haut, ouvrez **Avancer…**, puis cliquez sur **+1 h** ou **+1 j**. Lisez la date d’arrivée, les changements de période de la zone et les échéances reconnues par Polaris pour l’ensemble du monde.
 
-Dans l’exemple, **+1 j** propose de passer du **22 octobre à 18 h** au **23 octobre à 18 h**. La mission de 20 h précède le rendez-vous saisi dans Calendaria à 21 h, le préavis du permis à 23 h et la fin de la fermeture de la route de Horn à minuit.
+Ici, **+1 j** propose de passer du **6 octobre à 15 h** au **7 octobre à 15 h**. Le briefing a lieu à 17 h. Deux périodes se terminent ensuite à minuit. Si vous voulez jouer le briefing, arrêtez-vous à 17 h.
 
-[![Les quatre événements de la journée dans la fenêtre de confirmation de la 3.7.0.](docs/370-avance.jpg)](docs/370-avance.jpg)
+[![Avant confirmation, le MJ voit le briefing et les fins de période de Mornington et de la bataille de Ferguson.](docs/390-avance.jpg)](docs/390-avance.jpg)
 
 *Pour jouer la mission, cliquez sur **Annuler**, puis avancez deux fois de **+1 h** en confirmant chaque étape. Si l’horloge tourne en continu, mettez-la en pause avant de relire l’aperçu.*
 
@@ -258,14 +266,14 @@ Dans l’exemple, **+1 j** propose de passer du **22 octobre à 18 h** au **23 o
 
 #### Inscrire une nouvelle arrivée
 
-1. Ouvrez **Échéances**. Le formulaire s’affiche directement dans un monde neuf. Si un carnet existe déjà, choisissez **Notes et rappels**.
-2. Choisissez **Voyage** et saisissez un intitulé, par exemple *Approche de Horn*. Laissez **Sans lien** ou choisissez le véhicule dans **Sujet**. Le choix du pont de destination apparaît seulement si le monde contient des scènes de station reconnues.
+1. Ouvrez **Échéances**. Si un carnet existe déjà, choisissez **Notes et rappels**. Dépliez **Nouvelle échéance**.
+2. Choisissez **Voyage** et saisissez un intitulé, par exemple *Arrivée à Horn*. Laissez **Sans lien** ou choisissez le véhicule dans **Sujet**. Le choix du pont de destination apparaît seulement si le monde contient des scènes de station reconnues.
 3. Choisissez la méthode de saisie selon les informations dont vous disposez.
 
    - **Arrivée connue ou départ futur** — Renseignez directement le jour, le mois, l’année et l’heure d’arrivée dans **Échéance**.
-   - **Durée restante** — Utilisez **Depuis maintenant**. À 18 h, saisissez **150**, choisissez **min** et cliquez sur **Calculer**. Le formulaire affiche **20 h 30**. L’horloge reste à 18 h et aucune note n’est encore créée.
+   - **Durée restante** — Utilisez **Depuis maintenant**. À 15 h, saisissez **150**, choisissez **min** et cliquez sur **Calculer**. Le formulaire affiche **17 h 30**. L’horloge reste à 15 h et aucune note n’est encore créée.
 
-[![Voyage · À 18 h, les 150 minutes saisies donnent une arrivée à 20 h 30. Seul le briefing figure déjà dans la liste.](docs/350-voyage.jpg)](docs/350-voyage.jpg)
+[![Arrivée à Horn calculée pour 17 h 30 après 150 minutes. L’horloge indique toujours 15 h.](docs/390-voyage.jpg)](docs/390-voyage.jpg)
 
 *Les 150 minutes calculées remplissent le formulaire. Le briefing reste la seule note enregistrée.*
 
@@ -282,7 +290,7 @@ Pour enregistrer l’arrivée, vérifiez l’horaire, cochez **Rappel MJ** si vo
 
 [![Carnet de bord · Équinoxe vers Orca via Horn. Arrivée prévue le 19 octobre 567 à 13 h 30 et alerte de fermeture.](docs/350-carnet.jpg)](docs/350-carnet.jpg)
 
-*Le carnet distingue l’arrivée à Orca à 13 h 30 de la fin de l’arrêt à quai à 17 h 30. Vérifiez la fermeture de Horn avant de retenir cette prévision.*
+**Exemple en 3.5.0** · *Le carnet distingue l’arrivée à Orca à 13 h 30 de la fin de l’arrêt à quai à 17 h 30. Vérifiez la fermeture de Horn avant de retenir cette prévision.*
 
 1. Dépliez la traversée. Les observations déjà enregistrées sont consultables. La saisie de nouveaux commentaires a été retirée. Les commandes de départ, d’interruption, de reprise et d’arrivée dépendent de l’état du voyage. Après **Arrivée réelle**, la traversée reste en lecture seule.
 2. Tant que la traversée est ouverte et que son arrivée prévue n’est pas passée, cliquez sur **Préparer l’échéance d’arrivée**. La première confirmation remplace le brouillon du formulaire. Elle ne crée aucune note.
@@ -303,13 +311,13 @@ Pour enregistrer l’arrivée, vérifiez l’horaire, cochez **Rappel MJ** si vo
 
 [![Modèles des ouvrages · Permis ordinaire de 15 jours avec un préavis de 24 heures, avant activation.](docs/350-permis.jpg)](docs/350-permis.jpg)
 
-*Pour le permis, « Depuis maintenant » part de 18 h. L’heure de 20 h 30 du formulaire supérieur ne sert que si vous choisissez « Arrivée à la date saisie ».*
+**Exemple en 3.5.0** · *Pour le permis, « Depuis maintenant » part de 18 h. L’heure de 20 h 30 du formulaire supérieur ne sert que si vous choisissez « Arrivée à la date saisie ».*
 
 **Relier un ancien suivi.** Dans **Groupe ou escale**, choisissez l’équipage actuel. Sur la ligne qui porte la mention **ancien suivi sans lien**, cliquez sur **Relier au groupe choisi**. Vérifiez les deux noms et l’escale avant de confirmer. Une simple ressemblance entre les noms ne crée aucun lien. Si l’équipage est trop ancien pour apparaître dans la liste, sélectionnez-le dans **Dépêches → Groupes et escales**, vérifiez ses membres et enregistrez-le.
 
 [![Permis de l’Orca à Horn avec le nom de l’équipage lors de la création du suivi.](docs/360-suivi.jpg)](docs/360-suivi.jpg)
 
-*L’équipage du Léviathan est devenu celui de l’Orca. La ligne conserve le nom d’origine, l’échéance du 17 juin à 8 h 30 et le préavis de 24 heures.*
+**Exemple en 3.6.0** · *L’équipage du Léviathan est devenu celui de l’Orca. La ligne conserve le nom d’origine, l’échéance du 17 juin à 8 h 30 et le préavis de 24 heures.*
 
 ### Consulter Polaris à une date
 
@@ -330,17 +338,17 @@ La consultation ne crée aucune note, ne diffuse aucun texte et ne fait avancer 
 ### Frise et dossiers de renseignement
 
 1. Ouvrez **Chronologie → Frise et dossiers**. Choisissez **Vue générale**, **Année**, **Mois** ou **Jour**. Les mois montrent les périodes qui les traversent, les repères mensuels explicites et les fêtes applicables. Les dates imprécises restent consultables en vue générale.
-2. Combinez une zone, un ouvrage et un sujet. Saisissez un nom dans la recherche pour retrouver une personnalité, une organisation ou un lieu. Les filtres thématiques facilitent la lecture des titres et résumés, sans établir d’appartenance politique.
+2. Dépliez **Filtrer par sujet ou ouvrage**. Combinez une zone, un ouvrage et un sujet. Saisissez un nom dans la recherche pour retrouver une personnalité, une organisation ou un lieu. Les filtres thématiques facilitent la lecture des titres et résumés, sans établir d’appartenance politique.
 3. Recherchez **Valastor** en vue générale, toutes zones. L’événement du 30 juin 567 est suivi de deux périodes de diffusion, en octobre dans l’Hégémonie et en novembre dans la Ligue. **Azuria** montre deux versions d’un même incident. **Arbitrages** explique les divergences retenues.
 4. Cliquez sur un repère lié pour lire une autre fiche, même hors du filtre. Les envois privés déjà consignés indiquent le texte et les destinataires. Ils ne prouvent pas la lecture du message. La frise ne diffuse rien. Revenez à **Catalogue et imports** pour retrouver la sélection de notes.
 
-[![Frise en 3.5.0 · Recherche de Valastor toutes zones confondues, fait du 30 juin et périodes de diffusion.](docs/350-frise.jpg)](docs/350-frise.jpg)
+[![La recherche Valastor donne un fait et deux diffusions en 567, toutes zones confondues.](docs/390-frise.jpg)](docs/390-frise.jpg)
 
 *Le remplacement de Vira Our a lieu en juin. La nouvelle circule en octobre dans l’Hégémonie et en novembre dans la Ligue Rouge.*
 
 ### Utiliser un deuxième écran
 
-1. Cliquez sur **Détacher** à droite de **+1 j**. Si aucune fenêtre ne s’ouvre, autorisez les fenêtres contextuelles pour votre instance Foundry et réessayez.
+1. Cliquez sur **Détacher** à droite de **Avancer…**. Si aucune fenêtre ne s’ouvre, autorisez les fenêtres contextuelles pour votre instance Foundry et réessayez.
 2. Déplacez la fenêtre par sa barre de titre sur le second moniteur. Gardez la carte sur le premier écran. Les deux fenêtres suivent la même heure de jeu.
 3. Cliquez sur **Rattacher** pour revenir dans Foundry. La croix ferme le tableau et abandonne les brouillons non enregistrés.
 
@@ -358,11 +366,19 @@ La consultation ne crée aucune note, ne diffuse aucun texte et ne fait avancer 
 
 Les 45 dépêches et 12 fiches maritimes complètent ces entrées. Les années filtrent l’histoire. Les fêtes commencent durant l’année active ou à la borne historique connue si elle est ultérieure. Le MJ vérifie leur pertinence selon le régime politique de sa campagne.
 
+**Consulter sans importer.** Dans **Chronologie → Catalogue et imports**, gardez **Tout consulter**, recherchez **Horn** et cliquez sur le titre. Lisez la période et sa référence dans le panneau de droite.
+
+[![Lecture seule de la fermeture de la route de Horn, du 6 au 22 octobre inclus.](docs/390-lecture.jpg)](docs/390-lecture.jpg)
+
 **Essai sur une seule période.** Dans **Chronologie → Catalogue et imports**, choisissez **Périodes datées** et recherchez **Horn**. Vérifiez qu’une seule ligne correspond, puis cliquez sur **Tout cocher**. Choisissez **Importer les nouvelles notes → Prévisualiser**. Arrêtez-vous à l’aperçu pour un essai sans écriture.
 
-[![Les cinq périodes du catalogue et la justification du 31 mai pour les tunnels de Léis.](docs/360-source.jpg)](docs/360-source.jpg)
+[![Périodes datées avec une seule ligne cochée. Les commandes d’import apparaissent en bas.](docs/390-source.jpg)](docs/390-source.jpg)
 
-*Ici, le MJ a déjà importé Horn. Il a effacé la recherche, coché les cinq périodes et ouvert la fiche de Léis. Le récit indique la fin du mois, ce qui explique le 31 mai.*
+*La fermeture couvre encore le 22 octobre. Elle prend fin au passage au 23 octobre (Ligue Rouge, PDF p. 28).*
+
+[![Prévisualisation d’une seule création pour Horn, du 6 au 22 octobre 567.](docs/390-import.jpg)](docs/390-import.jpg)
+
+*Cliquez sur « Annuler » pour quitter sans créer la note. Si Horn est déjà présent dans votre monde, le bilan peut être différent.*
 
 #### Lire le bilan avant de confirmer
 
@@ -380,14 +396,14 @@ Le rapprochement compare le nom et la date de départ des fêtes natives. Vérif
 
 [![Aperçu de quatre créations et d’une note gérée pour Horn.](docs/360-comparaison.jpg)](docs/360-comparaison.jpg)
 
-*Quatre notes seront créées. Les deux événements du 23 juin 567 sont distincts. La note de Horn reste intacte.*
+**Exemple en 3.6.0** · *Dans cet autre exemple, Horn est déjà importé. Quatre notes seront créées. Les deux événements du 23 juin 567 sont distincts. La note de Horn reste intacte.*
 
 <details>
 <summary>Que montre un second import identique ?</summary>
 
 [![Aucune note éligible après un second aperçu des cinq périodes.](docs/360-bilan.jpg)](docs/360-bilan.jpg)
 
-Les cinq notes sont reconnues. Le bilan indique « Aucune note éligible ». Vous pouvez fermer la fenêtre.
+**Exemple en 3.6.0** · Les cinq notes sont reconnues. Le bilan indique « Aucune note éligible ». Vous pouvez fermer la fenêtre.
 
 </details>
 
@@ -410,11 +426,11 @@ Les notes issues de la 1.0.x sans identifiant sont reconnues par titre et date. 
 3. Cliquez sur **Prévisualiser la gazette**. Dans **Aperçu privé du MJ**, relisez le texte et la ligne **Destinataires**. Cliquez sur **Annuler** pour corriger la sélection ou sur **Transmettre** pour envoyer le numéro dans le chat.
 
 <details>
-<summary>Voir l’aperçu privé du numéro d’octobre 567 avant envoi (informations réservées au MJ)</summary>
+<summary>Voir la sélection des nouvelles d’octobre 567 en Ligue Rouge</summary>
 
-[![Aperçu de la rumeur sur Valastor avec les deux MJ fictifs comme destinataires.](docs/350-gazette.jpg)](docs/350-gazette.jpg)
+[![Gazette du mois en Ligue Rouge. La circulation est confirmée, les nouvelles restent à cocher.](docs/390-gazette.jpg)](docs/390-gazette.jpg)
 
-*« Secret · MJ » inclut aussi le second MJ du monde, même hors connexion. Pour tester la gazette sans la publier dans le chat, cliquez sur « Annuler ».*
+*Après un changement de période, vérifiez le canal. Il revient à « Secret · MJ ». Pour un essai sans envoi, cliquez sur « Annuler » dans l’aperçu.*
 
 </details>
 
@@ -442,7 +458,7 @@ La vérification s’applique aux nouvelles transmissions suivies. Elle ne recon
 
 [![Réglages du groupe et de son escale courante dans Dépêches.](docs/350-groupes.jpg)](docs/350-groupes.jpg)
 
-*Le nom du groupe suit l’équipage. L’escale décrit sa position actuelle et peut changer sans renommer le groupe.*
+**Exemple en 3.5.0** · *Le nom du groupe suit l’équipage. L’escale décrit sa position actuelle et peut changer sans renommer le groupe.*
 
 Les brouillons des dépêches restent en mémoire par zone, escale et sujet jusqu’à la fermeture du tableau. Cliquez sur **Rétablir le texte** pour abandonner la modification. Les textes modifiés restent propres à la dépêche individuelle. La Gazette utilise les textes documentaires d’origine.
 
@@ -503,7 +519,7 @@ Si le temps avance en dehors des commandes Polaris et franchit un préavis, un s
 
 [![Séance en 3.7.0 après une avance de 24 h dans Calendaria. Le MJ principal peut traiter le bilan ou ignorer la correction.](docs/370-reprise.jpg)](docs/370-reprise.jpg)
 
-*Le bandeau indique la période écoulée. Dans cet exemple, le préavis a été franchi, mais le permis reste valable jusqu’au 23 octobre à 23 h.*
+**Exemple en 3.7.0** · *Le bandeau indique la période écoulée. Dans cet exemple, le préavis a été franchi, mais le permis reste valable jusqu’au 23 octobre à 23 h.*
 
 | Situation | Action du MJ principal |
 | --- | --- |
@@ -529,7 +545,7 @@ Le MJ indique les durées. Le module ne change ni stocks, ni santé, ni expérie
 | Le module est installé mais sa page manque | Vérifiez les trois cases de **Gestion des modules** dans ce monde, sauvegardez et rechargez. Les guides sont réservés au MJ. |
 | Le calendrier est déjà créé mais reste inactif | Dans **Paramètres Calendaria → Accueil → Calendrier Actif**, choisissez **Polaris — Alliance Azure** puis rechargez le monde. |
 | Les flèches de mise à jour sont absentes | Vérifiez que vous êtes à l’accueil, dans **Modules**. Si la fiche affiche un cadenas, faites un clic droit et déverrouillez le module si vous souhaitez autoriser les mises à jour. |
-| La prévisualisation est grisée | Utilisez **Dates précises**, **Périodes datées** ou **Fêtes annuelles**, puis cochez au moins une ligne après avoir réglé les filtres. |
+| La prévisualisation est absente ou grisée | Avec le MJ principal et Polaris actif, choisissez **Dates précises**, **Périodes datées** ou **Fêtes annuelles** et cochez une ligne. Vérifiez le registre si les écritures restent bloquées. |
 | Le bilan indique des notes ignorées | Vérifiez les doublons, les notes protégées et l’opération choisie. Une ancienne note renommée peut demander une vérification manuelle. |
 | Les joueurs ne voient pas les notes | C’est le réglage initial. Vérifiez leur visibilité avec le MJ avant de partager des informations de campagne. |
 | « Aucune note éligible » apparaît | Vérifiez le statut de chaque ligne. Une note déjà gérée ou protégée est ignorée lors de l’import. |
@@ -539,27 +555,19 @@ Le MJ indique les durées. Le module ne change ni stocks, ni santé, ni expérie
 
 ## Journal des modifications
 
-### 3.8.91 · 1er janvier 2027
+### 3.9.0 · 1er janvier 2027
 
-**Corrections** — Les confirmations d’import et de création d’échéance précisent les limites du masquage des notes dans Calendaria. Les envois privés de Polaris gardent leurs propres contrôles de destinataires.
+**Améliorations** — Séance met les faits du jour et les prochains rappels en tête. Dépliez les dépêches et les repères du mois à la demande. Les cinq onglets s’adaptent aux fenêtres étroites. Les flèches gauche et droite permettent de les parcourir au clavier.
 
-**Pour le MJ** — Vérifiez les intitulés et les noms liés avant de confirmer. Si une information doit rester confidentielle, consultez-la sans l’importer. Annuler conserve la sélection ou la saisie.
+**Pour le MJ** — Ouvrez Avancer… pour prévisualiser une heure ou un jour. Chronologie démarre en lecture seule. Pour préparer un import, choisissez une catégorie puis cochez les lignes. Ouvrez Nouvelle échéance pour créer un rappel.
 
-**Migration** — Aucune transformation des notes existantes. Aucun réimport. Préversion réservée à une instance isolée.
+**Corrections** — Changer la sélection rétablit l’import des nouvelles notes. Les commandes d’import disparaissent lorsque le MJ perd la main. Le retour depuis un ancien carnet ignore les actualisations d’un formulaire déjà remplacé.
 
-**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Vérification sur Calendaria 1.5.2. Aucun changement de dépendance.
+**Confidentialité** — Changer de fiche Atlas ou de période de gazette rétablit Secret · MJ. Les confirmations rappellent qu’une note masquée dans Calendaria peut être transmise aux clients joueurs. Privilégiez la consultation sans import pour les secrets.
 
-### 3.8.90 · 1er janvier 2027
+**Migration** — Gardez le calendrier, le registre, les suivis, le carnet et les notes. Aucun réimport depuis la 3.8.2. Aucune passerelle Voyages à configurer.
 
-**Améliorations** — Préversion locale. Séance met les faits du jour et les prochains rappels en premier. Les informations mensuelles, les filtres détaillés et le formulaire de création se déplient à la demande. Les cinq onglets sont accessibles au clavier.
-
-**Corrections** — Changer de fiche Atlas ou de période de gazette rétablit le canal Secret · MJ. Modifier la sélection du catalogue rétablit l’import des nouvelles notes. Les commandes d’import disparaissent quand le MJ perd la main. Le retour depuis un ancien carnet ignore les mises à jour d’un formulaire déjà remplacé.
-
-**Pour le MJ** — Ouvrez Avancer… pour préparer un saut de temps. Dans Chronologie, consultez librement les fiches. Pour préparer un import, choisissez une catégorie puis cochez les lignes. Ouvrez Nouvelle échéance pour créer un rappel.
-
-**Migration** — Aucun réimport. Les notes, le registre et le carnet existant sont conservés. Réservez ce ZIP à une instance isolée.
-
-**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Contrôles automatisés avec le moteur 1.5.2. Aucune dépendance à Voyages.
+**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Recette sur Foundry 14.371 et Calendaria 1.5.2. Aucune dépendance supplémentaire.
 
 ### 3.8.2 · 30 décembre 2026
 

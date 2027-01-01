@@ -1,24 +1,15 @@
 // Généré depuis le README par .github/journal.py --export.
 export const versions = [
   {
-    "version": "3.8.91",
+    "version": "3.9.0",
     "date": "1er janvier 2027",
     "paragraphs": [
-      "**Corrections** — Les confirmations d’import et de création d’échéance précisent les limites du masquage des notes dans Calendaria. Les envois privés de Polaris gardent leurs propres contrôles de destinataires.",
-      "**Pour le MJ** — Vérifiez les intitulés et les noms liés avant de confirmer. Si une information doit rester confidentielle, consultez-la sans l’importer. Annuler conserve la sélection ou la saisie.",
-      "**Migration** — Aucune transformation des notes existantes. Aucun réimport. Préversion réservée à une instance isolée.",
-      "**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Vérification sur Calendaria 1.5.2. Aucun changement de dépendance."
-    ]
-  },
-  {
-    "version": "3.8.90",
-    "date": "1er janvier 2027",
-    "paragraphs": [
-      "**Améliorations** — Préversion locale. Séance met les faits du jour et les prochains rappels en premier. Les informations mensuelles, les filtres détaillés et le formulaire de création se déplient à la demande. Les cinq onglets sont accessibles au clavier.",
-      "**Corrections** — Changer de fiche Atlas ou de période de gazette rétablit le canal Secret · MJ. Modifier la sélection du catalogue rétablit l’import des nouvelles notes. Les commandes d’import disparaissent quand le MJ perd la main. Le retour depuis un ancien carnet ignore les mises à jour d’un formulaire déjà remplacé.",
-      "**Pour le MJ** — Ouvrez Avancer… pour préparer un saut de temps. Dans Chronologie, consultez librement les fiches. Pour préparer un import, choisissez une catégorie puis cochez les lignes. Ouvrez Nouvelle échéance pour créer un rappel.",
-      "**Migration** — Aucun réimport. Les notes, le registre et le carnet existant sont conservés. Réservez ce ZIP à une instance isolée.",
-      "**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Contrôles automatisés avec le moteur 1.5.2. Aucune dépendance à Voyages."
+      "**Améliorations** — Séance met les faits du jour et les prochains rappels en tête. Dépliez les dépêches et les repères du mois à la demande. Les cinq onglets s’adaptent aux fenêtres étroites. Les flèches gauche et droite permettent de les parcourir au clavier.",
+      "**Pour le MJ** — Ouvrez Avancer… pour prévisualiser une heure ou un jour. Chronologie démarre en lecture seule. Pour préparer un import, choisissez une catégorie puis cochez les lignes. Ouvrez Nouvelle échéance pour créer un rappel.",
+      "**Corrections** — Changer la sélection rétablit l’import des nouvelles notes. Les commandes d’import disparaissent lorsque le MJ perd la main. Le retour depuis un ancien carnet ignore les actualisations d’un formulaire déjà remplacé.",
+      "**Confidentialité** — Changer de fiche Atlas ou de période de gazette rétablit Secret · MJ. Les confirmations rappellent qu’une note masquée dans Calendaria peut être transmise aux clients joueurs. Privilégiez la consultation sans import pour les secrets.",
+      "**Migration** — Gardez le calendrier, le registre, les suivis, le carnet et les notes. Aucun réimport depuis la 3.8.2. Aucune passerelle Voyages à configurer.",
+      "**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Recette sur Foundry 14.371 et Calendaria 1.5.2. Aucune dépendance supplémentaire."
     ]
   },
   {

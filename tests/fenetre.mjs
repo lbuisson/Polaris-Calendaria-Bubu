@@ -57,6 +57,7 @@ if(["3.8.90","3.8.91"].includes(version)){
   assert(newer(version,"3.8.2")&&newer("3.9.0",version)&&newer("4.0.0",version));
 }
 if(version==="3.8.91")assert(newer(version,"3.8.90"));
+if(version==="3.9.0")for(const prior of ["3.8.2","3.8.90","3.8.91"])assert(newer(version,prior)&&!newer(prior,version));
 if(version==="3.0.0"){
   for(const previous of ["2.99.5","2.3.1"])assert(newer(version,previous)&&!newer(previous,version));
 }
