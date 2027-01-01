@@ -1,6 +1,17 @@
 // Généré depuis le README par .github/journal.py --export.
 export const versions = [
   {
+    "version": "3.8.90",
+    "date": "1er janvier 2027",
+    "paragraphs": [
+      "**Améliorations** — Préversion locale. Séance met les faits du jour et les prochains rappels en premier. Les informations mensuelles, les filtres détaillés et le formulaire de création se déplient à la demande. Les cinq onglets sont accessibles au clavier.",
+      "**Corrections** — Changer de fiche Atlas ou de période de gazette rétablit le canal Secret · MJ. Modifier la sélection du catalogue rétablit l’import des nouvelles notes. Les commandes d’import disparaissent quand le MJ perd la main. Le retour depuis un ancien carnet ignore les mises à jour d’un formulaire déjà remplacé.",
+      "**Pour le MJ** — Ouvrez Avancer… pour préparer un saut de temps. Dans Chronologie, consultez librement les fiches. Pour préparer un import, choisissez une catégorie puis cochez les lignes. Ouvrez Nouvelle échéance pour créer un rappel.",
+      "**Migration** — Aucun réimport. Les notes, le registre et le carnet existant sont conservés. Réservez ce ZIP à une instance isolée.",
+      "**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Contrôles automatisés avec le moteur 1.5.2. Aucune dépendance à Voyages."
+    ]
+  },
+  {
     "version": "3.8.2",
     "date": "30 décembre 2026",
     "paragraphs": [

@@ -88,10 +88,12 @@ export function mountFrise(host,events,date,getPlace=()=>""){
    <select class="fk" aria-label="Contenu de la frise">${options([["both","Faits et diffusions"],["facts","Faits"],["wires","Diffusions"]],"both")}</select>
    <input type="search" class="fq pc-grow" placeholder="Personnalité, organisation, lieu…" aria-label="Rechercher dans la frise">
    <select class="fz" aria-label="Nation de la frise">${options([["","Toutes les zones"],...Object.keys(areas).map(n=>[n,n])])}</select>
-   </div><div class="pc-row"><select class="ft" aria-label="Sujet de la frise">
+   </div><details class="pc-more-filters"><summary>Filtrer par sujet ou ouvrage</summary>
+   <div class="pc-row"><select class="ft" aria-label="Sujet de la frise">
    ${options([["","Tous les sujets"],["report","Avec dépêches"],["choice","Arbitrages"],["war","Conflits"],["org","Organisations et factions"]])}</select>
    <select class="fb" aria-label="Ouvrage">${options([["","Tous les ouvrages"],...books.map(s=>[s,s])])}</select>
-   <small class="pc-count-frise"></small></div>
+   </div></details><div class="pc-row"><small role="status" class="pc-count-frise"></small>
+   <button type="button" data-pc="clearFrise">Effacer les filtres</button></div>
    <div class="pc-catalog"><div class="pc-scroll pc-axis"></div><article class="pc-detail pc-tile"></article></div>
    <details><summary>Autres divergences à arbitrer par le MJ</summary>${editorial.map(x=>`<p>${esc(x)}</p>`).join("")}</details>`;
   const list=$(".pc-axis"),detail=$(".pc-detail");
@@ -120,6 +122,8 @@ export function mountFrise(host,events,date,getPlace=()=>""){
     if(isDay)subject.innerHTML=subjectOptions(subject.value);
     rows=valid?consultRows(events,{view,...d,kind:$(".fk").value,zone:$(".fz").value,
       topic:$(".ft").value,book:$(".fb").value,query:$(".fq").value}):[];
+    const extra=[$(".ft"),$(".fb")].filter(s=>s.value).map(s=>s.selectedOptions[0].textContent);
+    $(".pc-more-filters summary").textContent=extra.length?"Filtres · "+extra.join(" / "):"Filtrer par sujet ou ouvrage";
     $(".pc-count-frise").textContent=rows.length+" résultat(s) · lecture seule";
     list.innerHTML=rows.map(row=>`<button type="button" class="pc-brief" data-row="${esc(row.id)}">
       <small><b>${row.wire?"Diffusion":row.fact.annual?"Fête":row.fact.endDate?"Période":"Fait"}</b> · ${esc(row.label)}</small>${esc(row.title)}</button>`).join("")||
@@ -143,10 +147,17 @@ export function mountFrise(host,events,date,getPlace=()=>""){
   const action=(id,fn)=>$('[data-pc="'+id+'"]').onclick=async()=>{
     try{await fn();}catch(e){ui.notifications.warn(e.message);}
   };
+  let baseZone="";
+  action("clearFrise",()=>{
+    for(const s of [".ft",".fb",".fq",".pc-subject"])$(s).value="";
+    $(".fk").value="both";$(".fz").value=baseZone;
+    $(".pc-more-filters").open=false;
+    draw();
+  });
   action("pickDay",async()=>consultDate(await pickDay(validDay(point())?point():api().getCurrentDateTime())));
   action("backToday",()=>{if(active())consultDate(api().getCurrentDateTime());});
   action("readDay",()=>chronicle(point(),$(".pc-subject").value));
-  const refresh=zone=>{if(zone!==undefined)$(".fz").value=Object.hasOwn(areas,zone)?zone:"";draw();};
+  const refresh=zone=>{if(zone!==undefined)$(".fz").value=baseZone=Object.hasOwn(areas,zone)?zone:"";draw();};
   refresh.consult=consultDate;
   return refresh;
 }

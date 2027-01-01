@@ -148,26 +148,28 @@ function dashboard({panel,events,zone,place,open,run,rhythm=""}){
     `<p><strong>${esc(m.label)}</strong><small>${esc(m.text)}</small></p>`).join("")}</section>`;
   panel.innerHTML=`<div class="pc-dispatches" hidden></div>${recent?`<details class="pc-received pc-notices"><summary>Alertes MJ · ${esc(stamp(calendar.timestampToDate(recent.at)))} · ${recent.messages.length} à consulter</summary>
     ${entry(recent)}${notices.length>1?`<details class="pc-older"><summary>Bilans précédents (${notices.length-1})</summary><div></div></details>`:""}</details>`:""}<div class="pc-grid">
-    <article class="pc-tile pc-hero"><small>${esc(zone||"Toutes les zones")} · ${fmt(d)}</small>
+    <article class="pc-tile pc-hero"><small class="pc-eyebrow">Aujourd’hui · ${esc(zone||"Toutes les zones")}</small>
       ${rhythm?`<small>${esc(rhythm)}</small>`:""}
       <h2>${esc(e?.title||"Aucun événement daté en cours")}</h2>
       ${e?`<p>${esc(e.summary)}</p><small>${esc(e.source)}${e.endDate?" · Jusqu’au "+fmt(e.endDate):""}</small>`:"<p>Consultez les repères du mois et les usages locaux dans l’Atlas.</p>"}
       ${current.slice(1).map(x=>`<details><summary>${esc(x.title)}</summary>${esc(x.summary)}<small>${esc(x.source)}</small></details>`).join("")}
-      ${btn("facts","Consulter la chronologie","pc-main")}
+      <div class="pc-row pc-links">${btn("facts","Consulter la chronologie","pc-main")}
       ${typeof calendar.navigateToDate==="function"?btn("today","Voir ce jour dans Calendaria"):""}
-      ${typeof calendar.showChronicle==="function"?btn("period","Aujourd’hui et demain dans Calendaria"):""}</article>
-    <article class="pc-tile"><h3>Prochains rappels · MJ</h3>${more(pending,x=>`<p><b>${esc(x.title)}</b><small>${stamp(x.target)} · ${remaining(x.delta)}</small></p>`,"Aucun rappel à venir.")}
+      ${typeof calendar.showChronicle==="function"?btn("period","Aujourd’hui et demain dans Calendaria"):""}</div></article>
+    <article class="pc-tile pc-next"><h3>Prochains rappels · MJ</h3>${more(pending,x=>`<p><b>${esc(x.title)}</b><small>${stamp(x.target)} · ${remaining(x.delta)}</small></p>`,"Aucun rappel à venir.")}
       ${watch&&!pending.slice(0,3).includes(watch)?`<small>Relève · ${esc(watch.title)} · ${stamp(watch.target)}</small>`:""}
       ${btn("plans","Gérer les échéances")}</article>
-    <article class="pc-tile"><h3>Dépêches du mois · ${news.length}</h3>
+    <details class="pc-tile pc-briefing" data-section="news"><summary>Dépêches du mois <b>${news.length}</b></summary>
+      ${news.length>3?"<small>Trois dépêches affichées · ouvrez la liste pour voir la suite.</small>":""}
       ${more(news,w=>`<button type="button" class="pc-brief" data-wire="${esc(w.id)}">${esc(w.text)}<small>${esc(period(w))}${w.day?"":" · Diffusion à confirmer"}</small></button>`,"Aucune nouvelle documentée pour cette sélection.")}
-      ${btn("wires","Toutes les dépêches")}</article>
-    <article class="pc-tile"><h3>Repères du mois</h3>
+      ${btn("wires","Toutes les dépêches")}</details>
+    <details class="pc-tile pc-briefing" data-section="month"><summary>Repères du mois <b>${later.length+month.length}</b></summary>
+      ${later.length>3?"<small>Trois prochaines dates · suite dans Chronologie</small>":""}
       ${more(later,({x,date})=>`<details><summary>${fmt(date)} · ${esc(x.title)}</summary>${esc(x.summary)}<small>${esc(x.source)}</small></details>`,"Aucun autre événement daté ce mois-ci.")}
       ${month.length?"<small>Jour inconnu · contexte du mois</small>":""}
       ${month.map(x=>`<details><summary>${esc(x.title)}</summary>${esc(contextMonth(x,d))}<small>${esc(x.source)}</small></details>`).join("")}
-      ${btn("atlas","Ouvrir l’Atlas")}</article></div>
-    <details class="pc-received"><summary>Vue joueur · textes transmis</summary>
+      ${btn("atlas","Ouvrir l’Atlas")}</details></div>
+    <details class="pc-received pc-viewer"><summary>Vue joueur · textes transmis</summary>
       <select aria-label="Compte joueur">${options([["","Choisir un joueur"],...Array.from(game.users).filter(u=>!u.isGM).map(u=>[u.id,u.name])])}</select>
       <small>Reconstitution à partir des envois enregistrés${place?" pour ce groupe":""}. Le registre ne reflète pas les suppressions dans le chat.</small>
       <div class="pc-sent"></div></details>`;

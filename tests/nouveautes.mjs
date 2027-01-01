@@ -51,7 +51,13 @@ const page=windows[0];
 assert(page.querySelector("details[open]").textContent.includes(m.version));
 assert.equal(page.querySelectorAll("details[open]").length,1);
 assert(page.textContent.includes("Douze modèles"));
-assert.equal(page.querySelector("a").href,m.changelog);
+const verifyLink=element=>{
+  if(m.version==="3.8.90"){
+    assert.equal(element.querySelector("a"),null);
+    assert.match(element.textContent,/journal local/);
+  }else assert.equal(element.querySelector("a").href,m.changelog);
+};
+verifyLink(page);
 assert.equal(values.get("mj1.journalVu"),m.version);
 await fire("ready");
 assert.equal(windows.length,1);
@@ -81,7 +87,7 @@ for(const previous of ["2.3.1","2.99.5","3.3.90","3.3.91","3.3.92",...versions.s
   assert.equal(windows.length,before+1);
   assert.equal(values.get("mj2.journalVu"),m.version);
   assert.equal(windows.at(-1).querySelectorAll("details[open]").length,versions.filter(x=>foundry.utils.isNewerVersion(x.version,previous)).length);
-  assert.equal(windows.at(-1).querySelector("a").href,m.changelog);
+  verifyLink(windows.at(-1));
 }
 let release;
 globalThis[queue]=new Promise(resolve=>{release=resolve});

@@ -6,7 +6,7 @@ const day=86400;
 // Chaque modèle est local au sujet choisi. Les périodes mensuelles suivent le calendrier.
 export const models=[
  ["sejour","Permis de séjour ordinaire","15 jours en général",15*day,0,"Hégémonie 24","À partir de l’arrivée au port. Adaptez la durée au document délivré. Un permis permanent ne demande aucun rappel."],
- ["concession","Demande de concession","6 à 24 semaines",42*day,0,"Ligue Rouge 64","Délai indicatif à partir du dépôt. Aucune autorisation automatique. Les enchères mensuelles ont leur propre rappel."],
+ ["concession","Demande de concession","6 à 24 semaines",42*day,0,"Ligue Rouge 64","Délai indicatif à partir de l’enregistrement de la demande. Aucune autorisation automatique. Les enchères mensuelles ont leur propre rappel."],
  ["quart","Relève de caserne · Équinoxe","6 h",21600,0,"Équinoxe 17","Seulement pour les escouades soumises au roulement habituel."],
  ["ariane","Code des ascenseurs protégés · Ariane","3 jours",3*day,0,"Équinoxe 39","Accès gardés à la cité souterraine, réservés au MJ."],
  ["mine","Rotation des clans de mineurs","2 semaines",14*day,0,"Union Méditerranéenne 35","Rythme habituel. Sélectionnez le clan concerné."],
@@ -145,7 +145,7 @@ export function bindCycles({panel,run,read,valid,subject}){
     if(["cerbere","marche"].includes(m.id))origin.value="now";
     origin.disabled=["cerbere","marche"].includes(m.id);
     $(".pc-stay").hidden=m.id!=="sejour";
-    origin.options[1].textContent=m.id==="sejour"?"Arrivée à la date saisie":m.id==="concession"?"Dépôt à la date saisie":"Première échéance à la date saisie";
+    origin.options[1].textContent=m.id==="sejour"?"Arrivée à la date saisie":m.id==="concession"?"Enregistrement à la date saisie":"Première échéance à la date saisie";
     $(".rule").textContent=m.hint+" · PDF "+m.source;
   }
   function draw(){

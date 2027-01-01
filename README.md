@@ -1,4 +1,4 @@
-# Polaris-Calendaria-Bubu 3.8.2
+# Polaris-Calendaria-Bubu 3.8.90
 
 <!-- Github-Stats-Bubu · Conserver ce bloc lors des mises à jour. Avant toute suppression de publication, suivre https://github.com/lbuisson/Github-Stats-Bubu/blob/main/MAINTENANCE.md -->
 [![Téléchargements ZIP cumulés](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-total.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Téléchargements ZIP de la version actuelle](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-version.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules) [![Nouveaux téléchargements ZIP sur 30 jours](https://raw.githubusercontent.com/lbuisson/Github-Stats-Bubu/main/badges/calendaria-30j.svg)](https://github.com/lbuisson/Github-Stats-Bubu#classement-des-modules)
@@ -6,7 +6,9 @@
 [Statistiques et historique des téléchargements](https://github.com/lbuisson/Github-Stats-Bubu#readme) · Relevé quotidien des ZIP, mises à jour comprises.
 <!-- /Github-Stats-Bubu -->
 
-**Foundry VTT 14 · Calendaria 1.4.13 minimum · moteur contrôlé en 1.5.0 · Français · 30 décembre 2026**
+**Foundry VTT 14 · Calendaria 1.4.13 minimum · moteur contrôlé en 1.5.2 · Français · 1er janvier 2027**
+
+> **Préversion locale pour un banc de test isolé.** Décompressez le ZIP dans un dossier vide `Data/modules/polaris-calendaria` du banc. Le fichier `module.json` doit se trouver directement dans ce dossier. Ne remplacez pas la version de votre campagne. Les liens de téléchargement, badges et instructions de mise à jour concernent la stable 3.8.2. Les captures des versions précédentes indiquent les parcours avant simplification.
 
 [💗 Soutenir mon travail sur GitHub Sponsors](https://github.com/sponsors/lbuisson?utm_source=chatgpt.com)
 
@@ -164,7 +166,7 @@ Les MJ reçoivent aussi les messages ciblés. Pour le détail des canaux et les 
 
 ### Manuel du tableau de bord
 
-Les captures proviennent de mondes de démonstration sous **Foundry VTT 14.371 et Calendaria 1.5.0**. L’aperçu d’une avance et le bilan de reprise montrent la 3.7.0. Le guide, le suivi après renommage, la fiche de source et les bilans d’import montrent la 3.6.0. Les vues inchangées conservent leurs captures de la 3.5.0. Cliquez sur une image pour l’agrandir. Les comptes, les missions et les traversées illustrent une partie fictive.
+Les captures proviennent de mondes de démonstration sous **Foundry VTT 14.371 et Calendaria 1.5.0**. L’aperçu d’une avance et le bilan de reprise montrent la 3.7.0. Le guide, le suivi après renommage, la fiche de source et les bilans d’import montrent la 3.6.0. Certaines vues conservent leurs captures de la 3.5.0. Cliquez sur une image pour l’agrandir. Les comptes, les missions et les traversées illustrent une partie fictive.
 
 [Ouvrir le tableau](#ouvrir-le-tableau-de-bord) · [Les cinq onglets](#les-cinq-onglets-du-mj) · [Deuxième écran](#utiliser-un-deuxième-écran)
 
@@ -184,10 +186,14 @@ Pour une première séance, choisissez **Ligue Rouge** et [cherchez Horn](#prép
 
 ### Les cinq onglets du MJ
 
+Le clavier permet de passer d’un onglet à l’autre avec les flèches gauche et droite lorsque la barre des onglets a le focus. Dans la frise, ouvrez **Filtrer par sujet ou ouvrage** pour affiner la recherche. Les filtres appliqués restent visibles dans le titre.
+
+Dans **Échéances**, ouvrez **Nouvelle échéance** si le formulaire est replié. Dans **Atlas**, choisissez une fiche avant de préparer la diffusion. Après un changement de fiche ou de période de gazette, vérifiez de nouveau le canal et les destinataires. Le canal revient sur **Secret · MJ**.
+
 | Onglet | Que faire pendant la partie ? |
 | --- | --- |
-| **Séance** | Consultez les faits du jour, les rappels et les dépêches. **Repères du mois** indique les trois prochains faits ou fêtes du mois dans la zone, puis les faits dont le jour est inconnu. |
-| **Chronologie** | [Consultez une date](#consulter-polaris-à-une-date) ou recherchez un sujet. La [frise](#frise-et-dossiers-de-renseignement) regroupe les renseignements privés. Dans le catalogue, recherchez un lieu ou un événement. Cliquez sur son titre pour lire la source. Les cases servent à [préparer un import](#premier-import-facultatif). |
+| **Séance** | Consultez les faits du jour et les rappels. Dépliez **Dépêches du mois** ou **Repères du mois** au besoin. **Repères du mois** indique les trois prochains faits ou fêtes du mois dans la zone, puis les faits dont le jour est inconnu. |
+| **Chronologie** | [Consultez une date](#consulter-polaris-à-une-date) ou recherchez un sujet. La [frise](#frise-et-dossiers-de-renseignement) regroupe les renseignements privés. Dans le catalogue, recherchez un lieu ou un événement. Cliquez sur son titre pour lire la source. La vue **Tout consulter** est en lecture seule. Choisissez une catégorie importable pour afficher les cases et cochez une ligne pour [préparer un import](#premier-import-facultatif). |
 | **Dépêches** | Adaptez une nouvelle dans **Texte à transmettre** ou réunissez plusieurs nouvelles dans une [gazette](#groupes-et-gazette-locale). |
 | **Échéances** | [Inscrivez une arrivée](#voyages-et-carnet-de-bord) ou terminez une traversée existante. [Programmez une mission](#programmer-un-rappel-de-mission), un voyage, un quart, un soin ou un anniversaire. Pour un suivi régulier, utilisez les [modèles des ouvrages](#rappels-tirés-des-ouvrages). |
 | **Atlas** | Choisissez **En cours dans la partie**, **Fêtes et usages** ou **Navigation**. Sélectionnez vous-même la fiche à prévisualiser. |
@@ -238,7 +244,7 @@ Dans **Séance**, **Aujourd’hui et demain dans Calendaria** ouvre la Chronique
 
 Si une échéance pertinente change pendant la confirmation, un nouvel aperçu remplace le précédent. Relisez-le ou annulez. Si l’heure ou le MJ principal a changé, recommencez depuis le tableau.
 
-Dans la barre du haut, cliquez sur **+1 h** ou **+1 j**. Lisez la date d’arrivée, les changements de période de la zone et les échéances reconnues par Polaris pour l’ensemble du monde.
+Dans la barre du haut, ouvrez **Avancer…**, puis cliquez sur **+1 h** ou **+1 j**. Lisez la date d’arrivée, les changements de période de la zone et les échéances reconnues par Polaris pour l’ensemble du monde.
 
 Dans l’exemple, **+1 j** propose de passer du **22 octobre à 18 h** au **23 octobre à 18 h**. La mission de 20 h précède le rendez-vous saisi dans Calendaria à 21 h, le préavis du permis à 23 h et la fin de la fermeture de la route de Horn à minuit.
 
@@ -530,6 +536,18 @@ Le MJ indique les durées. Le module ne change ni stocks, ni santé, ni expérie
 [Documentation Foundry sur les modules](https://foundryvtt.com/article/modules/) · [Sauvegardes Foundry](https://foundryvtt.com/article/backups/) · [Signaler un problème](https://github.com/lbuisson/Polaris-Calendaria-Bubu/issues)
 
 ## Journal des modifications
+
+### 3.8.90 · 1er janvier 2027
+
+**Améliorations** — Préversion locale. Séance met les faits du jour et les prochains rappels en premier. Les informations mensuelles, les filtres détaillés et le formulaire de création se déplient à la demande. Les cinq onglets sont accessibles au clavier.
+
+**Corrections** — Changer de fiche Atlas ou de période de gazette rétablit le canal Secret · MJ. Modifier la sélection du catalogue rétablit l’import des nouvelles notes. Les commandes d’import disparaissent quand le MJ perd la main. Le retour depuis un ancien carnet ignore les mises à jour d’un formulaire déjà remplacé.
+
+**Pour le MJ** — Ouvrez Avancer… pour préparer un saut de temps. Dans Chronologie, consultez librement les fiches. Pour préparer un import, choisissez une catégorie puis cochez les lignes. Ouvrez Nouvelle échéance pour créer un rappel.
+
+**Migration** — Aucun réimport. Les notes, le registre et le carnet existant sont conservés. Réservez ce ZIP à une instance isolée.
+
+**Compatibilité** — Foundry VTT 14, 3DS:ATLAS et Calendaria 1.4.13 minimum. Contrôles automatisés avec le moteur 1.5.2. Aucune dépendance à Voyages.
 
 ### 3.8.2 · 30 décembre 2026
 

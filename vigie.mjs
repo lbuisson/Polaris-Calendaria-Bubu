@@ -4,7 +4,7 @@ import {consider,played,rewind,reviewTime} from "./temps.mjs";
 import {cycleNotices} from "./cycles.mjs";
 import {readLedger,record,places,bindPlaces} from "./registre.mjs";
 import {active,api,check,btn,esc,fmt,key,options,MODULE,restrictedFeast} from "./core.mjs";
-import {wires,regional,period,available,permissions,reveal,delivery,destinations} from "./reseau.mjs";
+import {wires,regional,period,available,permissions,reveal,delivery,destinations,privateByDefault} from "./reseau.mjs";
 import {holiday,usages} from "./milieu.mjs";
 
 export function edition(events,d,mode,a=api(),release=false,secrets=false,zone=""){
@@ -26,17 +26,23 @@ export function edition(events,d,mode,a=api(),release=false,secrets=false,zone="
 export function gazette({events,panel,run,place,zone,changed}){
   if(!active()){panel.textContent="Sélectionnez le calendrier Polaris pour composer la gazette.";return;}
   panel.innerHTML=`${places()}<div class="pc-row"><strong>Gazette des profondeurs</strong><select class="period" aria-label="Période">${options([["day","Aujourd’hui"],["week","7 derniers jours"],["month","Mois en cours"]],"week")}</select>
-   ${btn("refresh","Actualiser")}</div>${permissions()}${reveal()}<div class="pc-scroll"></div>
+   ${btn("refresh","Actualiser")}</div><small>La gazette reprend les textes des ouvrages reformulés pour Polaris. Vos brouillons de dépêches restent séparés.</small>${permissions()}${reveal()}<div class="pc-scroll"></div>
    ${destinations(true)}${btn("issue","Prévisualiser la gazette","pc-main")}
    <small>Seuls les titres et les textes cochés sont transmis. Les nouvelles datées au mois apparaissent dans le numéro mensuel. Contrôlez les régimes et la période de votre campagne.</small><details class="history"></details>`;
   const $=s=>panel.querySelector(s),send=delivery(panel,run);
   let rows=[],date;
   function refresh(){
+    privateByDefault(panel);
     date=api().getCurrentDateTime();
     rows=edition(events,date,$(".period").value,api(),$(".unlock").checked,$(".reveal").checked,panel.dataset.zone);
     $(".pc-scroll").innerHTML=rows.map((e,i)=>`<label class="pc-line"><input type="checkbox" value="${i}"><span><strong>${esc(e.label)}</strong>${esc(e.text)}<small>MJ · ${esc(e.source)} ${esc(e.note)}</small></span></label>`).join("")||"Aucune fête ou nouvelle documentée pour cette période.";
   }
-  $(".reveal").onchange=$(".unlock").onchange=$(".period").onchange=$('[data-pc="refresh"]').onclick=refresh;
+  $(".reveal").onchange=$(".unlock").onchange=refresh;
+  $(".period").onchange=$('[data-pc="refresh"]').onclick=()=>{
+    $(".unlock").checked=false;
+    $(".reveal").checked=false;
+    refresh();
+  };
   $('[data-pc="issue"]').onclick=()=>run(()=>{
     if(key(date)!==key(check().getCurrentDateTime())){refresh();return "La date a changé. Vérifiez la sélection.";}
     return send("Gazette des profondeurs · "+fmt(date),Array.from(panel.querySelectorAll(".pc-scroll :checked"),x=>rows[Number(x.value)]));

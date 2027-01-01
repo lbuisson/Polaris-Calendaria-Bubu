@@ -30,7 +30,7 @@ const {manifestURL}=await import("../guide.mjs");
 assert.equal(manifestURL,manifest.manifest);
 assert(md.includes(manifestURL)&&md.startsWith("# "+manifest.title+" "+manifest.version));
 assert.equal(md.split("https://github.com/sponsors/lbuisson").length-1,2);
-if(manifest.version.startsWith("2.99."))assert(!("changelog" in manifest));
+if(manifest.version.startsWith("2.99.")||manifest.version==="3.8.90")assert(!("changelog" in manifest));
 else assert.equal(manifest.changelog,manifest.url+"/releases/tag/v"+manifest.version);
 const launch=async key=>{
   const menu=menus.get(manifest.id+"."+key);

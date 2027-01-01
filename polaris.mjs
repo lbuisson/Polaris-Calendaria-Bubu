@@ -9,7 +9,7 @@ import { registerGuides } from "./guide.mjs";
 import { gazette,initWatch,hooks,processDue,ambience } from "./vigie.mjs";
 import { agenda,time } from "./agenda.mjs";
 import { localEvents } from "./milieu.mjs";
-import { news } from "./reseau.mjs";
+import { news,privateByDefault } from "./reseau.mjs";
 import {key,MODULE,CALENDAR,api,active,readJSON,esc,fmt,btn,options,confirm,areas,selectEvents,inventory,inspect,planImports,manage,addNotes} from "./core.mjs";
 import {regions,readLedger,groupLabel} from "./registre.mjs";
 import {advance,dashboard} from "./seance.mjs";
@@ -30,18 +30,20 @@ function timeline({panel,events,run,status,zone,getPlace}){
   const nations=[...new Set(events.filter(e=>e.annual).map(e=>e.nation))];
   panel.innerHTML=`<div class="pc-row">
     <input type="search" aria-label="Recherche" placeholder="Nom, lieu, ouvrage…" class="pc-grow">
-    <select aria-label="Type" class="kind">${options(kinds)}</select>
+    <select aria-label="Type" class="kind">${options(kinds,"all")}</select>
     <select class="area" aria-label="Zone">${options([["","Toutes les zones"],...Object.keys(areas).map(n=>[n,n])])}</select>
     <select class="nation" aria-label="Nation des fêtes" hidden>${options([["","Toutes les nations"],...nations.map(n=>[n,n])])}</select>
-    <input type="number" class="from" placeholder="De" aria-label="Année de début">
-    <input type="number" class="to" placeholder="À" aria-label="Année de fin"></div>
-    <div class="pc-row">${btn("all","Tout cocher")}${btn("none","Décocher")}<span class="pc-count pc-grow"></span>${btn("calendar","Ajouter le calendrier")}</div>
+    ${btn("resetSearch","Réinitialiser")}</div>
+    <div class="pc-row pc-years"><label>Années <input type="number" class="from" placeholder="De" aria-label="Année de début"></label>
+    <input type="number" class="to" placeholder="À" aria-label="Année de fin"><span role="status" class="pc-count pc-grow"></span>${btn("calendar","Ajouter le calendrier")}</div>
+    <div class="pc-row pc-pick">${btn("all","Tout cocher")}${btn("none","Décocher")}<small>Seules les lignes cochées seront examinées.</small></div>
     <div class="pc-catalog"><div class="pc-scroll"></div><article class="pc-detail pc-tile"></article></div>
-    <div class="pc-row"><select aria-label="Opération" class="mode">${options([["add","Importer les nouvelles notes"],["extend","Compléter les périodes 1.0.x"],["sync","Actualiser les notes gérées"],["remove","Retirer les notes gérées"]])}</select>
+    <div class="pc-import"><div class="pc-row"><select aria-label="Opération" class="mode">${options([["add","Importer les nouvelles notes"],["extend","Compléter les périodes 1.0.x"],["sync","Actualiser les notes gérées"],["remove","Retirer les notes gérées"]])}</select>
       ${btn("preview","Prévisualiser","pc-main")}</div>
-    <small>Notes secrètes. Les fêtes respectent leur année d’instauration connue. Une note modifiée reste protégée.</small>`;
+    <small>Notes secrètes. Les fêtes respectent leur année d’instauration connue. Une note modifiée reste protégée.</small></div>`;
   const $=s=>panel.querySelector(s), list=$(".pc-scroll");
-  let shown=[],rows=[],selectedId="";
+  let shown=[],rows=[],selectedId="",editable=false;
+  const mayEdit=()=>active()&&primary()&&!legacy();
   function inspectRow(e){
     selectedId=e?.id;
     const detail=$(".pc-detail");
@@ -57,10 +59,17 @@ function timeline({panel,events,run,status,zone,getPlace}){
     const row=event.target.closest("[data-fact]");
     if(row)inspectRow(shown.find(e=>e.id===row.dataset.fact));
   };
-  const selected=()=>shown.filter(e=>list.querySelector(`[value="${e.id}"]`)?.checked);
+  const selected=()=>{
+    const ids=new Set(Array.from(list.querySelectorAll("input:checked"),el=>el.value));
+    return shown.filter(e=>ids.has(e.id));
+  };
   function count(){
     const n=selected().length;
-    $(".pc-count").textContent=`${shown.length} résultat${shown.length>1?"s":""} · ${n} coché${n>1?"s":""}`;
+    const selectable=!!list.querySelector("input");
+    $(".pc-pick").hidden=!selectable;
+    $(".pc-import").hidden=!n;
+    if(!n)$(".mode").value="add";
+    $(".pc-count").textContent=`${shown.length} résultat${shown.length>1?"s":""} · ${selectable?n+" coché"+(n>1?"s":""):"Lecture seule"}`;
     $('[data-pc="preview"]').disabled=!n;
   }
   function refresh(){
@@ -68,22 +77,36 @@ function timeline({panel,events,run,status,zone,getPlace}){
     $(".area").hidden=annual; $(".nation").hidden=!annual;
     const year=k=>$(k).value===""?null:Number($(k).value);
     const lo=year(".from"),hi=year(".to");
-    rows=active()?inventory():[];
+    editable=mayEdit();
+    const canPick=editable&&["history","day","range","annual"].includes(kind);
+    rows=canPick?inventory():[];
+    $('[data-pc="calendar"]').hidden=active()||!!api()?.getCalendar?.(CALENDAR);
     shown=lo!=null&&hi!=null&&lo>hi?[]:selectEvents(events,$("input").value,kind,$(".nation").value,lo,hi,annual?"":$(".area").value);
     list.innerHTML=shown.map(e=>{
-      const pick=(e.date||e.annual)&&kind!=="all", state=pick?inspect(e,rows).state:"consultation";
+      const pick=canPick&&(e.date||e.annual), state=pick?inspect(e,rows).state:"consultation";
       return `<div class="pc-line">${pick?`<input type="checkbox" aria-label="Sélectionner ${esc(e.title)}" value="${e.id}">`:""}
         <button type="button" class="pc-brief pc-grow" data-fact="${e.id}"><small>${esc(e.when)} · ${state}</small>${esc(e.title)}</button></div>`;
     }).join("")||"Aucun résultat. Vérifiez la période et les filtres.";
     inspectRow(shown.find(e=>e.id===selectedId)??shown[0]);list.scrollTop=0;count();
   }
-  for(const el of panel.querySelectorAll(".pc-row:first-child input, .pc-row:first-child select"))el.oninput=refresh;
-  list.onchange=count;
-  for(const key of ["all","none"]) $(`[data-pc="${key}"]`).onclick=()=>{for(const el of list.querySelectorAll("input"))el.checked=key==="all";count();};
+  for(const el of panel.querySelectorAll("input:not([type=checkbox]),select:not(.mode)"))el.oninput=refresh;
+  $('[data-pc="resetSearch"]').onclick=()=>{
+    for(const s of ['input[type="search"]',".from",".to"])$(s).value="";
+    $(".kind").value="all";filterZone(currentZone);
+  };
+  const selectionChanged=()=>{
+    $(".mode").value="add";
+    count();
+  };
+  list.onchange=selectionChanged;
+  for(const key of ["all","none"]) $(`[data-pc="${key}"]`).onclick=()=>{for(const el of list.querySelectorAll("input"))el.checked=key==="all";selectionChanged();};
   $('[data-pc="calendar"]').onclick=()=>run(installCalendar);
   $('[data-pc="preview"]').onclick=()=>run(async()=>{
     const mode=$(".mode").value, chosen=selected(), action=$(".mode").selectedOptions[0].textContent;
-    if(!active())throw Error("Sélectionnez Polaris — Alliance Azure dans Calendaria.");
+    if(!mayEdit()||!chosen.length){
+      refresh();
+      throw Error("Vérifiez la sélection, le calendrier actif et les droits du MJ principal.");
+    }
     rows=inventory();
     const plan=planImports(chosen,mode,rows,api().getCurrentDateTime().year);
     const title=plan.todo.length?action:"Aucune note éligible";
@@ -106,6 +129,7 @@ function timeline({panel,events,run,status,zone,getPlace}){
   panel.append(catalog,frise);
   const drawFrise=mountFrise(frise,events,active()?api().getCurrentDateTime():null,getPlace);
   const switchTo=on=>{
+    $(".mode").value="add";
     catalog.hidden=on;frise.hidden=!on;
     for(const id of ["catalog","frise"])$(`[data-pc="${id}"]`).setAttribute("aria-pressed",String(on===(id==="frise")));
     if(on)drawFrise();
@@ -116,10 +140,16 @@ function timeline({panel,events,run,status,zone,getPlace}){
     switchTo(true);
     drawFrise.consult(d??(active()?api().getCurrentDateTime():{year:567,month:1,day:1}));
   };
-  filterZone.refreshDay=()=>{if(!frise.hidden)drawFrise();};
+  filterZone.refreshDay=()=>{
+    if(editable!==mayEdit())refresh();
+    if(!frise.hidden)drawFrise();
+  };
+  filterZone.resetOperation=()=>{$(".mode").value="add";};
   $('[data-pc="consultDate"]').onclick=()=>filterZone.consult();
   switchTo(false);
+  let currentZone=zone;
   function filterZone(area){
+    currentZone=area;
     drawFrise(area);
     $(".area").value=Object.hasOwn(areas,area)?area:"";
     $(".nation").value=nations.includes(area)?area:"";
@@ -145,8 +175,11 @@ class Timeline extends ApplicationV2 {
       <div class="pc-row pc-review" hidden><span class="pc-review-label pc-grow"></span> ${btn("review","Traiter le bilan")}${btn("dismiss","Ignorer")}</div>
       <div class="pc-rail"><div class="pc-date"></div>
       <select class="pc-port" aria-label="Zone ou escale"></select>
-      ${btn("hour","+1 h")}${btn("day","+1 j")}${btn("move","Détacher")}</div>
-      <nav class="pc-tabs">${tabs.slice(0,5).map(([t],i)=>btn(i,t)).join("")}</nav>
+      ${btn("clock","Avancer…")}${btn("move","Détacher")}</div>
+      <div class="pc-row pc-clock-actions" id="pc-clock-actions" hidden>
+        <span class="pc-grow">Heure du monde · aperçu avant confirmation</span>
+        ${btn("hour","+1 h")}${btn("day","+1 j")}${btn("cancelClock","Fermer")}</div>
+      <nav class="pc-tabs" aria-label="Tableau du MJ">${tabs.slice(0,5).map(([t],i)=>btn(i,t)).join("")}</nav>
       <div class="pc-sub" hidden>${btn("wireTab","Dépêches")}${btn("paper","Gazette")}</div>
       <div class="pc-host"></div><output role="status">Chargement…</output>`;
     this.board=root;
@@ -167,6 +200,15 @@ class Timeline extends ApplicationV2 {
     const root=this.board,$=s=>root.querySelector(s),host=$(".pc-host"),status=$("output"),port=$(".pc-port");
     const button=id=>$(`[data-pc="${id}"]`);
     const cache=new Map(),drafts=new Map();
+    const clock=$(".pc-clock-actions");
+    const toggleClock=visible=>{
+      clock.hidden=!visible;
+      button("clock").setAttribute("aria-expanded",String(visible));
+    };
+    button("clock").setAttribute("aria-controls",clock.id);
+    button("clock").onclick=()=>toggleClock(clock.hidden);
+    button("cancelClock").onclick=()=>{toggleClock(false);button("clock").focus();};
+    toggleClock(false);
     let index=0,events=[],zone="",place="",last="",tickPending=false,lastMinute="";
     const run=async task=>{
       if(busy||!game.user.isGM)return;
@@ -181,7 +223,9 @@ class Timeline extends ApplicationV2 {
     };
     button("migrate").onclick=()=>run(async()=>{
       const result=await migrateLedger();
+      cache.get(1)?.refresh?.refreshDay?.();
       $(".pc-legacy").hidden=!legacy();
+      header();
       return result;
     });
     const showReview=()=>{
@@ -195,7 +239,7 @@ class Timeline extends ApplicationV2 {
       button("dismiss").textContent=verify?"Vérification terminée":"Ignorer";
     };
     button("review").onclick=()=>run(()=>reviewTime(processDue).finally(()=>{showReview();tickPending=true;}));
-    button("dismiss").onclick=()=>run(()=>discardReview().finally(showReview));
+    button("dismiss").onclick=()=>run(()=>discardReview().finally(header));
     let knownGroups=[];
     const zones=()=>{
       const groups=readLedger("groups");
@@ -208,7 +252,10 @@ class Timeline extends ApplicationV2 {
       showReview();
       lastMinute=d?time(d):"";
       $(".pc-date").innerHTML=d?`<strong>${time(d)}</strong> ${fmt(d)}`:"Calendrier inactif";
-      button("hour").disabled=button("day").disabled=!d;
+      const locked=!d||!primary()||legacy()||!!currentReview();
+      button("clock").disabled=button("hour").disabled=button("day").disabled=locked;
+      button("clock").title=!d?"Activer le calendrier Polaris":legacy()?"Reprendre le registre":!primary()?"Réservé au MJ principal":currentReview()?"Traiter le bilan en attente":"Prévisualiser une avance de l’heure de jeu";
+      if(locked)toggleClock(false);
       return d?String(key(d)):"";
     };
     const setPlace=(name,area)=>{
@@ -217,10 +264,20 @@ class Timeline extends ApplicationV2 {
       for(const i of [0,2,4,5])cache.delete(i);
     };
     const open=(i,wireId)=>{
+      const previous=index;
+      if(previous!==i){
+        toggleClock(false);
+        if(host.firstChild)privateByDefault(host.firstChild);
+        if(previous===1)cache.get(1)?.refresh?.resetOperation?.();
+      }
       index=i;
       const day=header();
       const sameDay=last===day;
-      if(!sameDay){for(const k of [2,4,5])cache.delete(k);last=day;}
+      if(!sameDay){
+        for(const k of [2,4,5])cache.delete(k);
+        if(Boolean(day)!==Boolean(last)){cache.delete(1);cache.delete(3);}
+        last=day;
+      }
       for(const b of root.querySelectorAll("nav button"))b.setAttribute("aria-pressed",String(Number(b.dataset.pc)===(i===5?2:i)));
       $(".pc-sub").hidden=i!==2&&i!==5;
       button("wireTab").setAttribute("aria-pressed",String(i===2));
@@ -239,6 +296,7 @@ class Timeline extends ApplicationV2 {
         cache.set(i,entry);
       }else if(i!==1)entry.refresh?.();
       else entry.refresh?.refreshDay?.();
+      if(wireId)privateByDefault(entry.panel);
       if(host.firstChild!==entry.panel){
         const old=host.firstChild;
         if(i===0&&old?.querySelector(".pc-received")&&sameDay&&old.dataset.area===zone&&old.dataset.place===place){
@@ -249,11 +307,12 @@ class Timeline extends ApplicationV2 {
             next.onchange();
             for(const box of entry.panel.querySelectorAll("details")){
               const title=box.querySelector("summary")?.textContent;
-              box.open=Array.from(old.querySelectorAll("details[open]")).some(x=>x.querySelector("summary")?.textContent===title);
+              const section=box.dataset.section;
+              box.open=Array.from(old.querySelectorAll("details[open]")).some(x=>section?x.dataset.section===section:x.querySelector("summary")?.textContent===title);
             }
           }
         }
-        const scroll=old?.scrollTop;
+        const scroll=previous===i&&old?.scrollTop;
         host.replaceChildren(entry.panel);
         if(i===0&&scroll)entry.panel.scrollTop=scroll;
       }
@@ -269,13 +328,25 @@ class Timeline extends ApplicationV2 {
       try{await (this.window.windowId?this.attachWindow():this.detachWindow());}
       catch{status.textContent="Fenêtre indisponible. Autorisez les fenêtres contextuelles de Foundry puis réessayez.";}
     };
-    for(const [id,n] of [["hour",3600],["day",86400]])button(id).onclick=()=>run(()=>advance(events,zone,n));
+    for(const [id,n] of [["hour",3600],["day",86400]])button(id).onclick=()=>{
+      toggleClock(false);
+      return run(()=>advance(events,zone,n));
+    };
     port.onchange=()=>run(()=>{
       const val=port.value.slice(2),group=port.value.startsWith("g:")&&readLedger("groups").find(g=>g.name===val);
       setPlace(group?.name||"",group?.zone||(port.value.startsWith("z:")?val:""));
       return open(index);
     });
-    for(const b of root.querySelectorAll("nav button"))b.onclick=()=>run(()=>open(Number(b.dataset.pc)));
+    const navigation=Array.from(root.querySelectorAll("nav button"));
+    for(const [i,b] of navigation.entries()){
+      b.onclick=()=>run(()=>open(i));
+      b.onkeydown=ev=>{
+        const target={ArrowLeft:(i+navigation.length-1)%navigation.length,ArrowRight:(i+1)%navigation.length,Home:0,End:navigation.length-1}[ev.key];
+        if(!Number.isInteger(target)||ev.altKey||ev.ctrlKey||ev.metaKey)return;
+        ev.preventDefault();ev.stopPropagation();
+        navigation[target].focus();navigation[target].click();
+      };
+    }
     button("wireTab").onclick=()=>run(()=>open(2));
     button("paper").onclick=()=>run(()=>open(5));
     await run(async()=>{

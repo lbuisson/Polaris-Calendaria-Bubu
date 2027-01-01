@@ -73,31 +73,44 @@ export function upcoming(a=api(),after=null){
 export function remaining(delta){
   if(delta<0)return "Passée";
   const mins=Math.ceil(delta/60);
-  return mins?`${Math.floor(mins/1440)} j ${Math.floor(mins%1440/60)} h ${mins%60} min`:"Maintenant";
+  const values=[Math.floor(mins/1440),Math.floor(mins%1440/60),mins%60];
+  return values.map((value,i)=>value?value+" "+["j","h","min"][i]:"").filter(Boolean).join(" ")||"Maintenant";
 }
 export function agenda({panel,run}){
   if(!active()){panel.textContent="Sélectionnez le calendrier Polaris pour gérer les échéances.";return;}
   const $=s=>panel.querySelector(s), a=api(),now=a.getCurrentDateTime(), docs=links();
-  panel.innerHTML=`<div class="pc-row"><select class="type" aria-label="Type">${options(kinds.map(t=>[t,t]),"Mission")}</select>
+  panel.innerHTML=`<div class="pc-row pc-subject-bar">Sujet
    <select class="subject pc-grow" aria-label="Sujet">${options([["","Sans lien"],...docs])}</select>
-   <input class="title pc-grow" placeholder="Intitulé" maxlength="100"></div>
-   ${destinationForm(docs)}<div class="pc-row"><span class="caption"></span>
+   ${btn("sheet","Ouvrir la fiche")}</div>
+   <div class="pc-row pc-shared"><input class="title pc-grow" placeholder="Intitulé" aria-label="Intitulé" maxlength="100">
+   <span class="caption"></span>
    <input class="day" type="number" aria-label="Jour" min="1" max="31" value="${now.day}">
    <select class="month" aria-label="Mois">${options(months.map((t,i)=>[i+1,t]),now.month)}</select>
    <input class="year" type="number" aria-label="Année" min="0" value="${now.year}">
    <input class="hour" type="time" aria-label="Heure" value="${time(now)}"></div>
+   <details class="pc-compose"><summary>Nouvelle échéance</summary>
+   <div class="pc-row">Type <select class="type" aria-label="Type">${options(kinds.map(t=>[t,t]),"Mission")}</select>
+   <label><input class="remind" type="checkbox"> Rappel MJ</label></div>
+   ${destinationForm(docs)}
    <div class="pc-row"><span class="offset">Depuis maintenant
     <input type="number" class="duration" aria-label="Durée" min="1" placeholder="Durée">
     <select class="unit" aria-label="Unité">${options([[60,"min"],[3600,"heures"],[86400,"jours"]],3600)}</select>
     ${btn("compute","Calculer")}</span>
-    <label><input class="remind" type="checkbox"> Rappel MJ</label>${btn("save","Ajouter à Calendaria","pc-main")}</div>
-   ${cycleForm()}<small class="info"></small><div class="pc-row">${btn("sheet","Ouvrir la fiche")}<label><input type="checkbox" class="filter"> Échéances du sujet</label></div><div class="pc-scroll"></div>`;
+    ${btn("save","Ajouter à Calendaria","pc-main")}</div>
+   <small class="info"></small></details>
+   ${cycleForm()}<div class="pc-row"><strong class="pc-grow">Échéances enregistrées</strong><label><input type="checkbox" class="filter"> Échéances du sujet</label></div><div class="pc-scroll"></div>`;
+  const composer=$(".pc-compose");
+  composer.open=!upcoming().length;
   const kind=()=>$(".type").value,annual=()=>["Anniversaire","Commémoration"].includes(kind());
   const read=()=>{const [hour,minute]=$(".hour").value.split(":").map(Number);
     return {year:$(".year").valueAsNumber,month:Number($(".month").value),day:$(".day").valueAsNumber,hour,minute};};
   const subject=()=>docs.find(d=>d[0]===$(".subject").value);
+  function updateCaption(){
+    // Un événement toggle peut arriver après le remplacement du formulaire.
+    if(panel.contains(composer))$(".caption").textContent=!composer.open?"Date":kind()==="Anniversaire"?"Naissance":annual()?"Date d’origine":"Échéance";
+  }
   function refresh(){
-    $(".caption").textContent=kind()==="Anniversaire"?"Naissance":annual()?"Date d’origine":"Échéance";
+    updateCaption();
     $(".offset").hidden=annual();
     const doc=subject()?.[2];
     $(".destination").hidden=kind()!=="Voyage";
@@ -113,7 +126,17 @@ export function agenda({panel,run}){
     list.innerHTML=items.map((e,i)=>`<div class="pc-line ${e.delta<0?"pc-past":e.delta<3600?"pc-soon":""}"><span class="pc-grow"><small>${e.status??[fmt(e.target),time(e.target),remaining(e.delta)].join(" · ")}</small>
       <strong>${esc(e.title)}</strong>
       ${e.subjects.length?"<small>"+e.subjects.map(id=>esc(docs.find(d=>d[0]===id)?.[1]??"Autre lien · "+id)).join(" / ")+"</small>":""}${e.age==null?"":"Âge actuel · "+e.age+" ans"} </span>${btn("open"+i,"Note")}</div>`).join("")||"Aucune échéance enregistrée par le module.";
-    items.forEach((e,i)=>{list.querySelector(`[data-pc="open${i}"]`).onclick=()=>run(()=>consult().openNote(e.id).then(()=>"Note ouverte."));});
+    items.forEach((e,i)=>{
+      const button=list.querySelector(`[data-pc="open${i}"]`);
+      button.disabled=typeof api()?.openNote!=="function";
+      if(button.disabled)button.title="Ouvrez cette note dans Calendaria.";
+      button.onclick=()=>run(async()=>{
+        const calendar=consult();
+        if(typeof calendar.openNote!=="function")return "Ouvrez cette note dans Calendaria.";
+        await calendar.openNote(e.id);
+        return "Note ouverte.";
+      });
+    });
   }
   $(".filter").onchange=draw;
   $('[data-pc="sheet"]').onclick=()=>run(async()=>{
@@ -122,6 +145,7 @@ export function agenda({panel,run}){
     await d.sheet.render(true);
     return "Fiche ouverte.";
   });
+  composer.ontoggle=updateCaption;
   $(".type").onchange=$(".subject").onchange=refresh;
   $('[data-pc="compute"]').onclick=()=>run(calculate);
   function calculate(){
@@ -169,11 +193,13 @@ export function agenda({panel,run}){
       try{await a.openNote?.(page.id);}catch{}
       return "Note créée dans Calendaria, association Polaris non confirmée. Vérifiez la note avant de réessayer.";
     }
-    draw();return "Note créée. Les modifications se font dans Calendaria.";
+    draw();composer.open=false;
+    return "Note créée. Les modifications se font dans Calendaria.";
   });
   const cycles=bindCycles({panel,run,read,valid,subject});
   mountVoyages({panel,run,transfer:p=>{
     const d=a.timestampToDate(Math.ceil(p.arrival/60)*60);
+    composer.open=true;
     $(".type").value="Voyage";
     const linked=docs.some(([id,,doc])=>id===p.ship&&doc.type==="vehicle");
     $(".subject").value=linked?p.ship:"";$(".port").value="";

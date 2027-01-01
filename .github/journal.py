@@ -18,13 +18,17 @@ def check(ok, message):
         raise ValueError(message)
 
 
+def local(version):
+    return version.startswith("2.99.") or version == "3.8.90"
+
+
 def notes(md, module):
     v = module["version"]
     check(re.fullmatch(r"\d+\.\d+\.\d+", v), "Version attendue au format X.Y.Z")
     tag = "v" + v
     check(module["id"] == "polaris-calendaria", "Identifiant du module modifié")
     check(module["manifest"] == URL + "/releases/latest/download/module.json", "Manifeste instable")
-    if v.startswith("2.99."):
+    if local(v):
         check("download" not in module and "changelog" not in module, "Préversion locale uniquement")
         check(md.startswith(f"# {module['title']} {v}\n"), "Version de test incohérente")
     else:
@@ -86,7 +90,7 @@ def api(path, body=None):
 
 
 def sync(module, entry, raw):
-    check(not module["version"].startswith("2.99."), "Préversion locale, synchronisation interdite")
+    check(not local(module["version"]), "Préversion locale, synchronisation interdite")
     tag = "v" + module["version"]
     check(os.environ["GITHUB_REPOSITORY"] == REPO, "Dépôt inattendu")
     event = os.environ["GITHUB_EVENT_NAME"]

@@ -45,7 +45,7 @@ class Journal(unittest.TestCase):
 
     @patch.dict("os.environ", GITHUB_REPOSITORY=journal.REPO, GITHUB_EVENT_NAME="workflow_dispatch")
     def test_aucune_ecriture_sur_manifeste_incorrect(self):
-        if self.m["version"].startswith("2.99."):
+        if journal.local(self.m["version"]):
             with patch.object(journal,"api") as request:
                 with self.assertRaises(ValueError):
                     journal.sync(self.m,self.entry,self.raw)

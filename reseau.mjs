@@ -161,14 +161,22 @@ export async function resolveDispatch(attempt,confirmed){
   await finish(attempt,confirmed,findReceipt(attempt)?.id);
   return confirmed?"Envoi inscrit sans retransmission.":"Tentative abandonnée. Chat inchangé.";
 }
+export function privateByDefault(panel){
+  const mode=panel.querySelector(".audience");
+  if(!mode)return;
+  mode.value="secret";
+  mode.onchange?.();
+  for(const input of panel.querySelectorAll(".targets :checked"))input.checked=false;
+}
 export function delivery(panel,run) {
   const $=s=>panel.querySelector(s),mode=$(".audience");
-  mode.onchange=()=>{$(".country").hidden=mode.value!=="region";$(".targets").hidden=mode.value!=="private";};
-  const paint=$(".history")?history(panel,run):null;
-  const reset=()=>{
-    mode.value="secret";mode.onchange();
-    for(const input of panel.querySelectorAll(".targets :checked"))input.checked=false;
+  mode.onchange=()=>{
+    $(".country").hidden=mode.value!=="region";
+    $(".targets").hidden=mode.value!=="private";
+    mode.closest(".pc-row")?.classList.toggle("pc-public",mode.value==="public");
   };
+  const paint=$(".history")?history(panel,run):null;
+  const reset=()=>privateByDefault(panel);
   return async(title,items)=>{
     if(sending)throw Error("Transmission en cours.");
     sending=true;
@@ -260,8 +268,7 @@ export function news({panel,events,run,place,zone,changed,drafts=new Map()}){
   }
   const reset=()=>{
     $(".unlock").checked=false;
-    $(".audience").value="secret";$(".audience").onchange();
-    for(const x of panel.querySelectorAll(".targets :checked"))x.checked=false;
+    privateByDefault(panel);
   };
   wire.onchange=()=>{reset();display();};$(".archives").onchange=()=>{reset();refresh();};
   $(".unlock").onchange=display;

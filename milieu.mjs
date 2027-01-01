@@ -1,5 +1,5 @@
 import {active,api,esc,btn,options,months,key,matchesArea,contextMonth,restrictedFeast} from "./core.mjs";
-import {destinations,delivery,reveal} from "./reseau.mjs";
+import {destinations,delivery,reveal,privateByDefault} from "./reseau.mjs";
 // Les numéros restent attachés aux entrées du catalogue, pas à l'ordre de tri.
 export const usages={
  pa0335:"Les jeunes reçoivent traditionnellement leurs premiers implants de corail lors des cérémonies.",
@@ -90,9 +90,14 @@ export function localEvents({panel,events,run,zone:area=""}){
   let items=[];
   function render(){
     list.innerHTML=items.map((e,i)=>`<label class="pc-line"><input type="radio" name="fiche" value="${i}"><span><small>${esc(e.source)} · ${esc(e.when||e.nation)}</small><strong>${esc(e.title)}</strong>${esc(e.text)}<small>${esc(e.mj||"")}</small></span></label>`).join("")||"Aucune fiche pour cette sélection.";
-    $('[data-pc="share"]').disabled=!items.length;
+    $('[data-pc="share"]').disabled=true;
   }
+  list.onchange=()=>{
+    privateByDefault(panel);
+    $('[data-pc="share"]').disabled=!list.querySelector("input:checked");
+  };
   function refresh(){
+    privateByDefault(panel);
     const zone=$(".zone").value,d=active()?api().getCurrentDateTime():null;
     depth.hidden=kind.value!=="sea";
     if(!depth.hidden)items=eligibleWaters(zone,depth.value===""?null:depth.valueAsNumber);
@@ -108,7 +113,11 @@ export function localEvents({panel,events,run,zone:area=""}){
     }).map(e=>({...e,restricted:restrictedFeast(e),when:e.also&&contextMonth(e,d)&&e.also.some(t=>t.month===d.month&&t.year===d.year)?months[d.month-1]+" "+d.year:e.when,text:[contextMonth(e,d)||e.summary,usages[e.id]].filter(Boolean).join(" "),mj:e.id==="pa0371"&&d?.year>=569?"MJ · vérifier la situation de Viramis avant de décrire sa présence.":restrictedFeast(e)?"Secret MJ · Amazonia, PDF 73":e.annual?"":contextMonth(e,d)?"Contexte du mois · jour inconnu, consulter avant partage.":"Historique MJ · contrôler les révélations avant tout partage."}));
     render();
   }
-  $(".reveal").onchange=$(".zone").onchange=kind.onchange=depth.oninput=refresh;
+  $(".reveal").onchange=refresh;
+  $(".zone").onchange=kind.onchange=depth.oninput=()=>{
+    $(".reveal").checked=false;
+    refresh();
+  };
   $('[data-pc="share"]').onclick=()=>run(()=>{
     const e=items[list.querySelector("input:checked")?.value];
     if(!e)throw Error("Choisissez une fiche.");
